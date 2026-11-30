@@ -1,0 +1,9 @@
+{
+  "dataset": "credit-approval",
+  "status": "completed",
+  "elapsed_seconds": 23.853200916999413,
+  "protocol_b_status": "completed",
+  "protocol_b_nfcp_status": "evaluated_numeric_subset",
+  "rows": 300,
+  "failure_count": 0
+}

@@ -6,6 +6,7 @@ import com.aidataanalyst.entity.User;
 import com.aidataanalyst.repository.DatasetRepository;
 import com.aidataanalyst.repository.ReportRepository;
 import com.aidataanalyst.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.ContentDisposition;
@@ -34,6 +35,7 @@ public class ReportGenerationService {
     private final ReportRepository reportRepository;
     private final UserRepository userRepository;
     private final RestTemplate restTemplate;
+    private final DatasetArtifactWriterRegistry writerRegistry;
 
     @Value("${ml.service.base-url:http://localhost:8000}")
     private String mlServiceBaseUrl;
@@ -44,11 +46,20 @@ public class ReportGenerationService {
     public ReportGenerationService(DatasetRepository datasetRepository, DatasetStorageService storageService,
                                    ReportRepository reportRepository, UserRepository userRepository,
                                    RestTemplate restTemplate) {
+        this(datasetRepository, storageService, reportRepository, userRepository, restTemplate,
+                new DatasetArtifactWriterRegistry());
+    }
+
+    @Autowired
+    public ReportGenerationService(DatasetRepository datasetRepository, DatasetStorageService storageService,
+                                   ReportRepository reportRepository, UserRepository userRepository,
+                                   RestTemplate restTemplate, DatasetArtifactWriterRegistry writerRegistry) {
         this.datasetRepository = datasetRepository;
         this.storageService = storageService;
         this.reportRepository = reportRepository;
         this.userRepository = userRepository;
         this.restTemplate = restTemplate;
+        this.writerRegistry = writerRegistry;
     }
 
     @Transactional
@@ -62,6 +73,7 @@ public class ReportGenerationService {
         Dataset dataset = datasetRepository.findActiveOwnedByIdForUpdate(datasetId, user.getId())
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Dataset not found"));
 
+        try (DatasetArtifactWriterRegistry.WriterLease ignored = writerRegistry.begin(datasetId)) {
         Map<String, Object> payload = Map.of(
                 "records", storageService.readRecords(dataset),
                 "format", format,
@@ -78,7 +90,7 @@ public class ReportGenerationService {
         }
 
         String extension = format.equals("PDF") ? "pdf" : "xlsx";
-        String storagePath = "reports/" + UUID.randomUUID() + "." + extension;
+        String storagePath = "reports/" + datasetId + "/" + UUID.randomUUID() + "." + extension;
         try {
             storageService.store(storagePath, content);
         } catch (IOException exception) {
@@ -95,5 +107,8 @@ public class ReportGenerationService {
         responseHeaders.setContentLength(content.length);
         responseHeaders.setContentDisposition(ContentDisposition.attachment().filename(downloadName).build());
         return new ResponseEntity<>(new ByteArrayResource(content), responseHeaders, org.springframework.http.HttpStatus.OK);
+        } catch (DatasetArtifactWriterRegistry.WriterFencedException exception) {
+            throw new ResponseStatusException(NOT_FOUND, "Dataset not found", exception);
+        }
     }
 }

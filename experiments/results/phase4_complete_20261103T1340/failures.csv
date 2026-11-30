@@ -1,0 +1,121 @@
+dataset,source,status,exception_type,reason,elapsed_seconds,traceback,protocol_timings
+adult,OpenML:adult,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/adult,0.0002756670000962913,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/adult
+",[]
+heart-statlog,OpenML:heart-statlog,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/heart-statlog,0.00024137500076903962,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/heart-statlog
+",[]
+breast-w,OpenML:breast-w,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/breast-w,0.00023320900072576478,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/breast-w
+",[]
+hepatitis,OpenML:hepatitis,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/hepatitis,0.00021225000091362745,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/hepatitis
+",[]
+cylinder-bands,OpenML:cylinder-bands,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/cylinder-bands,0.0002226249998784624,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/cylinder-bands
+",[]
+soybean,OpenML:soybean,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/soybean,0.00021366700093494728,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/soybean
+",[]
+credit-approval,OpenML:credit-approval,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/credit-approval,0.00022454200006905012,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/credit-approval
+",[]
+dermatology,OpenML:dermatology,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/dermatology,0.00028904200007673353,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/dermatology
+",[]
+mushroom,OpenML:mushroom,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/mushroom,0.00025599999935366213,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/mushroom
+",[]
+credit-g,OpenML:credit-g,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/credit-g,0.0002467499998601852,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/credit-g
+",[]
+bank-marketing,OpenML:bank-marketing,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/bank-marketing,0.00025558299967087805,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/bank-marketing
+",[]
+wine-quality-red,OpenML:wine-quality-red,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/wine-quality-red,0.00023345800036622677,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/wine-quality-red
+",[]
+diabetes,OpenML:diabetes,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/diabetes,0.00023912500000733417,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/diabetes
+",[]
+telco-customer-churn,OpenML:telco-customer-churn,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/telco-customer-churn,0.00025762500081327744,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/telco-customer-churn
+",[]
+pc1,OpenML:pc1,failed,FileExistsError,Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/pc1,0.000231333000556333,"Traceback (most recent call last):
+  File ""<stdin>"", line 62, in <module>
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 957, in run
+    _validate_output_path(output_dir)
+  File ""/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py"", line 893, in _validate_output_path
+    raise FileExistsError(f""Output directory is not empty: {resolved}"")
+FileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/pc1
+",[]

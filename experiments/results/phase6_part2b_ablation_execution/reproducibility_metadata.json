@@ -1,0 +1,2909 @@
+{
+  "accumulated_arm_runtime_seconds": 30074.710663567115,
+  "analysis_timestamp_utc": "2026-11-13T23:09:39.895275+00:00",
+  "checkpoint_size_bytes": 23836078,
+  "conditions": [
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "bank-marketing",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-approval",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "credit-g",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "cylinder-bands",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "diabetes",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "heart-statlog",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "hepatitis",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "regression"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "regression"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "pc1",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MCAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.1,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.2,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.3,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.4,
+      "seed": 12,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "wine-quality-red",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 12,
+      "task": "classification"
+    }
+  ],
+  "configuration_count": 12,
+  "configurations": [
+    {
+      "component": "original_nfcp_reference",
+      "config_id": "nfcp_reference",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "posterior_sampling",
+      "config_id": "posterior_sampling_off",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": false
+    },
+    {
+      "component": "imputation_draw_count",
+      "config_id": "draw_count_1",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "imputation_draw_count",
+      "config_id": "draw_count_5",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 5,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "imputation_draw_count",
+      "config_id": "draw_count_20",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 20,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "iteration_budget",
+      "config_id": "single_cycle",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 1,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "imputation_order",
+      "config_id": "order_ascending",
+      "estimator": "BayesianRidge",
+      "imputation_order": "ascending",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "iteration_budget",
+      "config_id": "max_iter_5",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 5,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "iteration_budget",
+      "config_id": "max_iter_40",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 40,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "conditional_estimator",
+      "config_id": "estimator_extratrees",
+      "estimator": "ExtraTreesRegressor",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "bayesianridge_deterministic",
+      "sample_posterior": false
+    },
+    {
+      "component": "conditional_estimator_control",
+      "config_id": "bayesianridge_deterministic",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "bayesianridge_deterministic",
+      "sample_posterior": false
+    },
+    {
+      "component": "iterative_vs_noniterative_reference",
+      "config_id": "mean_noniterative_reference",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "mean",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    }
+  ],
+  "disk_free_bytes_at_finalization": 34762412032,
+  "disk_usage_bytes": 210344783872,
+  "independent_replication_available": false,
+  "phase": "Phase 6 Part 2B",
+  "phase2_design_source": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase6_part2_research_analysis/ablation_design.csv",
+  "phase5_source": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z",
+  "pilot": false,
+  "posthoc_interpretation": {
+    "execution_report_sha256": "068d74415641c5fa42527734ee987814f83683889758b3ec219fa3ab1758b467",
+    "report_sha256": "9a97f7546562a290a2d589b9e25bcc5b5cef52649a58d468dca458c0255bb5f3",
+    "script_sha256": "6f10fca983b47e92480a55c030e1e3c2e39b518f418278620ebf1e55bec90aa9",
+    "source_sha256": {
+      "experiments/phase6_part2b_interpretation.py": "6f10fca983b47e92480a55c030e1e3c2e39b518f418278620ebf1e55bec90aa9",
+      "experiments/results/phase6_part2b_ablation_execution/failure_records.csv": "71cf4a592adbaf2040b1f0ab7c421f006cffdb1c5d084e74a6668b637445a865",
+      "experiments/results/phase6_part2b_ablation_execution/paired_comparisons.csv": "d4225a4214d07c3b859ec61399ffefa675a864df516fc5056619cb12e89d8bce",
+      "experiments/results/phase6_part2b_ablation_execution/raw_ablation_results.csv": "3f30870e9ab611fd0794a6c87180dba9dd82d1263a5980a10a71423cdf8bb7ed"
+    }
+  },
+  "rss_measurement": "process-wide peak RSS high-water mark, not isolated arm allocation",
+  "run_fingerprint": "da52a454cc14f375c3f9950f5a8159b9f7a453eb453de60e0cc982b9b65f5d65",
+  "runtime_seconds": 30127.637578292,
+  "software_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9 (main, Dec 21 2025, 15:52:52) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "scikit_learn": "1.5.1"
+  },
+  "source_sha256": {
+    "experiments/downstream_evaluation.py": "1b60dd69fb8b00b21310f462d775c700f46b34bc358b671840f2c8f5d0d72e18",
+    "experiments/phase6_part2b_ablation.py": "942dff1a58ed77c6dc3ec59b142c2d0b9c46d37a4fde323e20abd78bb755382d",
+    "experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z/classification_results.csv": "90b8a6d3c7bbb9167970ee4b32fba76b1126af49261b5eb34de5ffafd56adfc3",
+    "experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z/config.json": "6c2526cb3d371ed7f903cd7988e600951508154165ec1b2f87c2f54e116ac41f",
+    "experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z/regression_results.csv": "3e968af103bbecdce14b2100eb1ee860f3c3b4ad717b8e5ab2deae57ba03a3b6",
+    "experiments/run_real_datasets.py": "4785c5bd1de067773c39d9a5dd4e3d8fd1aba908cd1fd5268c7a8b802e78daf0",
+    "ml-service/app/services/imputation_config.py": "e4410b6cf63cc90a1f53c0342abbb3ac85222452841356fb5c40a54bb7760a34"
+  },
+  "statistical_note": "Ablation arms are matched configurations; MI draws are nested and are not independent experimental units."
+}

@@ -1,0 +1,51 @@
+DTYPE soybean.date: metadata=nominal raw=category final=category nunique=7
+DTYPE soybean.plant-stand: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.precip: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.temp: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.hail: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.crop-hist: metadata=nominal raw=category final=category nunique=4
+DTYPE soybean.area-damaged: metadata=nominal raw=category final=category nunique=4
+DTYPE soybean.severity: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.seed-tmt: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.germination: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.plant-growth: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.leaves: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.leafspots-halo: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.leafspots-marg: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.leafspot-size: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.leaf-shread: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.leaf-malf: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.leaf-mild: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.stem: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.lodging: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.stem-cankers: metadata=nominal raw=category final=category nunique=4
+DTYPE soybean.canker-lesion: metadata=nominal raw=category final=category nunique=4
+DTYPE soybean.fruiting-bodies: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.external-decay: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.mycelium: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.int-discolor: metadata=nominal raw=category final=category nunique=3
+DTYPE soybean.sclerotia: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.fruit-pods: metadata=nominal raw=category final=category nunique=4
+DTYPE soybean.fruit-spots: metadata=nominal raw=category final=category nunique=4
+DTYPE soybean.seed: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.mold-growth: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.seed-discolor: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.seed-size: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.shriveling: metadata=nominal raw=category final=category nunique=2
+DTYPE soybean.roots: metadata=nominal raw=category final=category nunique=3
+LOADED soybean: rows=683 features=35 natural_missing=0.0978 OpenML=42v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/recovery_shared_protocol_b_masks/soybean/runner_output
+Successfully loaded 1 of 1 requested datasets.
+   name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+soybean     683          0             35                  0.097762      loaded
+
+Protocol B (natural missingness) rows: 240
+                          accuracy  auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset method                                                                             
+soybean iterative_single  0.933135  NaN                   NaN                      0.696827
+        knn5              0.933135  NaN                   NaN                      0.696827
+        mean              0.933135  NaN                   NaN                      0.696827
+        median            0.933135  NaN                   NaN                      0.696827
+
+Protocol B MICE did not win on 0 paired dataset/metric comparisons.

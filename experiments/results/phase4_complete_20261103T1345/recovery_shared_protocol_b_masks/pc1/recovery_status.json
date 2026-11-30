@@ -1,0 +1,9 @@
+{
+  "dataset": "pc1",
+  "status": "skipped_no_natural_missingness",
+  "elapsed_seconds": 0.022410542000216083,
+  "protocol_b_status": "skipped_no_natural_missingness",
+  "protocol_b_nfcp_status": "skipped",
+  "rows": 0,
+  "failure_count": 0
+}

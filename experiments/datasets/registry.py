@@ -75,6 +75,8 @@ DATASETS: dict[str, DatasetSpec] = {
         DatasetSpec("diabetes", "OpenML:diabetes", 37, 1, "class", "classification", 768, 8, 0, 0.1061,
                     "Pima Indians Diabetes; zero values in plas/pres/skin/insu/mass are treated as sentinel missing, not observed measurements.",
                     ("plas", "pres", "skin", "insu", "mass")),
+        DatasetSpec("house_prices", "OpenML:house_prices", 42165, 1, "SalePrice", "regression", 1460, 37, 43, 0.0596,
+                    "Ames Housing; OpenML copy of the Kaggle training dataset (De Cock, 2011); source license terms should be verified before redistribution."),
         DatasetSpec("telco-customer-churn", "OpenML:telco-customer-churn", 42178, 1, "Churn", "classification", 7043, 4, 15, 0.0008,
                     "IBM Telco Customer Churn; OpenML copy; license not stated in OpenML metadata."),
         DatasetSpec("pc1", "OpenML:pc1", 1068, 1, "defects", "classification", 1109, 21, 0, 0.0,

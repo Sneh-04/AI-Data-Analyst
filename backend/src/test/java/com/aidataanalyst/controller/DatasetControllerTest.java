@@ -1,5 +1,6 @@
 package com.aidataanalyst.controller;
 
+import com.aidataanalyst.dto.DatasetAnalysisOptions;
 import com.aidataanalyst.repository.DatasetHealthScoreRepository;
 import com.aidataanalyst.entity.Dataset;
 import com.aidataanalyst.service.ChatPersistenceService;
@@ -11,6 +12,7 @@ import com.aidataanalyst.service.ForecastPersistenceService;
 import com.aidataanalyst.service.MlServiceClient;
 import com.aidataanalyst.service.ReportGenerationService;
 import com.aidataanalyst.service.VersioningService;
+import com.aidataanalyst.service.TabularFileParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -34,6 +36,7 @@ class DatasetControllerTest {
     private DatasetAccessService datasetAccessService;
     private DatasetDeletionService datasetDeletionService;
     private DatasetStorageService datasetStorageService;
+    private VersioningService versioningService;
     private ReportGenerationService reportGenerationService;
     private DatasetController controller;
     private Authentication authentication;
@@ -44,6 +47,7 @@ class DatasetControllerTest {
         datasetAccessService = mock(DatasetAccessService.class);
         datasetDeletionService = mock(DatasetDeletionService.class);
         datasetStorageService = mock(DatasetStorageService.class);
+        versioningService = mock(VersioningService.class);
         reportGenerationService = mock(ReportGenerationService.class);
         controller = new DatasetController(
                 mlServiceClient,
@@ -52,7 +56,7 @@ class DatasetControllerTest {
                 datasetDeletionService,
                 mock(DatasetHealthScorePersistenceService.class),
                 datasetStorageService,
-                mock(VersioningService.class),
+                versioningService,
                 reportGenerationService,
                 mock(ForecastPersistenceService.class),
                 mock(ChatPersistenceService.class));
@@ -187,18 +191,103 @@ class DatasetControllerTest {
     }
 
     @Test
-    void statsEndpointsForwardRequestAfterOwnershipCheck() {
-        Map<String, Object> request = Map.of("records", "sample");
+    void statsEndpointsUseServerStoredRowsAfterOwnershipCheck() {
+        Dataset dataset = new Dataset(1L, 42L, "source.csv", "datasets/source.csv", 1, 1);
+        List<Map<String, Object>> rows = List.of(Map.of("x", 1.0));
+        Map<String, Object> request = Map.of("records", rows);
+        when(datasetAccessService.requireOwnedDataset(17L, "analyst@example.test")).thenReturn(dataset);
+        when(datasetStorageService.readRecordsFromPath("datasets/source.csv")).thenReturn(rows);
 
-        controller.numericStats(17L, request, authentication);
-        controller.categoricalStats(17L, request, authentication);
-        controller.correlationStats(17L, request, authentication);
+        controller.numericStats(17L, null, authentication);
+        controller.categoricalStats(17L, null, authentication);
+        controller.correlationStats(17L, null, authentication);
 
         verify(datasetAccessService, org.mockito.Mockito.times(3))
                 .requireOwnedDataset(17L, "analyst@example.test");
+        verify(datasetStorageService, org.mockito.Mockito.times(3)).readRecordsFromPath("datasets/source.csv");
         verify(mlServiceClient).numericStats(request);
         verify(mlServiceClient).categoricalStats(request);
         verify(mlServiceClient).correlationStats(request);
+    }
+
+    @Test
+    void profilingUsesAuthorizedStoredRowsAndReturnsSourceVersionMetadata() {
+        Dataset dataset = new Dataset(1L, 42L, "source.csv", "datasets/source.csv", 1, 1);
+        List<Map<String, Object>> rows = List.of(Map.of("x", 1.0));
+        var stored = new DatasetStorageService.StoredDataset(
+                new TabularFileParser.ParsedTable(List.of("x"), rows), "abc123", null);
+        Map<String, Object> payload = Map.of(
+                "columns", List.of("x"), "records", rows, "sentinel_values", List.of());
+        when(datasetAccessService.requireOwnedDataset(17L, "analyst@example.test")).thenReturn(dataset);
+        when(datasetStorageService.readStoredDatasetForAnalysisFromPath("datasets/source.csv", null))
+                .thenReturn(stored);
+        when(mlServiceClient.profileDataset(payload)).thenReturn(Map.of("row_count", 1));
+
+        var response = controller.profile(17L, null, authentication);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        Map<String, Object> result = response.getBody();
+        assertEquals(1, result.get("row_count"));
+        @SuppressWarnings("unchecked")
+        Map<String, Object> source = (Map<String, Object>) result.get("source");
+        assertEquals(17L, source.get("dataset_id"));
+        assertEquals(null, source.get("version_number"));
+        assertEquals("abc123", source.get("sha256"));
+        verify(datasetAccessService).requireOwnedDataset(17L, "analyst@example.test");
+        verify(mlServiceClient).profileDataset(payload);
+    }
+
+    @Test
+    void profilingReturnsConsistentPayloadTooLargeResponseForStoredDatasetLimit() {
+        Dataset dataset = new Dataset(1L, 42L, "source.csv", "datasets/source.csv", 1, 1);
+        when(datasetAccessService.requireOwnedDataset(17L, "analyst@example.test")).thenReturn(dataset);
+        when(datasetStorageService.readStoredDatasetForAnalysisFromPath("datasets/source.csv", null))
+                .thenThrow(new ResponseStatusException(
+                        HttpStatus.PAYLOAD_TOO_LARGE, "Dataset exceeds the supported profiling size limit."));
+
+        var response = controller.profile(17L, null, authentication);
+
+        assertEquals(HttpStatus.PAYLOAD_TOO_LARGE, response.getStatusCode());
+        assertEquals(
+                "Dataset exceeds the supported profiling size limit.",
+                response.getBody().get("message"));
+        org.mockito.Mockito.verifyNoInteractions(mlServiceClient);
+    }
+
+    @Test
+    void profilingRejectsAnotherUsersDatasetBeforeReadingOrForwardingRows() {
+        when(datasetAccessService.requireOwnedDataset(17L, "analyst@example.test"))
+                .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Dataset not found"));
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> controller.profile(17L, new DatasetAnalysisOptions(null, List.of()), authentication));
+
+        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
+        org.mockito.Mockito.verifyNoInteractions(mlServiceClient, datasetStorageService);
+    }
+
+    @Test
+    void profilingResolvesRequestedOwnedVersionBeforeReading() {
+        Dataset dataset = new Dataset(1L, 42L, "source.csv", "datasets/source.csv", 1, 1);
+        List<Map<String, Object>> rows = List.of(Map.of("x", 2.0));
+        var stored = new DatasetStorageService.StoredDataset(
+                new TabularFileParser.ParsedTable(List.of("x"), rows), "version-hash", 2);
+        when(datasetAccessService.requireOwnedDataset(17L, "analyst@example.test")).thenReturn(dataset);
+        when(versioningService.requireOwnedVersionStoragePath(17L, 2, "analyst@example.test"))
+                .thenReturn("dataset-17-version-2.csv");
+        when(datasetStorageService.readStoredDatasetForAnalysisFromPath("dataset-17-version-2.csv", 2))
+                .thenReturn(stored);
+        when(mlServiceClient.analyzeMissingness(org.mockito.ArgumentMatchers.anyMap()))
+                .thenReturn(Map.of("row_count", 1));
+
+        controller.missingness(17L, new DatasetAnalysisOptions(2, List.of("Unknown")), authentication);
+
+        verify(datasetStorageService).readStoredDatasetForAnalysisFromPath("dataset-17-version-2.csv", 2);
+        var forwarded = forClass(Map.class);
+        verify(mlServiceClient).analyzeMissingness(forwarded.capture());
+        assertEquals(List.of("Unknown"), forwarded.getValue().get("sentinel_values"));
+        assertEquals(rows, forwarded.getValue().get("records"));
     }
 
     @Test

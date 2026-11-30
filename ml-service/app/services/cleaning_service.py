@@ -5,16 +5,24 @@ Upgrades over the original repo's utils/data_cleaner.py:
 - Automated dtype inference suggestions
 - Every operation returns a diff summary for audit/versioning (DB-ready)
 """
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 import math
 from numbers import Real
 
 import numpy as np
 import pandas as pd
 from sklearn.experimental import enable_iterative_imputer as _enable_iterative_imputer
-from sklearn.impute import IterativeImputer, KNNImputer
+from sklearn.impute import KNNImputer
 from sklearn.ensemble import IsolationForest
-from sklearn.linear_model import BayesianRidge
+
+from app.services.imputation_config import NFCP_DEFAULT_IMPUTATIONS, make_nfcp_imputer
+from app.services.imputation_validation import (
+    is_date_like_string_column,
+    normalize_domain_constraints,
+    resolve_identifier_columns,
+    validate_dataframe_schema,
+    validate_record_schema,
+)
 
 _MICE_MAX_CELLS = 2_000_000
 
@@ -29,7 +37,7 @@ def normalize_missing_values(df: pd.DataFrame) -> pd.DataFrame:
 
 def _multiple_impute_column(
     series: pd.Series,
-    n_imputations: int = 5,
+    n_imputations: int = NFCP_DEFAULT_IMPUTATIONS,
     random_state: int = 42,
     delta: float = 0.0,
 ) -> tuple[pd.Series, dict]:
@@ -55,14 +63,20 @@ def _multiple_impute_column(
 
 def _multiple_impute_dataframe(
     df: pd.DataFrame,
-    n_imputations: int = 5,
+    n_imputations: int = NFCP_DEFAULT_IMPUTATIONS,
     random_state: int = 42,
     mnar_deltas: Mapping[str, float] | None = None,
+    exclude_columns: set[str] | None = None,
+    domain_constraints: Mapping[str, Mapping] | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     """Impute numeric columns from other features using stochastic chained models."""
     if n_imputations < 2:
         raise ValueError("n_imputations must be at least 2")
-    numeric_columns = df.select_dtypes(include=[np.number]).columns.tolist()
+    excluded = set(exclude_columns or ())
+    numeric_columns = [
+        col for col in df.select_dtypes(include=[np.number]).columns
+        if col not in excluded
+    ]
     usable_columns = [col for col in numeric_columns if df[col].notna().any()]
     if not usable_columns:
         return df.copy(), {}
@@ -84,32 +98,64 @@ def _multiple_impute_dataframe(
         return filled_df, {col: uncertainty}
 
     observed_values = numeric_data.to_numpy()
-    lower_bounds = np.nanmin(observed_values, axis=0)
-    upper_bounds = np.nanmax(observed_values, axis=0)
+    centers = numeric_data.mean().to_numpy(dtype=float)
+    scales = numeric_data.std(ddof=0).replace(0, 1.0).to_numpy(dtype=float)
+    scaled_values = (observed_values - centers) / scales
+    lower_bounds = np.full(len(usable_columns), -np.inf)
+    upper_bounds = np.full(len(usable_columns), np.inf)
+    column_positions = {column: index for index, column in enumerate(usable_columns)}
+    for column, constraint in (domain_constraints or {}).items():
+        if column not in column_positions:
+            continue
+        position = column_positions[column]
+        if constraint["min_value"] is not None:
+            lower_bounds[position] = (constraint["min_value"] - centers[position]) / scales[position]
+        if constraint["max_value"] is not None:
+            upper_bounds[position] = (constraint["max_value"] - centers[position]) / scales[position]
     samples = []
     for draw in range(n_imputations):
-        imputer = IterativeImputer(
-            estimator=BayesianRidge(),
+        imputer = make_nfcp_imputer(
+            random_state + draw,
             sample_posterior=True,
-            max_iter=10,
-            random_state=random_state + draw,
             min_value=lower_bounds,
             max_value=upper_bounds,
             skip_complete=True,
         )
-        sample = imputer.fit_transform(numeric_data)
+        sample = imputer.fit_transform(scaled_values)
         for column_index, col in enumerate(usable_columns):
             delta = (mnar_deltas or {}).get(col, 0.0)
             if delta:
-                sample[missing_masks[col].to_numpy(), column_index] += delta
+                sample[missing_masks[col].to_numpy(), column_index] += (
+                    delta / scales[column_index]
+                )
         samples.append(sample)
 
     sample_array = np.stack(samples)
+    sample_array = sample_array * scales + centers
     point_estimates = sample_array.mean(axis=0)
     uncertainty = sample_array.std(axis=0, ddof=1)
     missing_array = missing_masks.to_numpy()
     observed_array = numeric_data.to_numpy()
     point_estimates[~missing_array] = observed_array[~missing_array]
+    for column, constraint in (domain_constraints or {}).items():
+        if column not in column_positions:
+            continue
+        position = column_positions[column]
+        missing = missing_array[:, position]
+        if constraint["integer"]:
+            point_estimates[missing, position] = np.rint(
+                point_estimates[missing, position]
+            )
+        values = point_estimates[missing, position]
+        if (
+            (constraint["min_value"] is not None and np.any(values < constraint["min_value"]))
+            or (constraint["max_value"] is not None and np.any(values > constraint["max_value"]))
+            or (
+                constraint["integer"]
+                and not np.equal(values, np.rint(values)).all()
+            )
+        ):
+            raise ValueError(f"imputed values in {column!r} violate its domain constraints")
     if np.any(missing_array & ~np.isfinite(point_estimates)):
         raise ValueError("Multiple imputation produced non-finite values for missing numeric cells")
 
@@ -133,6 +179,8 @@ def fill_missing_values(
     custom_strategies=None,
     random_state: int = 42,
     mnar_deltas: Mapping[str, float] | None = None,
+    domain_constraints: Mapping[str, Mapping] | None = None,
+    identifier_columns: Sequence[str] | None = None,
 ) -> tuple[pd.DataFrame, list[dict]]:
     """Fill missing cells; optional additive deltas provide MNAR sensitivity scenarios.
 
@@ -144,9 +192,30 @@ def fill_missing_values(
     cleaned_df = df.copy()
     repair_log = []
     deltas = dict(mnar_deltas or {})
-
     if deltas and strategy != "multiple":
         raise ValueError("mnar_deltas can only be used with strategy='multiple'")
+    if domain_constraints and strategy != "multiple":
+        raise ValueError("domain_constraints can only be used with strategy='multiple'")
+    if identifier_columns and strategy != "multiple":
+        raise ValueError("identifier_columns can only be used with strategy='multiple'")
+    if strategy not in {"auto", "knn", "multiple", "custom"}:
+        raise ValueError(f"unsupported imputation strategy: {strategy}")
+    if strategy == "custom" and not custom_strategies:
+        raise ValueError("custom_strategies must be supplied when strategy='custom'")
+    if strategy == "custom":
+        unknown_custom_columns = set(custom_strategies) - set(cleaned_df.columns)
+        if unknown_custom_columns:
+            raise ValueError(
+                f"custom strategies refer to unknown columns: {sorted(unknown_custom_columns)}"
+            )
+        unsupported_custom = set(custom_strategies.values()) - {
+            "mean", "median", "mode", "zero", "drop"
+        }
+        if unsupported_custom:
+            raise ValueError(
+                f"unsupported custom strategy value(s): {sorted(unsupported_custom)}"
+            )
+
     for col, delta in deltas.items():
         if col not in cleaned_df.columns:
             raise ValueError(f"mnar_deltas contains unknown column: {col}")
@@ -154,6 +223,9 @@ def fill_missing_values(
             raise ValueError(f"MNAR delta requires a numeric column: {col}")
         if isinstance(delta, bool) or not isinstance(delta, Real) or not math.isfinite(delta):
             raise ValueError(f"MNAR delta for {col} must be a finite number")
+        observed_values = set(cleaned_df[col].dropna().unique())
+        if observed_values and observed_values.issubset({0, 1}):
+            raise ValueError(f"MNAR delta does not support binary column: {col}")
 
     def record_filled_cells(
         before_missing: pd.Series,
@@ -177,9 +249,65 @@ def fill_missing_values(
             repair_log.append(entry)
 
     if strategy == "multiple":
+        validate_dataframe_schema(cleaned_df)
+        constraints = normalize_domain_constraints(cleaned_df, domain_constraints)
+        all_missing = cleaned_df.columns[cleaned_df.isna().all()].tolist()
+        if all_missing:
+            raise ValueError(
+                "all-missing columns cannot be imputed reliably: "
+                + ", ".join(all_missing)
+            )
+        missing_datetime = [
+            col for col in cleaned_df.columns
+            if (
+                pd.api.types.is_datetime64_any_dtype(cleaned_df[col].dtype)
+                or is_date_like_string_column(cleaned_df[col])
+            )
+            and cleaned_df[col].isna().any()
+        ]
+        if missing_datetime:
+            raise ValueError(
+                "multiple imputation does not support missing datetime columns: "
+                + ", ".join(missing_datetime)
+            )
+
         numeric_cols = list(cleaned_df.select_dtypes(include=[np.number]).columns)
-        cols_with_gaps = [col for col in numeric_cols if cleaned_df[col].isna().any()]
-        observed_cols = [col for col in numeric_cols if cleaned_df[col].notna().any()]
+        id_columns = resolve_identifier_columns(
+            list(cleaned_df.columns), identifier_columns
+        )
+        missing_ids = [col for col in id_columns if cleaned_df[col].isna().any()]
+        if missing_ids:
+            raise ValueError(
+                "identifier columns cannot be imputed; repair missing identifiers first: "
+                + ", ".join(sorted(missing_ids))
+            )
+        constant_columns = {
+            col: cleaned_df[col].dropna().iloc[0]
+            for col in numeric_cols
+            if cleaned_df[col].nunique(dropna=True) == 1
+        }
+        for col, value in constant_columns.items():
+            missing = cleaned_df[col].isna()
+            if missing.any():
+                cleaned_df.loc[missing, col] = value
+                record_filled_cells(missing, col, "constant")
+        binary_numeric = [
+            col for col in numeric_cols
+            if col not in constant_columns
+            and set(cleaned_df[col].dropna().unique()).issubset({0, 1})
+        ]
+        cols_with_gaps = [
+            col for col in numeric_cols
+            if cleaned_df[col].isna().any()
+            and col not in binary_numeric
+            and col not in id_columns
+        ]
+        observed_cols = [
+            col for col in numeric_cols
+            if cleaned_df[col].notna().any()
+            and col not in id_columns
+            and col not in constant_columns
+        ]
         feature_aware = (
             cols_with_gaps
             and len(observed_cols) >= 2
@@ -188,7 +316,11 @@ def fill_missing_values(
         if feature_aware:
             missing_masks = {col: cleaned_df[col].isna() for col in cols_with_gaps}
             cleaned_df, uncertainty_by_column = _multiple_impute_dataframe(
-                cleaned_df, random_state=random_state, mnar_deltas=deltas
+                cleaned_df,
+                random_state=random_state,
+                mnar_deltas=deltas,
+                exclude_columns=set(binary_numeric) | id_columns | set(constant_columns),
+                domain_constraints=constraints,
             )
             for col in cols_with_gaps:
                 record_filled_cells(
@@ -205,10 +337,34 @@ def fill_missing_values(
                     random_state=random_state,
                     delta=deltas.get(col, 0.0),
                 )
+                if col in constraints:
+                    constraint = constraints[col]
+                    imputed = before_missing
+                    if constraint["integer"]:
+                        cleaned_df.loc[imputed, col] = np.rint(
+                            cleaned_df.loc[imputed, col].to_numpy(dtype=float)
+                        )
+                    values = cleaned_df.loc[imputed, col].to_numpy(dtype=float)
+                    if (
+                        (constraint["min_value"] is not None and np.any(values < constraint["min_value"]))
+                        or (constraint["max_value"] is not None and np.any(values > constraint["max_value"]))
+                        or (
+                            constraint["integer"]
+                            and not np.equal(values, np.rint(values)).all()
+                        )
+                    ):
+                        raise ValueError(
+                            f"imputed values in {col!r} violate its domain constraints"
+                        )
                 record_filled_cells(
                     before_missing, col, "multiple_imputation_marginal_fallback", uncertainty_map
                 )
-        for col in cleaned_df.select_dtypes(include=["object", "category", "string"]).columns:
+        mode_columns = cleaned_df.select_dtypes(
+            include=["object", "category", "string", "bool"]
+        ).columns
+        for col in list(mode_columns) + [
+            col for col in binary_numeric if col not in mode_columns
+        ]:
             if cleaned_df[col].isnull().sum() > 0:
                 before_missing = cleaned_df[col].isna()
                 mode_val = cleaned_df[col].mode()
@@ -227,7 +383,9 @@ def fill_missing_values(
             for col in usable_cols:
                 record_filled_cells(missing_masks[col], col, "knn")
         # non-numeric columns still fall back to mode
-        for col in cleaned_df.select_dtypes(include=["object", "category", "string"]).columns:
+        for col in cleaned_df.select_dtypes(
+            include=["object", "category", "string", "bool"]
+        ).columns:
             if cleaned_df[col].isnull().sum() > 0:
                 before_missing = cleaned_df[col].isna()
                 mode_val = cleaned_df[col].mode()
@@ -237,8 +395,6 @@ def fill_missing_values(
 
     if custom_strategies:
         for col, strat in custom_strategies.items():
-            if col not in cleaned_df.columns:
-                continue
             before_missing = cleaned_df[col].isna()
             if strat == "mean" and pd.api.types.is_numeric_dtype(cleaned_df[col]):
                 cleaned_df[col] = cleaned_df[col].fillna(cleaned_df[col].mean())

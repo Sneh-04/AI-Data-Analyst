@@ -1,0 +1,55 @@
+{
+  "cache_and_manifest_hashes_verified_unchanged": true,
+  "cache_and_manifest_mutation_bypassed": true,
+  "datasets_requested": [
+    "adult",
+    "heart-statlog",
+    "breast-w",
+    "hepatitis",
+    "cylinder-bands",
+    "soybean",
+    "credit-approval",
+    "dermatology",
+    "mushroom",
+    "credit-g",
+    "bank-marketing",
+    "wine-quality-red",
+    "diabetes",
+    "telco-customer-churn",
+    "pc1"
+  ],
+  "mask_rates_protocol_a": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "max_rows": 5000,
+  "mechanisms_protocol_a": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "methods": [
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "mice_multiple_NEW"
+  ],
+  "n_imputations": 20,
+  "nfcp_excluded_feature_types": [
+    "binary_numeric",
+    "categorical"
+  ],
+  "nfcp_supported_feature_types": [
+    "continuous_numeric",
+    "integer_numeric"
+  ],
+  "output_layout": "one runner subdirectory per dataset with incremental aggregate result CSVs",
+  "phase": "Phase 4 complete real-world dataset evaluation",
+  "protocol": "both",
+  "protocol_b_eligibility": "existing runner only executes when naturally missing predictor cells exist",
+  "repeats": 12,
+  "seed": 42,
+  "total_wall_seconds": 0.042773749999469146
+}

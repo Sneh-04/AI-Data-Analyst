@@ -1,0 +1,28 @@
+{
+  "classification_datasets": [
+    "diabetes",
+    "hepatitis",
+    "pc1",
+    "telco-customer-churn",
+    "wine-quality-red"
+  ],
+  "classification_methods": [
+    "complete_data",
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "mice_proper",
+    "missforest",
+    "nfcp_mi"
+  ],
+  "dataset_failures": [],
+  "n_classification_failed": 0,
+  "n_classification_rows": 2400,
+  "n_imputations": 2,
+  "n_regression_failed": 0,
+  "n_regression_rows": 0,
+  "process_peak_rss_bytes": 1322385408,
+  "regression_datasets": [],
+  "runtime_seconds": 383.3737615410064
+}

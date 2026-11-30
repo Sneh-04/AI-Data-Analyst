@@ -1,0 +1,72 @@
+ROW CAP telco-customer-churn: stratified 7043 -> 5000 (max_rows=5000, seed=42)
+DTYPE telco-customer-churn.gender: metadata=string raw=str final=category nunique=2
+DTYPE telco-customer-churn.SeniorCitizen: metadata=numeric raw=int64 final=int64 nunique=2
+DTYPE telco-customer-churn.Partner: metadata=string raw=str final=category nunique=2
+DTYPE telco-customer-churn.Dependents: metadata=string raw=str final=category nunique=2
+DTYPE telco-customer-churn.tenure: metadata=numeric raw=int64 final=int64 nunique=73
+DTYPE telco-customer-churn.PhoneService: metadata=string raw=str final=category nunique=2
+DTYPE telco-customer-churn.MultipleLines: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.InternetService: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.OnlineSecurity: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.OnlineBackup: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.DeviceProtection: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.TechSupport: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.StreamingTV: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.StreamingMovies: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.Contract: metadata=string raw=str final=category nunique=3
+DTYPE telco-customer-churn.PaperlessBilling: metadata=string raw=str final=category nunique=2
+DTYPE telco-customer-churn.PaymentMethod: metadata=string raw=str final=category nunique=4
+DTYPE telco-customer-churn.MonthlyCharges: metadata=numeric raw=float64 final=float64 nunique=1585
+DTYPE telco-customer-churn.TotalCharges: metadata=string raw=str final=float64 nunique=6531
+NUMERIC COERCION telco-customer-churn.TotalCharges: new_missing=11
+LOADED telco-customer-churn: rows=5000 features=19 natural_missing=0.0001 OpenML=42178v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/datasets/telco-customer-churn/runner_output
+Successfully loaded 1 of 1 requested datasets.
+                name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+telco-customer-churn    7043          4             15                  0.000074      loaded
+
+Protocol A rows: 540
+method
+iterative_single     1.185550
+knn5                 1.200387
+mean                 1.185550
+median               1.230019
+mice_multiple_NEW    1.185550
+Protocol A MICE did not win on 18 paired dataset/mechanism/metric comparisons.
+             dataset mechanism                 metric               vs  mean_loss_diff  p_holm
+telco-customer-churn       MAR           numeric_rmse             mean             0.0     1.0
+telco-customer-churn       MAR           numeric_rmse iterative_single             0.0     1.0
+telco-customer-churn      MCAR           numeric_rmse             mean             0.0     1.0
+telco-customer-churn      MCAR           numeric_rmse iterative_single             0.0     1.0
+telco-customer-churn      MNAR           numeric_rmse             mean             0.0     1.0
+telco-customer-churn      MNAR           numeric_rmse iterative_single             0.0     1.0
+telco-customer-churn       MAR categorical_error_rate             mean             0.0     1.0
+telco-customer-churn       MAR categorical_error_rate           median             0.0     1.0
+telco-customer-churn       MAR categorical_error_rate             knn5             0.0     1.0
+telco-customer-churn       MAR categorical_error_rate iterative_single             0.0     1.0
+telco-customer-churn      MCAR categorical_error_rate             mean             0.0     1.0
+telco-customer-churn      MCAR categorical_error_rate           median             0.0     1.0
+telco-customer-churn      MCAR categorical_error_rate             knn5             0.0     1.0
+telco-customer-churn      MCAR categorical_error_rate iterative_single             0.0     1.0
+telco-customer-churn      MNAR categorical_error_rate             mean             0.0     1.0
+telco-customer-churn      MNAR categorical_error_rate           median             0.0     1.0
+telco-customer-churn      MNAR categorical_error_rate             knn5             0.0     1.0
+telco-customer-churn      MNAR categorical_error_rate iterative_single             0.0     1.0
+
+Protocol B (natural missingness) rows: 300
+                                        accuracy       auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset              method                                                                                   
+telco-customer-churn iterative_single   0.793100  0.828190              0.997770                      0.507049
+                     knn5               0.793833  0.828444              0.375961                      0.509780
+                     mean               0.793100  0.828190              1.001829                      0.509898
+                     median             0.793583  0.828249              1.037696                      0.509450
+                     mice_multiple_NEW  0.793100  0.828190              0.996690                      0.510116
+
+Protocol B MICE did not win on 5 paired dataset/metric comparisons.
+             dataset               metric               vs  mean_loss_diff       p_holm
+telco-customer-churn             accuracy             mean        0.000000 1.000000e+00
+telco-customer-churn             accuracy           median        0.000483 1.000000e+00
+telco-customer-churn             accuracy             knn5        0.000733 1.000000e+00
+telco-customer-churn             accuracy iterative_single        0.000000 1.000000e+00
+telco-customer-churn heldout_numeric_rmse             knn5        0.620729 1.955467e-10

@@ -1,0 +1,50 @@
+DTYPE diabetes.preg: metadata=numeric raw=int64 final=int64 nunique=17
+DTYPE diabetes.plas: metadata=numeric raw=int64 final=float64 nunique=136
+DTYPE diabetes.pres: metadata=numeric raw=int64 final=float64 nunique=47
+DTYPE diabetes.skin: metadata=numeric raw=int64 final=float64 nunique=51
+DTYPE diabetes.insu: metadata=numeric raw=int64 final=float64 nunique=186
+DTYPE diabetes.mass: metadata=numeric raw=float64 final=float64 nunique=248
+DTYPE diabetes.pedi: metadata=numeric raw=float64 final=float64 nunique=517
+DTYPE diabetes.age: metadata=numeric raw=int64 final=int64 nunique=52
+LOADED diabetes: rows=768 features=8 natural_missing=0.1061 OpenML=37v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/recovery_final_metrics_masks/diabetes/runner_output
+Successfully loaded 1 of 1 requested datasets.
+    name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+diabetes     768          8              0                   0.10612      loaded
+
+Protocol A rows: 540
+method
+iterative_single     1.650020
+knn5                 1.563743
+mean                 1.650020
+median               1.810332
+mice_multiple_NEW    1.650020
+Protocol A MICE did not win on 8 paired dataset/mechanism/metric comparisons.
+ dataset mechanism       metric               vs  mean_loss_diff       p_holm
+diabetes       MAR numeric_rmse             mean        0.000000 1.000000e+00
+diabetes       MAR numeric_rmse             knn5        0.152481 7.858034e-10
+diabetes       MAR numeric_rmse iterative_single        0.000000 1.000000e+00
+diabetes      MCAR numeric_rmse             mean        0.000000 1.000000e+00
+diabetes      MCAR numeric_rmse iterative_single        0.000000 1.000000e+00
+diabetes      MNAR numeric_rmse             mean        0.000000 1.000000e+00
+diabetes      MNAR numeric_rmse             knn5        0.108886 1.038215e-05
+diabetes      MNAR numeric_rmse iterative_single        0.000000 1.000000e+00
+
+Protocol B (natural missingness) rows: 300
+                            accuracy       auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset  method                                                                                   
+diabetes iterative_single   0.758452  0.826299              0.998897                           NaN
+         knn5               0.755860  0.825644              0.948910                           NaN
+         mean               0.758452  0.826299              0.998897                           NaN
+         median             0.762153  0.827482              1.021693                           NaN
+         mice_multiple_NEW  0.758452  0.826299              0.998897                           NaN
+
+Protocol B MICE did not win on 6 paired dataset/metric comparisons.
+ dataset               metric               vs  mean_loss_diff       p_holm
+diabetes             accuracy             mean        0.000000 1.000000e+00
+diabetes             accuracy           median        0.003701 8.781882e-01
+diabetes             accuracy iterative_single        0.000000 1.000000e+00
+diabetes heldout_numeric_rmse             mean        0.000000 1.000000e+00
+diabetes heldout_numeric_rmse             knn5        0.049986 2.260040e-07
+diabetes heldout_numeric_rmse iterative_single        0.000000 1.000000e+00

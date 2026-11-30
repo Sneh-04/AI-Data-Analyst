@@ -1,0 +1,22 @@
+{
+  "dataset": "mushroom",
+  "status": "completed",
+  "elapsed_seconds": 38.67558304100021,
+  "protocol_a_status": "completed",
+  "protocol_b_status": "completed",
+  "protocol_b_rows": 240,
+  "protocol_a_rows": 432,
+  "protocol_timings": [
+    {
+      "protocol": "A",
+      "seconds": 8.444605833001333,
+      "rows": 432,
+      "skip_reason": null
+    },
+    {
+      "protocol": "B",
+      "seconds": 30.156412250000358,
+      "rows": 240
+    }
+  ]
+}

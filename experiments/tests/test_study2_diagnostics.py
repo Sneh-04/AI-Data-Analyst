@@ -72,6 +72,16 @@ def test_variance_decomposition_marks_undefined_riv_without_success_fallback():
     assert result["between_variance_share"] == 1.0
 
 
+def test_variance_decomposition_labels_zero_over_zero_riv_as_defined_zero():
+    result = variance_decomposition(0.0, 0.0, 20, complete_data_df=20)
+
+    assert result["total_variance"] == 0.0
+    assert result["relative_increase_in_variance"] == 0.0
+    assert result["relative_increase_in_variance_status"] == "defined_zero_variance"
+    assert result["fraction_of_missing_information"] is None
+    assert result["finite_df_adjusted_fmi"] is None
+
+
 def test_paired_coverage_difference_uses_only_valid_intervals_in_both_methods():
     method = [
         {"replicate_id": i, "status": "success", "ci_lower": 0, "ci_upper": 2, "truth": 1}

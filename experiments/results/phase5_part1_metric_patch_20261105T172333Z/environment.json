@@ -1,0 +1,46 @@
+{
+  "hardware": {
+    "logical_cpu_count": 8,
+    "machine": "arm64",
+    "memory_bytes": 8589934592,
+    "platform": "macOS-26.7.2-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "imputation_benchmark": {
+    "imputations": 20,
+    "mask_rates": [
+      0.1
+    ],
+    "mechanisms": [
+      "mcar"
+    ],
+    "methods": {
+      "iterative_bayesian_ridge": {
+        "fits": 1,
+        "max_iter": 10,
+        "model": "BayesianRidge",
+        "sample_posterior": false
+      },
+      "knn_k5": {
+        "n_neighbors": 5
+      },
+      "proposed_iterative_multiple": {
+        "draws": 20,
+        "max_iter": 10,
+        "model": "BayesianRidge",
+        "sample_posterior": true
+      }
+    },
+    "runtime_scope": "method fit/imputation; separate shared preprocessing and evaluation",
+    "seed": 42,
+    "timing_repetitions": 5,
+    "timing_warmups": 1,
+    "trials": 1
+  },
+  "numpy": "1.26.4",
+  "pandas": "2.2.2",
+  "python": "3.11.9",
+  "scikit-learn": "1.5.1",
+  "scipy": "1.15.3",
+  "statsmodels": "0.14.2"
+}

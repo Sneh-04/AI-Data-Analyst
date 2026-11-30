@@ -3,6 +3,8 @@ package com.aidataanalyst.service;
 import com.aidataanalyst.entity.Dataset;
 import com.aidataanalyst.entity.DatasetDeletionJob;
 import com.aidataanalyst.entity.DatasetVersion;
+import com.aidataanalyst.entity.ImputationRun;
+import com.aidataanalyst.entity.ImputationSourceSnapshot;
 import com.aidataanalyst.entity.Report;
 import com.aidataanalyst.entity.User;
 import com.aidataanalyst.repository.DatasetDeletionJobRepository;
@@ -10,6 +12,9 @@ import com.aidataanalyst.repository.DatasetRepository;
 import com.aidataanalyst.repository.DatasetVersionRepository;
 import com.aidataanalyst.repository.ReportRepository;
 import com.aidataanalyst.repository.UserRepository;
+import com.aidataanalyst.repository.ImputationRunRepository;
+import com.aidataanalyst.repository.ImputationSourceSnapshotRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +31,8 @@ public class DatasetDeletionTransactionService {
     private final ReportRepository reportRepository;
     private final DatasetDeletionJobRepository deletionJobRepository;
     private final UserRepository userRepository;
+    private final ImputationRunRepository imputationRunRepository;
+    private final ImputationSourceSnapshotRepository sourceSnapshotRepository;
 
     public DatasetDeletionTransactionService(
             DatasetRepository datasetRepository,
@@ -33,11 +40,26 @@ public class DatasetDeletionTransactionService {
             ReportRepository reportRepository,
             DatasetDeletionJobRepository deletionJobRepository,
             UserRepository userRepository) {
+        this(datasetRepository, versionRepository, reportRepository, deletionJobRepository, userRepository,
+                null, null);
+    }
+
+    @Autowired
+    public DatasetDeletionTransactionService(
+            DatasetRepository datasetRepository,
+            DatasetVersionRepository versionRepository,
+            ReportRepository reportRepository,
+            DatasetDeletionJobRepository deletionJobRepository,
+            UserRepository userRepository,
+            ImputationRunRepository imputationRunRepository,
+            ImputationSourceSnapshotRepository sourceSnapshotRepository) {
         this.datasetRepository = datasetRepository;
         this.versionRepository = versionRepository;
         this.reportRepository = reportRepository;
         this.deletionJobRepository = deletionJobRepository;
         this.userRepository = userRepository;
+        this.imputationRunRepository = imputationRunRepository;
+        this.sourceSnapshotRepository = sourceSnapshotRepository;
     }
 
     @Transactional
@@ -70,6 +92,19 @@ public class DatasetDeletionTransactionService {
         }
         for (Report report : reportRepository.findAllByDatasetId(datasetId)) {
             paths.add(report.getStoragePath());
+        }
+        if (imputationRunRepository != null && sourceSnapshotRepository != null) {
+            for (ImputationSourceSnapshot snapshot : sourceSnapshotRepository.findAllByDatasetId(datasetId)) {
+                paths.add(snapshot.getArtifactPath());
+            }
+            for (ImputationRun run : imputationRunRepository.findAllByDatasetId(datasetId)) {
+                if (!List.of("COMPLETED", "NO_CHANGES", "FAILED", "CANCELLED").contains(run.getState())) {
+                    run.markCancelled();
+                }
+                if (run.getOutputArtifactPath() != null) {
+                    paths.add(run.getOutputArtifactPath());
+                }
+            }
         }
         return new DeletionPlan(job.getId(), datasetId, paths.stream().distinct().toList());
     }

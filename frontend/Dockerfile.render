@@ -1,0 +1,15 @@
+FROM node:20-slim AS build
+WORKDIR /app
+ENV VITE_UI_PREVIEW=false
+ENV VITE_RENDER_REVIEWER_DEMO=true
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+ENV BACKEND_URL=http://backend:8080
+ENV NGINX_ENVSUBST_FILTER=^BACKEND_URL$
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.render.conf.template /etc/nginx/templates/default.conf.template
+EXPOSE 10000

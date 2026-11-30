@@ -1,0 +1,9 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,diabetes,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,diabetes,median,0.003700874289109581,23,60,0.1463646940499549,1.0,False
+,,accuracy,diabetes,knn5,-0.0025924511218628895,32,60,0.3793901550431762,1.0,True
+,,accuracy,diabetes,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,diabetes,mean,0.018673819301074996,28,60,0.5029177955295423,1.0,False
+,,heldout_numeric_rmse,diabetes,median,-0.00762001409324054,37,60,0.1803065558312411,1.0,True
+,,heldout_numeric_rmse,diabetes,knn5,0.06808304346627961,17,60,0.0017124416457849638,0.01369953316627971,False
+,,heldout_numeric_rmse,diabetes,iterative_single,0.011669788975015628,31,60,0.8539820165033121,1.0,False

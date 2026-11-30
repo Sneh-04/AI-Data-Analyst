@@ -1,0 +1,23 @@
+{
+  "datasets": [
+    "breast-w",
+    "heart-statlog",
+    "credit-approval"
+  ],
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "pilot": false,
+  "rates": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "seeds": [
+    1,
+    2
+  ],
+  "task_filter": "classification"
+}

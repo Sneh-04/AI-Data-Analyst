@@ -1,0 +1,56 @@
+{
+  "analysis_timestamp_utc": "2026-11-13T13:25:11Z",
+  "notes": "This analysis uses the completed Phase 5 benchmark only. No historical Phase 5 outputs were modified or regenerated.",
+  "phase": "Phase 6 Part 1",
+  "phase5_datasets": [
+    "adult",
+    "bank-marketing",
+    "breast-w",
+    "credit-approval",
+    "credit-g",
+    "cylinder-bands",
+    "diabetes",
+    "heart-statlog",
+    "hepatitis",
+    "house_prices",
+    "pc1",
+    "telco-customer-churn",
+    "wine-quality-red"
+  ],
+  "phase5_mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "phase5_missingness_rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "phase5_seed_set": [
+    11,
+    12
+  ],
+  "software_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9 (main, Dec 21 2025, 15:52:52) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "scipy": "scipy.stats"
+  },
+  "source_dir": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z",
+  "source_file_sha256": {
+    "classification_results.csv": "90b8a6d3c7bbb9167970ee4b32fba76b1126af49261b5eb34de5ffafd56adfc3",
+    "config.json": "6c2526cb3d371ed7f903cd7988e600951508154165ec1b2f87c2f54e116ac41f",
+    "regression_results.csv": "3e968af103bbecdce14b2100eb1ee860f3c3b4ad717b8e5ab2deae57ba03a3b6",
+    "research_audit.md": "97271f652aa751070a39a958d73d19c3ffebf72df8028b3775f8235c4f55d03b"
+  },
+  "statistical_methods": {
+    "confidence_intervals": "95% student-t intervals for mean performance when n>=3; paired bootstrap intervals for paired differences when n>=4; otherwise omitted.",
+    "descriptive_summary": "mean, sample SD, median, min, max over independent dataset-seed experimental units.",
+    "effect_size": "paired mean difference and Cohen's dz for nfcp_mi versus complete_data using dataset-seed units within each mechanism-rate; n<3 is labeled descriptive_only.",
+    "inferential_minimum_n": 3,
+    "significance_tests": "paired two-sided t-tests with Holm correction across within-family comparisons; all inferential regression comparisons with n<3 are excluded. The historical benchmark therefore uses only eligible comparisons and explicitly omits underpowered regression tests."
+  }
+}

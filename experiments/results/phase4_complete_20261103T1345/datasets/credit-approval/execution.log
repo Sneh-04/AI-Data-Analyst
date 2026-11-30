@@ -1,0 +1,70 @@
+DTYPE credit-approval.A1: metadata=nominal raw=category final=category nunique=2
+DTYPE credit-approval.A2: metadata=numeric raw=float64 final=float64 nunique=349
+DTYPE credit-approval.A3: metadata=numeric raw=float64 final=float64 nunique=215
+DTYPE credit-approval.A4: metadata=nominal raw=category final=category nunique=3
+DTYPE credit-approval.A5: metadata=nominal raw=category final=category nunique=3
+DTYPE credit-approval.A6: metadata=nominal raw=category final=category nunique=14
+DTYPE credit-approval.A7: metadata=nominal raw=category final=category nunique=9
+DTYPE credit-approval.A8: metadata=numeric raw=float64 final=float64 nunique=132
+DTYPE credit-approval.A9: metadata=nominal raw=category final=category nunique=2
+DTYPE credit-approval.A10: metadata=nominal raw=category final=category nunique=2
+DTYPE credit-approval.A11: metadata=numeric raw=int64 final=int64 nunique=23
+DTYPE credit-approval.A12: metadata=nominal raw=category final=category nunique=2
+DTYPE credit-approval.A13: metadata=nominal raw=category final=category nunique=3
+DTYPE credit-approval.A14: metadata=numeric raw=float64 final=float64 nunique=170
+DTYPE credit-approval.A15: metadata=numeric raw=int64 final=int64 nunique=240
+LOADED credit-approval: rows=690 features=15 natural_missing=0.0065 OpenML=29v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/datasets/credit-approval/runner_output
+Successfully loaded 1 of 1 requested datasets.
+           name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+credit-approval     690          6              9                  0.006473      loaded
+
+Protocol A rows: 540
+method
+iterative_single     3.586034
+knn5                 3.604720
+mean                 3.586034
+median               3.711417
+mice_multiple_NEW    3.586034
+Protocol A MICE did not win on 19 paired dataset/mechanism/metric comparisons.
+        dataset mechanism                 metric               vs  mean_loss_diff   p_holm
+credit-approval       MAR           numeric_rmse             mean        0.000000 1.000000
+credit-approval       MAR           numeric_rmse iterative_single        0.000000 1.000000
+credit-approval      MCAR           numeric_rmse             mean        0.000000 1.000000
+credit-approval      MCAR           numeric_rmse iterative_single        0.000000 1.000000
+credit-approval      MNAR           numeric_rmse             mean        0.000000 1.000000
+credit-approval      MNAR           numeric_rmse             knn5        0.044349 0.000163
+credit-approval      MNAR           numeric_rmse iterative_single        0.000000 1.000000
+credit-approval       MAR categorical_error_rate             mean        0.000000 1.000000
+credit-approval       MAR categorical_error_rate           median        0.000000 1.000000
+credit-approval       MAR categorical_error_rate             knn5        0.000000 1.000000
+credit-approval       MAR categorical_error_rate iterative_single        0.000000 1.000000
+credit-approval      MCAR categorical_error_rate             mean        0.000000 1.000000
+credit-approval      MCAR categorical_error_rate           median        0.000000 1.000000
+credit-approval      MCAR categorical_error_rate             knn5        0.000000 1.000000
+credit-approval      MCAR categorical_error_rate iterative_single        0.000000 1.000000
+credit-approval      MNAR categorical_error_rate             mean        0.000000 1.000000
+credit-approval      MNAR categorical_error_rate           median        0.000000 1.000000
+credit-approval      MNAR categorical_error_rate             knn5        0.000000 1.000000
+credit-approval      MNAR categorical_error_rate iterative_single        0.000000 1.000000
+
+Protocol B (natural missingness) rows: 300
+                                   accuracy       auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset         method                                                                                   
+credit-approval iterative_single   0.874638  0.934267              1.039847                      0.612698
+                knn5               0.873792  0.935300              1.092839                      0.621650
+                mean               0.874638  0.934267              0.938308                      0.616479
+                median             0.874396  0.933570              1.015841                      0.621175
+                mice_multiple_NEW  0.874638  0.934267              1.031447                      0.609157
+
+Protocol B MICE did not win on 8 paired dataset/metric comparisons.
+        dataset                         metric               vs  mean_loss_diff   p_holm
+credit-approval                       accuracy             mean        0.000000 1.000000
+credit-approval                       accuracy iterative_single        0.000000 1.000000
+credit-approval           heldout_numeric_rmse             mean        0.093138 0.141761
+credit-approval           heldout_numeric_rmse           median        0.015606 1.000000
+credit-approval heldout_categorical_error_rate             mean        0.007323 1.000000
+credit-approval heldout_categorical_error_rate           median        0.012018 1.000000
+credit-approval heldout_categorical_error_rate             knn5        0.012493 1.000000
+credit-approval heldout_categorical_error_rate iterative_single        0.003542 1.000000

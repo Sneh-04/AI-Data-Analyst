@@ -1,0 +1,107 @@
+{
+  "datasets_completed": [
+    "heart-statlog"
+  ],
+  "datasets_not_run": [
+    "breast-w",
+    "hepatitis",
+    "cylinder-bands",
+    "credit-approval",
+    "credit-g"
+  ],
+  "datasets_requested": [
+    "heart-statlog",
+    "breast-w",
+    "hepatitis",
+    "cylinder-bands",
+    "credit-approval",
+    "credit-g"
+  ],
+  "environment": {
+    "hardware": {
+      "logical_cpu_count": 8,
+      "machine": "arm64",
+      "memory_bytes": 8589934592,
+      "platform": "macOS-26.7.2-arm64-arm-64bit",
+      "processor": "arm"
+    },
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9",
+    "scikit-learn": "1.5.1",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.2"
+  },
+  "interruption_reason": "The CLI defaulted to 3 repeats because --repeats 1 was omitted. The first dataset completed; the remaining requested datasets were not run. This preserved batch is retained for audit and is not the final complete run.",
+  "logistic_direction": "high",
+  "logistic_strength": 2.0,
+  "max_rows": 5000,
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR",
+    "MNAR_HIGH_VALUE",
+    "MNAR_LOW_VALUE",
+    "MNAR_CENTRAL_VALUE",
+    "MNAR_LOGISTIC"
+  ],
+  "methods": [
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "nfcp_mi",
+    "mice_proper_bootstrap",
+    "missforest"
+  ],
+  "missforest": {
+    "categorical_and_binary": "RandomForestClassifier",
+    "categorical_feature_encoding": "one-hot predictors; observed labels for target",
+    "initialization": "mean/mode from observed training values",
+    "max_iter": 5,
+    "n_estimators": 50,
+    "numeric": "RandomForestRegressor",
+    "seed_stream": "SeedSequence(seed, iteration, feature_position, 97)",
+    "tolerance": 0.001
+  },
+  "natural_missingness_protocol": "not rerun in Part 2; historical Protocol B remains in the Part 1 results",
+  "nfcp_mi": {
+    "estimator": "BayesianRidge",
+    "feature_scope": "continuous/integer numeric only",
+    "imputation_order": "random",
+    "m": 20,
+    "max_iter": 20,
+    "sample_posterior": true
+  },
+  "phase": "Phase 4 Part 2",
+  "proper_mice": {
+    "aggregation": "mean completed values; no Rubin pooling",
+    "bootstrap_rows": true,
+    "estimator": "BayesianRidge",
+    "implementation": "experiments/rubin_study/imputers.py::impute_m_datasets",
+    "imputation_order": "random",
+    "m": 20,
+    "max_iter": 20,
+    "sample_posterior": true,
+    "seed_schedule": "bootstrap seed = seed + 100 + draw; imputer seed = seed + 200 + draw"
+  },
+  "protocol": "synthetic ground-truth masking; complete predictor columns only",
+  "rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "repeats": 3,
+  "result_files": [
+    "experiment_results.csv",
+    "dataset_summary.csv",
+    "scenario_summary.csv",
+    "experiment_failures.csv"
+  ],
+  "run_status": "interrupted_before_completion",
+  "runtime_seconds": null,
+  "runtime_seconds_observed": 1085.114547,
+  "seed": 42
+}

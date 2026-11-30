@@ -1,0 +1,13 @@
+dataset,mechanism,mask_rate,metric,baseline,n_trials,mean_proposed_minus_baseline,std_paired_difference,paired_difference_ci95_low,paired_difference_ci95_high
+diabetes,mcar,0.1,rmse,mean,1,-0.009547907671713499,,,
+diabetes,mcar,0.1,rmse,median,1,-0.010351196218981285,,,
+diabetes,mcar,0.1,rmse,knn_k5,1,-0.0012645661023048954,,,
+diabetes,mcar,0.1,rmse,iterative_bayesian_ridge,1,0.000519288520731874,,,
+diabetes,mcar,0.1,mae,mean,1,-0.009620017642507656,,,
+diabetes,mcar,0.1,mae,median,1,-0.008742296996696593,,,
+diabetes,mcar,0.1,mae,knn_k5,1,-0.0012278668535346607,,,
+diabetes,mcar,0.1,mae,iterative_bayesian_ridge,1,0.000600998218915523,,,
+diabetes,mcar,0.1,wasserstein_distance,mean,1,-0.021111616433650275,,,
+diabetes,mcar,0.1,wasserstein_distance,median,1,-0.020233895787839212,,,
+diabetes,mcar,0.1,wasserstein_distance,knn_k5,1,0.0019614693406043403,,,
+diabetes,mcar,0.1,wasserstein_distance,iterative_bayesian_ridge,1,-0.0021400785752168604,,,

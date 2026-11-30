@@ -1,0 +1,37 @@
+{
+  "classification_datasets": [
+    "adult",
+    "bank-marketing",
+    "breast-w",
+    "credit-approval",
+    "credit-g",
+    "cylinder-bands",
+    "diabetes",
+    "heart-statlog",
+    "hepatitis",
+    "pc1",
+    "telco-customer-churn",
+    "wine-quality-red"
+  ],
+  "classification_methods": [
+    "complete_data",
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "mice_proper",
+    "missforest",
+    "nfcp_mi"
+  ],
+  "dataset_failures": [],
+  "n_classification_failed": 0,
+  "n_classification_rows": 5760,
+  "n_imputations": 2,
+  "n_regression_failed": 0,
+  "n_regression_rows": 480,
+  "process_peak_rss_bytes": 1016037376,
+  "regression_datasets": [
+    "house_prices"
+  ],
+  "runtime_seconds": 3848.2350417919997
+}

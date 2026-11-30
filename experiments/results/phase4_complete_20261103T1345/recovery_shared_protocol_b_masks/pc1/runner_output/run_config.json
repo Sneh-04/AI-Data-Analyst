@@ -1,0 +1,56 @@
+{
+  "datasets_requested": [
+    "pc1"
+  ],
+  "environment": {
+    "hardware": {
+      "logical_cpu_count": 8,
+      "machine": "arm64",
+      "memory_bytes": 8589934592,
+      "platform": "macOS-26.7.2-arm64-arm-64bit",
+      "processor": "arm"
+    },
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9",
+    "scikit-learn": "1.5.1",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.2"
+  },
+  "manifest": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/datasets/manifest.json",
+  "mask_rates_protocol_a": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "max_rows": 5000,
+  "mechanisms_protocol_a": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "n_imputations": 20,
+  "natural_missingness_label_protocol_b": "natural missingness",
+  "preprocessing_config": {
+    "categorical_encoding": "ordinal codes are harness-only and are not passed to NFCP-MI",
+    "identifier_handling": "explicit identifier columns excluded; none registered in current OpenML datasets",
+    "integer_numeric_imputed_value_handling": "round imputed cells to nearest integer; preserve observed values",
+    "nfcp_excluded_feature_types": [
+      "binary_numeric",
+      "categorical"
+    ],
+    "nfcp_supported_feature_types": [
+      "continuous_numeric",
+      "integer_numeric"
+    ],
+    "protocol_a_fit_scope": "feature encoding and scaling fit using visible values after artificial masking",
+    "protocol_b_fit_scope": "feature encoding, scaling, and imputation fit on training fold only",
+    "random_seed": 42,
+    "target_handling": "target excluded from feature imputation",
+    "unsupported_feature_fallback": "training-fold/visible-value mode for binary and categorical encoded columns"
+  },
+  "protocol": "B",
+  "protocol_a_preprocessing": "category mappings and scales fit on observed masked values",
+  "repeats": 12,
+  "seed": 42
+}

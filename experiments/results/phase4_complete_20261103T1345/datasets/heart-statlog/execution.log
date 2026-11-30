@@ -1,0 +1,37 @@
+PROTOCOL B SKIP heart-statlog: Protocol B skipped: no naturally missing predictor entries.
+DTYPE heart-statlog.age: metadata=numeric raw=int64 final=int64 nunique=41
+DTYPE heart-statlog.sex: metadata=numeric raw=int64 final=int64 nunique=2
+DTYPE heart-statlog.chest: metadata=numeric raw=int64 final=int64 nunique=4
+DTYPE heart-statlog.resting_blood_pressure: metadata=numeric raw=int64 final=int64 nunique=47
+DTYPE heart-statlog.serum_cholestoral: metadata=numeric raw=int64 final=int64 nunique=144
+DTYPE heart-statlog.fasting_blood_sugar: metadata=numeric raw=int64 final=int64 nunique=2
+DTYPE heart-statlog.resting_electrocardiographic_results: metadata=numeric raw=int64 final=int64 nunique=3
+DTYPE heart-statlog.maximum_heart_rate_achieved: metadata=numeric raw=int64 final=int64 nunique=90
+DTYPE heart-statlog.exercise_induced_angina: metadata=numeric raw=int64 final=int64 nunique=2
+DTYPE heart-statlog.oldpeak: metadata=numeric raw=float64 final=float64 nunique=39
+DTYPE heart-statlog.slope: metadata=numeric raw=int64 final=int64 nunique=3
+DTYPE heart-statlog.number_of_major_vessels: metadata=numeric raw=int64 final=int64 nunique=4
+DTYPE heart-statlog.thal: metadata=numeric raw=int64 final=int64 nunique=3
+LOADED heart-statlog: rows=270 features=13 natural_missing=0.0000 OpenML=53v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/datasets/heart-statlog/runner_output
+Successfully loaded 1 of 1 requested datasets.
+         name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+heart-statlog     270         13              0                       0.0      loaded
+
+Protocol A rows: 540
+method
+iterative_single     1.450868
+knn5                 1.401963
+mean                 1.450868
+median               1.605653
+mice_multiple_NEW    1.450868
+Protocol A MICE did not win on 7 paired dataset/mechanism/metric comparisons.
+      dataset mechanism       metric               vs  mean_loss_diff       p_holm
+heart-statlog       MAR numeric_rmse             mean        0.000000 1.000000e+00
+heart-statlog       MAR numeric_rmse iterative_single        0.000000 1.000000e+00
+heart-statlog      MCAR numeric_rmse             mean        0.000000 1.000000e+00
+heart-statlog      MCAR numeric_rmse iterative_single        0.000000 1.000000e+00
+heart-statlog      MNAR numeric_rmse             mean        0.000000 1.000000e+00
+heart-statlog      MNAR numeric_rmse             knn5        0.195068 3.492460e-10
+heart-statlog      MNAR numeric_rmse iterative_single        0.000000 1.000000e+00

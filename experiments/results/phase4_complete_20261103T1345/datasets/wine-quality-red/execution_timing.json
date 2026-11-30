@@ -1,0 +1,13 @@
+{
+  "dataset": "wine-quality-red",
+  "total_wall_seconds": 31.79170745800002,
+  "protocols": [
+    {
+      "dataset": "wine-quality-red",
+      "protocol": "A",
+      "elapsed_seconds": 31.726685040999655,
+      "result_rows": 540,
+      "skip_reason": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,hepatitis,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,hepatitis,median,0.004301075268817206,10,60,0.29240537662325383,1.0,False
+,,accuracy,hepatitis,knn5,0.03548387096774195,5,60,4.859683232220244e-08,5.831619878664293e-07,False
+,,accuracy,hepatitis,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,hepatitis,mean,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,hepatitis,median,-0.03017649653706889,44,60,0.0008764642805709034,0.009641107086279938,True
+,,heldout_numeric_rmse,hepatitis,knn5,-0.024340722762455913,36,60,0.09616794204602305,0.9616794204602306,True
+,,heldout_numeric_rmse,hepatitis,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,hepatitis,mean,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,hepatitis,median,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,hepatitis,knn5,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,hepatitis,iterative_single,0.0,0,60,1.0,1.0,False

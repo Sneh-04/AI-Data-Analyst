@@ -1,0 +1,43 @@
+{
+  "protocol": "both",
+  "datasets_requested": [
+    "adult",
+    "heart-statlog",
+    "breast-w",
+    "hepatitis",
+    "cylinder-bands",
+    "soybean",
+    "credit-approval",
+    "dermatology",
+    "mushroom",
+    "credit-g",
+    "bank-marketing",
+    "wine-quality-red",
+    "diabetes",
+    "telco-customer-churn",
+    "pc1"
+  ],
+  "seed": 42,
+  "repeats": 12,
+  "max_rows": 5000,
+  "n_imputations": 20,
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "mask_rates": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "methods": [
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "mice_multiple_NEW"
+  ],
+  "cache_manifest_unchanged": true,
+  "wall_seconds": 944.0591439580039
+}

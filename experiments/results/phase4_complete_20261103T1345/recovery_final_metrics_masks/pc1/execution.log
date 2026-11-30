@@ -1,0 +1,47 @@
+PROTOCOL B SKIP pc1: Protocol B skipped: no naturally missing predictor entries.
+DTYPE pc1.loc: metadata=numeric raw=float64 final=float64 nunique=111
+DTYPE pc1.v(g): metadata=numeric raw=float64 final=float64 nunique=48
+DTYPE pc1.ev(g): metadata=numeric raw=float64 final=float64 nunique=27
+DTYPE pc1.iv(G): metadata=numeric raw=float64 final=float64 nunique=31
+DTYPE pc1.N: metadata=numeric raw=float64 final=float64 nunique=312
+DTYPE pc1.V: metadata=numeric raw=float64 final=float64 nunique=756
+DTYPE pc1.L: metadata=numeric raw=float64 final=float64 nunique=45
+DTYPE pc1.D: metadata=numeric raw=float64 final=float64 nunique=613
+DTYPE pc1.I: metadata=numeric raw=float64 final=float64 nunique=823
+DTYPE pc1.E: metadata=numeric raw=float64 final=float64 nunique=890
+DTYPE pc1.B: metadata=numeric raw=float64 final=float64 nunique=126
+DTYPE pc1.T: metadata=numeric raw=float64 final=float64 nunique=886
+DTYPE pc1.lOCode: metadata=numeric raw=int64 final=int64 nunique=113
+DTYPE pc1.lOComment: metadata=numeric raw=int64 final=int64 nunique=53
+DTYPE pc1.locCodeAndComment: metadata=numeric raw=int64 final=int64 nunique=24
+DTYPE pc1.lOBlank: metadata=numeric raw=int64 final=int64 nunique=52
+DTYPE pc1.uniq_Op: metadata=numeric raw=float64 final=float64 nunique=46
+DTYPE pc1.uniq_Opnd: metadata=numeric raw=float64 final=float64 nunique=106
+DTYPE pc1.total_Op: metadata=numeric raw=float64 final=float64 nunique=232
+DTYPE pc1.total_Opnd: metadata=numeric raw=float64 final=float64 nunique=203
+DTYPE pc1.branchCount: metadata=numeric raw=float64 final=float64 nunique=62
+LOADED pc1: rows=1109 features=21 natural_missing=0.0000 OpenML=1068v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/recovery_final_metrics_masks/pc1/runner_output
+Successfully loaded 1 of 1 requested datasets.
+name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+ pc1    1109         21              0                       0.0      loaded
+
+Protocol A rows: 540
+method
+iterative_single     5.262420
+knn5                 4.634484
+mean                 5.262420
+median               5.361187
+mice_multiple_NEW    5.262420
+Protocol A MICE did not win on 9 paired dataset/mechanism/metric comparisons.
+dataset mechanism       metric               vs  mean_loss_diff       p_holm
+    pc1       MAR numeric_rmse             mean        0.000000 1.000000e+00
+    pc1       MAR numeric_rmse             knn5        0.888347 3.492460e-10
+    pc1       MAR numeric_rmse iterative_single        0.000000 1.000000e+00
+    pc1      MCAR numeric_rmse             mean        0.000000 1.000000e+00
+    pc1      MCAR numeric_rmse             knn5        0.370898 3.492460e-10
+    pc1      MCAR numeric_rmse iterative_single        0.000000 1.000000e+00
+    pc1      MNAR numeric_rmse             mean        0.000000 1.000000e+00
+    pc1      MNAR numeric_rmse             knn5        0.624561 3.492460e-10
+    pc1      MNAR numeric_rmse iterative_single        0.000000 1.000000e+00

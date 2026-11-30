@@ -1,0 +1,184 @@
+{
+  "analysis_timestamp_utc": "2026-11-13T13:42:27.372001+00:00",
+  "conditions": [
+    {
+      "dataset": "breast-w",
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 11,
+      "task": "classification"
+    },
+    {
+      "dataset": "house_prices",
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 11,
+      "task": "regression"
+    }
+  ],
+  "configuration_count": 12,
+  "configurations": [
+    {
+      "component": "original_nfcp_reference",
+      "config_id": "nfcp_reference",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "posterior_sampling",
+      "config_id": "posterior_sampling_off",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": false
+    },
+    {
+      "component": "imputation_draw_count",
+      "config_id": "draw_count_1",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "imputation_draw_count",
+      "config_id": "draw_count_5",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 5,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "imputation_draw_count",
+      "config_id": "draw_count_20",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 20,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "iteration_budget",
+      "config_id": "single_cycle",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 1,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "imputation_order",
+      "config_id": "order_ascending",
+      "estimator": "BayesianRidge",
+      "imputation_order": "ascending",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "iteration_budget",
+      "config_id": "max_iter_5",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 5,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "iteration_budget",
+      "config_id": "max_iter_40",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 40,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "conditional_estimator",
+      "config_id": "estimator_extratrees",
+      "estimator": "ExtraTreesRegressor",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "bayesianridge_deterministic",
+      "sample_posterior": false
+    },
+    {
+      "component": "conditional_estimator_control",
+      "config_id": "bayesianridge_deterministic",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": false
+    },
+    {
+      "component": "iterative_vs_noniterative_reference",
+      "config_id": "mean_noniterative_reference",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "mean",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    }
+  ],
+  "independent_replication_available": false,
+  "phase": "Phase 6 Part 2B",
+  "phase2_design_source": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase6_part2_research_analysis/ablation_design.csv",
+  "phase5_source": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z",
+  "pilot": true,
+  "rss_measurement": "process-wide peak RSS high-water mark, not isolated arm allocation",
+  "runtime_seconds": 283.0302212500005,
+  "software_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9 (main, Dec 21 2025, 15:52:52) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "scikit_learn": "1.5.1"
+  },
+  "source_sha256": {
+    "experiments/downstream_evaluation.py": "1b60dd69fb8b00b21310f462d775c700f46b34bc358b671840f2c8f5d0d72e18",
+    "experiments/phase6_part2b_ablation.py": "7f107bcf4672aa810fd1f8b48830a1209cbe0d16dc48c1e285e1be2314031e9f",
+    "experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z/classification_results.csv": "90b8a6d3c7bbb9167970ee4b32fba76b1126af49261b5eb34de5ffafd56adfc3",
+    "experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z/config.json": "6c2526cb3d371ed7f903cd7988e600951508154165ec1b2f87c2f54e116ac41f",
+    "experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z/regression_results.csv": "3e968af103bbecdce14b2100eb1ee860f3c3b4ad717b8e5ab2deae57ba03a3b6",
+    "experiments/run_real_datasets.py": "4785c5bd1de067773c39d9a5dd4e3d8fd1aba908cd1fd5268c7a8b802e78daf0",
+    "ml-service/app/services/imputation_config.py": "e4410b6cf63cc90a1f53c0342abbb3ac85222452841356fb5c40a54bb7760a34"
+  },
+  "statistical_note": "Ablation arms are matched configurations; MI draws are nested and are not independent experimental units."
+}

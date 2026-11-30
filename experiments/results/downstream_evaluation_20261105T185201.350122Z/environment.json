@@ -1,0 +1,15 @@
+{
+  "hardware": {
+    "logical_cpu_count": 8,
+    "machine": "arm64",
+    "memory_bytes": 8589934592,
+    "platform": "macOS-26.7.2-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "numpy": "1.26.4",
+  "pandas": "2.2.2",
+  "python": "3.11.9",
+  "scikit-learn": "1.5.1",
+  "scipy": "1.15.3",
+  "statsmodels": "0.14.2"
+}

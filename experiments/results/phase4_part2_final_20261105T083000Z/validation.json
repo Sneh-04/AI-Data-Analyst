@@ -1,0 +1,39 @@
+{
+  "csv_and_json_readable": true,
+  "dataset_status_counts": {
+    "completed": 14,
+    "excluded": 1
+  },
+  "dataset_statuses_unique_and_complete": true,
+  "expected_scenarios": 525,
+  "experiment_keys_unique": true,
+  "experiment_rows": 2975,
+  "experiment_status_counts": {
+    "completed": 2955,
+    "unsupported": 20
+  },
+  "failed_experiment_rows": 0,
+  "mask_hash_same_across_methods": true,
+  "nfcp_only_on_supported_numeric_features": true,
+  "registered_datasets": 15,
+  "repeatability_check": {
+    "dataset": "heart-statlog",
+    "first_run": "results/phase4_part2_20261105T073335Z",
+    "mask_hashes_equal": true,
+    "matched_methods": 7,
+    "mechanism": "MCAR",
+    "metrics_equal_within_1e-12": true,
+    "note": "Pilot replay used m=3 proper-MICE and 10-tree/2-iteration missForest settings.",
+    "repeat_run": "results/phase4_part2_20261105T073601Z",
+    "seed": 42,
+    "target_missing_rate": 0.1
+  },
+  "scenario_keys_unique_and_complete": true,
+  "scenario_method_counts_consistent": true,
+  "scenario_rows": 525,
+  "scenario_status_counts": {
+    "completed": 425,
+    "excluded": 35,
+    "unsupported": 65
+  }
+}

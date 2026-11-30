@@ -1,0 +1,62 @@
+{
+  "cache_manifest_unchanged": true,
+  "datasets_requested": [
+    "adult",
+    "heart-statlog",
+    "breast-w",
+    "hepatitis",
+    "cylinder-bands",
+    "soybean",
+    "credit-approval",
+    "dermatology",
+    "mushroom",
+    "credit-g",
+    "bank-marketing",
+    "wine-quality-red",
+    "diabetes",
+    "telco-customer-churn",
+    "pc1"
+  ],
+  "environment": {
+    "hardware": {
+      "logical_cpu_count": 8,
+      "machine": "arm64",
+      "memory_bytes": 8589934592,
+      "platform": "macOS-26.7.2-arm64-arm-64bit",
+      "processor": "arm"
+    },
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9",
+    "scikit-learn": "1.5.1",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.2"
+  },
+  "final_results_directory": "experiments/results/phase4_complete_20261103T1345/final_results",
+  "mask_rates": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "max_rows": 5000,
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "methods": [
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "mice_multiple_NEW"
+  ],
+  "n_imputations": 20,
+  "protocol": "both",
+  "repeats": 12,
+  "reproducibility_check": "reproducibility_check.json",
+  "result_provenance": "recovery_final_metrics_masks; all 15 registered caches were read without cache/manifest writes",
+  "runtime_granularity": "per dataset for combined Protocol A+Protocol B; per-method runtime unavailable",
+  "seed": 42,
+  "wall_seconds": 944.0591439580039
+}

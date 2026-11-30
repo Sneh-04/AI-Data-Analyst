@@ -1,0 +1,22 @@
+\begin{table}[ht]
+\centering
+\caption{Protocol B downstream performance; ceiling-rule exclusions are supplementary. Categorical held-out metrics use the harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims.
+
+Note: Datasets with <1% natural missingness (negligible natural missingness): adult, bank-marketing, breast-w, credit-approval, credit-g, dermatology, heart-statlog, pc1, telco-customer-churn, wine-quality-red.}
+\label{tab:protocol_b_downstream_supplementary}
+\begin{tabular}{lllrrrrrrlll}
+\hline
+ dataset      & task\_type      & method            &   accuracy &   auc &    rmse &   heldout\_numeric\_rmse &   heldout\_categorical\_accuracy &   heldout\_categorical\_error\_rate & study\_labels   & exclusion\_reason                         & categorical\_metric\_caveat                                                                                          \\
+\hline
+ house\_prices & regression     & iterative\_single  &        nan &   nan & 29726.5 &               1.04162  &                       0.728284 &                         0.271716 &                & mean-imputer accuracy unavailable        & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ house\_prices & regression     & knn5              &        nan &   nan & 29675.9 &               0.886613 &                       0.728284 &                         0.271716 &                & mean-imputer accuracy unavailable        & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ house\_prices & regression     & mean              &        nan &   nan & 29743.3 &               1.05715  &                       0.728284 &                         0.271716 &                & mean-imputer accuracy unavailable        & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ house\_prices & regression     & median            &        nan &   nan & 29834.2 &               1.08783  &                       0.728284 &                         0.271716 &                & mean-imputer accuracy unavailable        & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ house\_prices & regression     & mice\_multiple\_NEW &        nan &   nan & 29719.8 &               1.04498  &                       0.728284 &                         0.271716 &                & mean-imputer accuracy unavailable        & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ mushroom     & classification & iterative\_single  &          1 &     1 &   nan   &             nan        &                       0.590371 &                         0.409629 &                & mean-imputer accuracy 1 \ensuremath{>}= 0.999 ceiling & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ mushroom     & classification & knn5              &          1 &     1 &   nan   &             nan        &                       0.590371 &                         0.409629 &                & mean-imputer accuracy 1 \ensuremath{>}= 0.999 ceiling & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ mushroom     & classification & mean              &          1 &     1 &   nan   &             nan        &                       0.590371 &                         0.409629 &                & mean-imputer accuracy 1 \ensuremath{>}= 0.999 ceiling & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+ mushroom     & classification & median            &          1 &     1 &   nan   &             nan        &                       0.590371 &                         0.409629 &                & mean-imputer accuracy 1 \ensuremath{>}= 0.999 ceiling & harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims \\
+\hline
+\end{tabular}
+\end{table}

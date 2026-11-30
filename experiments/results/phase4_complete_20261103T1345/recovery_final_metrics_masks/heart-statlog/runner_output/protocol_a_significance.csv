@@ -1,0 +1,13 @@
+metric,dataset,mechanism,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+numeric_rmse,heart-statlog,MAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,heart-statlog,MAR,median,-0.1896138275071458,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,heart-statlog,MAR,knn5,-0.04290202012388068,33,36,5.061156116425991e-08,4.048924893140793e-07,True
+numeric_rmse,heart-statlog,MAR,iterative_single,0.0,0,36,1.0,1.0,False
+numeric_rmse,heart-statlog,MCAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,heart-statlog,MCAR,median,-0.10962720788348591,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,heart-statlog,MCAR,knn5,-0.005451397746113091,22,36,0.23873194330371916,1.0,True
+numeric_rmse,heart-statlog,MCAR,iterative_single,0.0,0,36,1.0,1.0,False
+numeric_rmse,heart-statlog,MNAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,heart-statlog,MNAR,median,-0.16511312303128978,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,heart-statlog,MNAR,knn5,0.19506767389810176,0,36,2.9103830456733704e-11,3.4924596548080444e-10,False
+numeric_rmse,heart-statlog,MNAR,iterative_single,0.0,0,36,1.0,1.0,False

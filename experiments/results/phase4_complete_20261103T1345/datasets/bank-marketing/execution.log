@@ -1,0 +1,53 @@
+ROW CAP bank-marketing: stratified 45211 -> 5000 (max_rows=5000, seed=42)
+PROTOCOL B SKIP bank-marketing: Protocol B skipped: no naturally missing predictor entries.
+DTYPE bank-marketing.V1: metadata=numeric raw=int64 final=int64 nunique=77
+DTYPE bank-marketing.V2: metadata=nominal raw=category final=category nunique=12
+DTYPE bank-marketing.V3: metadata=nominal raw=category final=category nunique=3
+DTYPE bank-marketing.V4: metadata=nominal raw=category final=category nunique=4
+DTYPE bank-marketing.V5: metadata=nominal raw=category final=category nunique=2
+DTYPE bank-marketing.V6: metadata=numeric raw=int64 final=int64 nunique=7168
+DTYPE bank-marketing.V7: metadata=nominal raw=category final=category nunique=2
+DTYPE bank-marketing.V8: metadata=nominal raw=category final=category nunique=2
+DTYPE bank-marketing.V9: metadata=nominal raw=category final=category nunique=3
+DTYPE bank-marketing.V10: metadata=numeric raw=int64 final=int64 nunique=31
+DTYPE bank-marketing.V11: metadata=nominal raw=category final=category nunique=12
+DTYPE bank-marketing.V12: metadata=numeric raw=int64 final=int64 nunique=1573
+DTYPE bank-marketing.V13: metadata=numeric raw=int64 final=int64 nunique=48
+DTYPE bank-marketing.V14: metadata=numeric raw=int64 final=int64 nunique=559
+DTYPE bank-marketing.V15: metadata=numeric raw=int64 final=int64 nunique=41
+DTYPE bank-marketing.V16: metadata=nominal raw=category final=category nunique=4
+LOADED bank-marketing: rows=5000 features=16 natural_missing=0.0000 OpenML=1461v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/datasets/bank-marketing/runner_output
+Successfully loaded 1 of 1 requested datasets.
+          name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+bank-marketing   45211          7              9                       0.0      loaded
+
+Protocol A rows: 540
+method
+iterative_single     2.947307
+knn5                 2.959936
+mean                 2.947307
+median               2.996203
+mice_multiple_NEW    2.947307
+Protocol A MICE did not win on 19 paired dataset/mechanism/metric comparisons.
+       dataset mechanism                 metric               vs  mean_loss_diff       p_holm
+bank-marketing       MAR           numeric_rmse             mean        0.000000 1.000000e+00
+bank-marketing       MAR           numeric_rmse iterative_single        0.000000 1.000000e+00
+bank-marketing      MCAR           numeric_rmse             mean        0.000000 1.000000e+00
+bank-marketing      MCAR           numeric_rmse iterative_single        0.000000 1.000000e+00
+bank-marketing      MNAR           numeric_rmse             mean        0.000000 1.000000e+00
+bank-marketing      MNAR           numeric_rmse             knn5        0.099002 6.984919e-10
+bank-marketing      MNAR           numeric_rmse iterative_single        0.000000 1.000000e+00
+bank-marketing       MAR categorical_error_rate             mean        0.000000 1.000000e+00
+bank-marketing       MAR categorical_error_rate           median        0.000000 1.000000e+00
+bank-marketing       MAR categorical_error_rate             knn5        0.000000 1.000000e+00
+bank-marketing       MAR categorical_error_rate iterative_single        0.000000 1.000000e+00
+bank-marketing      MCAR categorical_error_rate             mean        0.000000 1.000000e+00
+bank-marketing      MCAR categorical_error_rate           median        0.000000 1.000000e+00
+bank-marketing      MCAR categorical_error_rate             knn5        0.000000 1.000000e+00
+bank-marketing      MCAR categorical_error_rate iterative_single        0.000000 1.000000e+00
+bank-marketing      MNAR categorical_error_rate             mean        0.000000 1.000000e+00
+bank-marketing      MNAR categorical_error_rate           median        0.000000 1.000000e+00
+bank-marketing      MNAR categorical_error_rate             knn5        0.000000 1.000000e+00
+bank-marketing      MNAR categorical_error_rate iterative_single        0.000000 1.000000e+00

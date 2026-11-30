@@ -1,0 +1,71 @@
+{
+  "classification_models": [
+    "logistic_regression",
+    "random_forest"
+  ],
+  "conditions": [
+    [
+      "breast-w",
+      "MCAR",
+      0.1,
+      11
+    ],
+    [
+      "breast-w",
+      "MCAR",
+      0.1,
+      13
+    ],
+    [
+      "adult",
+      "MAR",
+      0.3,
+      13
+    ],
+    [
+      "house_prices",
+      "MNAR",
+      0.5,
+      13
+    ]
+  ],
+  "created_at_utc": "2026-11-14T04:53:19.221973+00:00",
+  "dataset_cache_root": "/Users/pawankumar/.cache/ai-data-analyst-phase6-final-v1",
+  "fingerprint": "81431a7fc56091051cb33b3bdc0ce8a1d24e6934609931b0691dddc02965582d",
+  "label": "pilot",
+  "methods": [
+    "complete_data",
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "mice_proper",
+    "missforest",
+    "nfcp_mi"
+  ],
+  "n_imputations": 2,
+  "phase": "Phase 6 independent replication pilot",
+  "protocol_sha256": "844ec2da2cefa614f99949416f9aaceccbeb1844811d15ca22daaa8c7dd5c5ac",
+  "purpose": "source-parity check and runtime/resource pilot; not an analysis seed for inference",
+  "regression_models": [
+    "linear_regression",
+    "random_forest"
+  ],
+  "software_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9",
+    "scikit_learn": "1.5.1",
+    "scipy": "1.15.3"
+  },
+  "source_sha256": {
+    "experiments/benchmark_config.py": "44a73408bf83ae2a43de80d522e7877640ee00e24dc027cf508e6e3b2db32b78",
+    "experiments/common.py": "6e21899f12bb6812a93dcf2e9acd284faf33e5e9d4d79047717db216ac9321c6",
+    "experiments/datasets/registry.py": "a3f9eb5f3f95f640a35e95c1582cf3d8709555557f3a9a1d96cc1752c7351564",
+    "experiments/downstream_evaluation.py": "1b60dd69fb8b00b21310f462d775c700f46b34bc358b671840f2c8f5d0d72e18",
+    "experiments/phase4_part2_methods.py": "b23b2a0a87fb6a690e8476a8ace08f869473459d3fa3eda3e41f33196226b5ef",
+    "experiments/phase6_final_replication.py": "ce8bd114f290a15d4b1b94c997dbcee60d02119fee441517a49694db30f42054",
+    "experiments/run_real_datasets.py": "4785c5bd1de067773c39d9a5dd4e3d8fd1aba908cd1fd5268c7a8b802e78daf0",
+    "ml-service/app/services/imputation_config.py": "e4410b6cf63cc90a1f53c0342abbb3ac85222452841356fb5c40a54bb7760a34"
+  }
+}

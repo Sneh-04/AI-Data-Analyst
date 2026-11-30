@@ -11,9 +11,9 @@ from typing import Literal, TypeAlias
 import numpy as np
 import pandas as pd
 from sklearn.experimental import enable_iterative_imputer as _enable_iterative_imputer  # noqa: F401
-from sklearn.impute import IterativeImputer
 from sklearn.linear_model import BayesianRidge
 
+from app.services.imputation_config import make_nfcp_imputer
 from rubin_study.imputers import (
     _restore_observed_values,
     _validated_numeric_frame,
@@ -51,11 +51,9 @@ def _validate_m_seed(m: int, seed: int) -> tuple[int, int]:
 
 
 def _study2_iterative_imputer(seed: int, sample_posterior: bool) -> IterativeImputer:
-    return IterativeImputer(
-        estimator=BayesianRidge(),
+    return make_nfcp_imputer(
+        seed,
         sample_posterior=sample_posterior,
-        max_iter=10,
-        random_state=seed,
         skip_complete=True,
         keep_empty_features=True,
     )

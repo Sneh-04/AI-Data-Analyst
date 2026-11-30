@@ -1,0 +1,125 @@
+{
+  "checkpoint_reuse": {
+    "destination_runner_sha256": "dfa7aa5483138c5adccb966c31aa4ed45ddb603f70dd1b188c52ce616cb80f50",
+    "excluded_out_of_scope_conditions": [
+      [
+        "adult",
+        "MAR",
+        0.2,
+        13
+      ],
+      [
+        "adult",
+        "MAR",
+        0.4,
+        13
+      ],
+      [
+        "adult",
+        "MCAR",
+        0.2,
+        13
+      ],
+      [
+        "adult",
+        "MCAR",
+        0.4,
+        13
+      ],
+      [
+        "adult",
+        "MNAR",
+        0.2,
+        13
+      ],
+      [
+        "adult",
+        "MNAR",
+        0.4,
+        13
+      ]
+    ],
+    "excluded_out_of_scope_count": 6,
+    "incomplete_tail_bytes_ignored": 0,
+    "note": "Source checkpoint was read without modification. Eligible complete records were copied to a new checkpoint with the reduced-design fingerprint.",
+    "reused_condition_count": 8,
+    "reused_conditions": [
+      [
+        "adult",
+        "MAR",
+        0.1,
+        13
+      ],
+      [
+        "adult",
+        "MAR",
+        0.3,
+        13
+      ],
+      [
+        "adult",
+        "MAR",
+        0.5,
+        13
+      ],
+      [
+        "adult",
+        "MCAR",
+        0.1,
+        13
+      ],
+      [
+        "adult",
+        "MCAR",
+        0.3,
+        13
+      ],
+      [
+        "adult",
+        "MCAR",
+        0.5,
+        13
+      ],
+      [
+        "adult",
+        "MNAR",
+        0.1,
+        13
+      ],
+      [
+        "adult",
+        "MNAR",
+        0.3,
+        13
+      ]
+    ],
+    "source_checkpoint_records": 14,
+    "source_checkpoint_sha256": "e60fab3ce49e120252a087f1f99e3d6a7611806cf112a6505fa00ba261a68066",
+    "source_config_sha256": "2fd647f285d6257b9f0cf15c745ccc8eca2d0ece7a6ab3da8a0666c1fa607d2d",
+    "source_directory": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase6_final_closure_20261114/independent_replication/independent_replication_20261114T045842Z",
+    "source_fingerprint": "bcf586041134c15192085f58d71ca19cdc713192951e43763eb2b4e7eab7cfdf",
+    "source_runner_sha256": "71a55e5f9b84a81f539993c1d9b0397326c1a3d0feebc914e754f40279ff013c"
+  },
+  "checkpoint_sha256": "72cf3ed2f1b42709edc9414da9e4cc52abac94662df6a466cde743e01145e4e2",
+  "completed_at_utc": "2026-11-14T11:42:07.451769+00:00",
+  "dataset_failures": {},
+  "dataset_manifest_sha256_at_end": "752d80f24daa974600cb107d9ba6c6f0ec967ce83f3fa55adebdcfb117c32483",
+  "fingerprint": "a6350280522c49aca3995f10af3aab3541581e36ccfd5222bbd5f35290a1c210",
+  "label": "independent_replication_reduced_rates",
+  "phase": "Phase 6 independent replication",
+  "protocol_sha256": "cb641e88bdb2a3c8597fccaad3c92b1d6c0d642be1ea0fff553b8542b2413d25",
+  "raw_results_sha256": "ce0db4eefe2dc776bcd04ccfc89be6e3d82c1a02dd80bb7d38682235d9305222",
+  "replication_config_sha256": "54202a51fa3dd687499d90adb7a04a7c3c9c135717cde11cc932c2d9ee02ad60",
+  "run_directory": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase6_final_closure_20261114/independent_replication/independent_replication_reduced_rates_20261114T053215Z",
+  "runtime_seconds": 22191.401673292,
+  "source_sha256": {
+    "experiments/benchmark_config.py": "44a73408bf83ae2a43de80d522e7877640ee00e24dc027cf508e6e3b2db32b78",
+    "experiments/common.py": "6e21899f12bb6812a93dcf2e9acd284faf33e5e9d4d79047717db216ac9321c6",
+    "experiments/datasets/registry.py": "a3f9eb5f3f95f640a35e95c1582cf3d8709555557f3a9a1d96cc1752c7351564",
+    "experiments/downstream_evaluation.py": "1b60dd69fb8b00b21310f462d775c700f46b34bc358b671840f2c8f5d0d72e18",
+    "experiments/phase4_part2_methods.py": "b23b2a0a87fb6a690e8476a8ace08f869473459d3fa3eda3e41f33196226b5ef",
+    "experiments/phase6_final_replication.py": "dfa7aa5483138c5adccb966c31aa4ed45ddb603f70dd1b188c52ce616cb80f50",
+    "experiments/run_real_datasets.py": "4785c5bd1de067773c39d9a5dd4e3d8fd1aba908cd1fd5268c7a8b802e78daf0",
+    "ml-service/app/services/imputation_config.py": "e4410b6cf63cc90a1f53c0342abbb3ac85222452841356fb5c40a54bb7760a34"
+  }
+}

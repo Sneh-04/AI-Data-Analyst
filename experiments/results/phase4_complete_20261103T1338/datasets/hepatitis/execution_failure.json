@@ -1,0 +1,10 @@
+{
+  "dataset": "hepatitis",
+  "source": "OpenML:hepatitis",
+  "status": "failed",
+  "exception_type": "FileNotFoundError",
+  "reason": "[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/hepatitis/execution.log'",
+  "elapsed_seconds": 9.666999176261015e-06,
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 66, in <module>\n  File \"/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/hepatitis/execution.log'\n",
+  "protocol_timings": []
+}

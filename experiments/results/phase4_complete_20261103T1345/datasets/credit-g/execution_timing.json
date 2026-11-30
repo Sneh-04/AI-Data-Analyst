@@ -1,0 +1,13 @@
+{
+  "dataset": "credit-g",
+  "total_wall_seconds": 14.580458791999263,
+  "protocols": [
+    {
+      "dataset": "credit-g",
+      "protocol": "A",
+      "elapsed_seconds": 14.52913020899905,
+      "result_rows": 540,
+      "skip_reason": null
+    }
+  ]
+}

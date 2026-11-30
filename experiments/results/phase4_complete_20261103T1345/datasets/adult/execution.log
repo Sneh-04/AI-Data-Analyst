@@ -1,0 +1,78 @@
+ROW CAP adult: stratified 48842 -> 5000 (max_rows=5000, seed=42)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS adult: capital-loss (observed-data std < 1e-8)
+DTYPE adult.age: metadata=numeric raw=int64 final=int64 nunique=74
+DTYPE adult.workclass: metadata=nominal raw=category final=category nunique=8
+DTYPE adult.fnlwgt: metadata=numeric raw=int64 final=int64 nunique=28523
+DTYPE adult.education: metadata=nominal raw=category final=category nunique=16
+DTYPE adult.education-num: metadata=numeric raw=int64 final=int64 nunique=16
+DTYPE adult.marital-status: metadata=nominal raw=category final=category nunique=7
+DTYPE adult.occupation: metadata=nominal raw=category final=category nunique=14
+DTYPE adult.relationship: metadata=nominal raw=category final=category nunique=6
+DTYPE adult.race: metadata=nominal raw=category final=category nunique=5
+DTYPE adult.sex: metadata=nominal raw=category final=category nunique=2
+DTYPE adult.capital-gain: metadata=numeric raw=int64 final=int64 nunique=123
+DTYPE adult.capital-loss: metadata=numeric raw=int64 final=int64 nunique=99
+DTYPE adult.hours-per-week: metadata=numeric raw=int64 final=int64 nunique=96
+DTYPE adult.native-country: metadata=nominal raw=category final=category nunique=41
+LOADED adult: rows=5000 features=14 natural_missing=0.0084 OpenML=1590v2
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/datasets/adult/runner_output
+Successfully loaded 1 of 1 requested datasets.
+ name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+adult   48842          6              8                  0.008429      loaded
+
+Protocol A rows: 540
+method
+iterative_single     10.997935
+knn5                 11.071592
+mean                 10.997935
+median               11.006077
+mice_multiple_NEW    10.997935
+Protocol A MICE did not win on 18 paired dataset/mechanism/metric comparisons.
+dataset mechanism                 metric               vs  mean_loss_diff  p_holm
+  adult       MAR           numeric_rmse             mean             0.0     1.0
+  adult       MAR           numeric_rmse iterative_single             0.0     1.0
+  adult      MCAR           numeric_rmse             mean             0.0     1.0
+  adult      MCAR           numeric_rmse iterative_single             0.0     1.0
+  adult      MNAR           numeric_rmse             mean             0.0     1.0
+  adult      MNAR           numeric_rmse iterative_single             0.0     1.0
+  adult       MAR categorical_error_rate             mean             0.0     1.0
+  adult       MAR categorical_error_rate           median             0.0     1.0
+  adult       MAR categorical_error_rate             knn5             0.0     1.0
+  adult       MAR categorical_error_rate iterative_single             0.0     1.0
+  adult      MCAR categorical_error_rate             mean             0.0     1.0
+  adult      MCAR categorical_error_rate           median             0.0     1.0
+  adult      MCAR categorical_error_rate             knn5             0.0     1.0
+  adult      MCAR categorical_error_rate iterative_single             0.0     1.0
+  adult      MNAR categorical_error_rate             mean             0.0     1.0
+  adult      MNAR categorical_error_rate           median             0.0     1.0
+  adult      MNAR categorical_error_rate             knn5             0.0     1.0
+  adult      MNAR categorical_error_rate iterative_single             0.0     1.0
+
+Protocol B (natural missingness) rows: 300
+                           accuracy       auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset method                                                                                   
+adult   iterative_single   0.850417  0.902613              1.018334                      0.563714
+        knn5               0.850417  0.902613              1.040340                      0.562252
+        mean               0.850417  0.902613              1.021697                      0.561796
+        median             0.850417  0.902613              1.009354                      0.559137
+        mice_multiple_NEW  0.850417  0.902613              0.982243                      0.563379
+
+Protocol B MICE did not win on 5 paired dataset/metric comparisons.
+dataset                         metric               vs  mean_loss_diff  p_holm
+  adult                       accuracy             mean        0.000000     1.0
+  adult                       accuracy           median        0.000000     1.0
+  adult                       accuracy             knn5        0.000000     1.0
+  adult                       accuracy iterative_single        0.000000     1.0
+  adult heldout_categorical_error_rate iterative_single        0.000335     1.0

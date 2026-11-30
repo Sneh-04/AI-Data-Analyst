@@ -9,6 +9,10 @@ public final class CsvParser {
     }
 
     public static List<List<String>> parseRows(String csv) {
+        return parseRows(csv, Integer.MAX_VALUE, Integer.MAX_VALUE, Long.MAX_VALUE);
+    }
+
+    static List<List<String>> parseRows(String csv, int maxRows, int maxColumns, long maxCells) {
         List<List<String>> rows = new ArrayList<>();
         List<String> row = new ArrayList<>();
         StringBuilder value = new StringBuilder();
@@ -31,7 +35,7 @@ public final class CsvParser {
                 row.add(value.toString());
                 value.setLength(0);
             } else if (character == '\n' || character == '\r') {
-                addRow(rows, row, value);
+                addRow(rows, row, value, maxRows, maxColumns, maxCells);
                 if (character == '\r' && index + 1 < csv.length() && csv.charAt(index + 1) == '\n') {
                     index++;
                 }
@@ -44,7 +48,7 @@ public final class CsvParser {
             throw new IllegalArgumentException("CSV contains an unterminated quoted field.");
         }
         if (!row.isEmpty() || !value.isEmpty()) {
-            addRow(rows, row, value);
+            addRow(rows, row, value, maxRows, maxColumns, maxCells);
         }
         if (!rows.isEmpty() && !rows.get(0).isEmpty()) {
             rows.get(0).set(0, rows.get(0).get(0).replaceFirst("^\\uFEFF", ""));
@@ -67,11 +71,30 @@ public final class CsvParser {
         }
     }
 
-    private static void addRow(List<List<String>> rows, List<String> row, StringBuilder value) {
+    private static void addRow(List<List<String>> rows, List<String> row, StringBuilder value,
+                               int maxRows, int maxColumns, long maxCells) {
         row.add(value.toString());
-        if (!(row.size() == 1 && row.get(0).isBlank())) {
-            rows.add(new ArrayList<>(row));
+        if (row.size() == 1 && row.get(0).isBlank()) {
+            row.clear();
+            value.setLength(0);
+            return;
         }
+        if (!rows.isEmpty() && row.size() != rows.get(0).size()) {
+            throw new IllegalArgumentException(
+                    "CSV row " + (rows.size() + 1) + " has " + row.size()
+                            + " columns; expected " + rows.get(0).size() + ".");
+        }
+        if (row.size() > maxColumns) {
+            throw new DatasetSizeLimitException(
+                    "The dataset exceeds the maximum of " + maxColumns + " columns.");
+        }
+        if (!rows.isEmpty()) {
+            long nextDataRows = rows.size();
+            if (nextDataRows > maxRows || nextDataRows * row.size() > maxCells) {
+                throw new DatasetSizeLimitException("The dataset exceeds the supported profiling size limit.");
+            }
+        }
+        rows.add(new ArrayList<>(row));
         row.clear();
         value.setLength(0);
     }

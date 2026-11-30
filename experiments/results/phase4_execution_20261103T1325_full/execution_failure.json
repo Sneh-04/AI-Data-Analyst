@@ -1,0 +1,99 @@
+{
+  "exception_type": "ValueError",
+  "message": "unsupported feature at position 5 has no observed training values",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 51, in <module>\n  File \"/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py\", line 969, in run\n    a_rows, a_skip = run_protocol_a(name, combined, repeats, args.seed)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<stdin>\", line 36, in timed_a\n  File \"/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py\", line 539, in run_protocol_a\n    estimate, _, sd = _fit_transform_method(\n                      ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py\", line 302, in _fit_transform_method\n    raise ValueError(\nValueError: unsupported feature at position 5 has no observed training values\n",
+  "run_configuration": {
+    "datasets_requested": [
+      "adult",
+      "heart-statlog",
+      "breast-w",
+      "hepatitis",
+      "cylinder-bands",
+      "soybean",
+      "credit-approval",
+      "dermatology",
+      "mushroom",
+      "credit-g",
+      "bank-marketing",
+      "wine-quality-red",
+      "diabetes",
+      "telco-customer-churn",
+      "pc1"
+    ],
+    "protocol": "both",
+    "seed": 42,
+    "repeats": 1,
+    "max_rows": 5000,
+    "n_imputations": 20,
+    "mechanisms_protocol_a": [
+      "MCAR",
+      "MAR",
+      "MNAR"
+    ],
+    "mask_rates_protocol_a": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "cache_manifest_writes_bypassed": true
+  },
+  "failed_at": {
+    "dataset": "cylinder-bands",
+    "protocol": "A",
+    "error": "Unsupported feature at position 5 had no finite observed values for mode fallback."
+  },
+  "result_csvs_written": false,
+  "dataset_cache_and_manifest_unchanged": true,
+  "elapsed_seconds": 23.7426098750002,
+  "protocol_timings_completed_before_failure": [
+    {
+      "dataset": "adult",
+      "protocol": "A",
+      "elapsed_seconds": 11.360057374999997,
+      "result_rows": 45,
+      "skip_reason": null
+    },
+    {
+      "dataset": "adult",
+      "protocol": "B",
+      "elapsed_seconds": 7.430636500000219,
+      "result_rows": 25,
+      "skip_reason": null
+    },
+    {
+      "dataset": "heart-statlog",
+      "protocol": "A",
+      "elapsed_seconds": 0.39691333399969153,
+      "result_rows": 45,
+      "skip_reason": null
+    },
+    {
+      "dataset": "breast-w",
+      "protocol": "A",
+      "elapsed_seconds": 0.5592987080008243,
+      "result_rows": 45,
+      "skip_reason": null
+    },
+    {
+      "dataset": "breast-w",
+      "protocol": "B",
+      "elapsed_seconds": 2.1328673750003873,
+      "result_rows": 25,
+      "skip_reason": null
+    },
+    {
+      "dataset": "hepatitis",
+      "protocol": "A",
+      "elapsed_seconds": 0.1674907090000488,
+      "result_rows": 45,
+      "skip_reason": null
+    },
+    {
+      "dataset": "hepatitis",
+      "protocol": "B",
+      "elapsed_seconds": 1.4092490410002938,
+      "result_rows": 25,
+      "skip_reason": null
+    }
+  ]
+}

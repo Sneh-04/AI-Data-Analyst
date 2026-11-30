@@ -11,8 +11,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t
 from sklearn.experimental import enable_iterative_imputer as _enable_iterative_imputer  # noqa: F401
-from sklearn.impute import IterativeImputer, KNNImputer, SimpleImputer
-from sklearn.linear_model import BayesianRidge
+from sklearn.impute import KNNImputer, SimpleImputer
 import statsmodels.api as sm
 
 
@@ -24,6 +23,7 @@ from app.services.imputation_uncertainty import (  # noqa: E402  # type: ignore[
     RubinPooledEstimate,
     pool_rubins_rules,
 )
+from app.services.imputation_config import make_nfcp_imputer  # noqa: E402
 
 ImputationMethod: TypeAlias = Literal[
     "median", "knn", "mice_improper", "mice_proper"
@@ -67,11 +67,9 @@ def _iterative_imputer(seed: int) -> IterativeImputer:
     study code requires actual stochastic iterations, so we keep feature
     retention disabled across supported environments.
     """
-    return IterativeImputer(
-        estimator=BayesianRidge(),
+    return make_nfcp_imputer(
+        seed,
         sample_posterior=True,
-        max_iter=10,
-        random_state=seed,
         skip_complete=True,
         keep_empty_features=False,
     )

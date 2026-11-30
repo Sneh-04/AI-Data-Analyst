@@ -1,0 +1,20 @@
+{
+  "dataset": "adult",
+  "total_wall_seconds": 222.18725350000022,
+  "protocols": [
+    {
+      "dataset": "adult",
+      "protocol": "A",
+      "elapsed_seconds": 133.34063287500067,
+      "result_rows": 540,
+      "skip_reason": null
+    },
+    {
+      "dataset": "adult",
+      "protocol": "B",
+      "elapsed_seconds": 88.43771120899873,
+      "result_rows": 300,
+      "skip_reason": null
+    }
+  ]
+}

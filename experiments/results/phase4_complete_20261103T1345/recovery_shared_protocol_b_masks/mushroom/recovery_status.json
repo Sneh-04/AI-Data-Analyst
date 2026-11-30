@@ -1,0 +1,9 @@
+{
+  "dataset": "mushroom",
+  "status": "completed",
+  "elapsed_seconds": 31.55440195799929,
+  "protocol_b_status": "completed",
+  "protocol_b_nfcp_status": "no_supported_numeric_features",
+  "rows": 240,
+  "failure_count": 0
+}

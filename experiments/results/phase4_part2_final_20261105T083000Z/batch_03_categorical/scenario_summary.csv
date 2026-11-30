@@ -1,0 +1,36 @@
+dataset,mechanism,rate,repeat,seed,status,mask_sha256,reason
+mushroom,MCAR,0.1,0,3579117801,completed,0dd40d339ccf7cc8e197f440f520eb42f0bcfb23a4bd2250851ed3f601153bb8,
+mushroom,MCAR,0.2,0,3412995726,completed,dabf1db366bde3abb5f9bb8800dbbab2b4ae88cf48463775f7c0863f7f9a7066,
+mushroom,MCAR,0.3,0,2044599287,completed,99cb7c5ba1fd4c1cb2b3d82b08dc83a79013e59ed75de530eca762fa21592aca,
+mushroom,MCAR,0.4,0,3413621918,completed,4a2488a0809287ee0a960081ff88ed9ed08fa6f999dae9f1d8388b966a270b27,
+mushroom,MCAR,0.5,0,302946829,completed,cd615c40a2742a0e2e714aa85e5bd573a91e884072c2a8239242d0abd7420dd6,
+mushroom,MAR,0.1,0,2056908723,unsupported,,ValueError: MAR requires at least one supported numeric feature
+mushroom,MAR,0.2,0,323912114,unsupported,,ValueError: MAR requires at least one supported numeric feature
+mushroom,MAR,0.3,0,3852436834,unsupported,,ValueError: MAR requires at least one supported numeric feature
+mushroom,MAR,0.4,0,4062286509,unsupported,,ValueError: MAR requires at least one supported numeric feature
+mushroom,MAR,0.5,0,4234552680,unsupported,,ValueError: MAR requires at least one supported numeric feature
+mushroom,MNAR,0.1,0,3997450173,unsupported,,ValueError: MNAR requires at least one supported numeric feature
+mushroom,MNAR,0.2,0,1869154338,unsupported,,ValueError: MNAR requires at least one supported numeric feature
+mushroom,MNAR,0.3,0,710816058,unsupported,,ValueError: MNAR requires at least one supported numeric feature
+mushroom,MNAR,0.4,0,3112508402,unsupported,,ValueError: MNAR requires at least one supported numeric feature
+mushroom,MNAR,0.5,0,160011960,unsupported,,ValueError: MNAR requires at least one supported numeric feature
+mushroom,MNAR_HIGH_VALUE,0.1,0,3049555814,unsupported,,ValueError: MNAR_HIGH_VALUE requires at least one supported numeric feature
+mushroom,MNAR_HIGH_VALUE,0.2,0,206265868,unsupported,,ValueError: MNAR_HIGH_VALUE requires at least one supported numeric feature
+mushroom,MNAR_HIGH_VALUE,0.3,0,1745979158,unsupported,,ValueError: MNAR_HIGH_VALUE requires at least one supported numeric feature
+mushroom,MNAR_HIGH_VALUE,0.4,0,3906136412,unsupported,,ValueError: MNAR_HIGH_VALUE requires at least one supported numeric feature
+mushroom,MNAR_HIGH_VALUE,0.5,0,2120250011,unsupported,,ValueError: MNAR_HIGH_VALUE requires at least one supported numeric feature
+mushroom,MNAR_LOW_VALUE,0.1,0,2422747571,unsupported,,ValueError: MNAR_LOW_VALUE requires at least one supported numeric feature
+mushroom,MNAR_LOW_VALUE,0.2,0,554199951,unsupported,,ValueError: MNAR_LOW_VALUE requires at least one supported numeric feature
+mushroom,MNAR_LOW_VALUE,0.3,0,2076883125,unsupported,,ValueError: MNAR_LOW_VALUE requires at least one supported numeric feature
+mushroom,MNAR_LOW_VALUE,0.4,0,1938768555,unsupported,,ValueError: MNAR_LOW_VALUE requires at least one supported numeric feature
+mushroom,MNAR_LOW_VALUE,0.5,0,1169914015,unsupported,,ValueError: MNAR_LOW_VALUE requires at least one supported numeric feature
+mushroom,MNAR_CENTRAL_VALUE,0.1,0,3601554406,unsupported,,ValueError: MNAR_CENTRAL_VALUE requires at least one supported numeric feature
+mushroom,MNAR_CENTRAL_VALUE,0.2,0,3496496663,unsupported,,ValueError: MNAR_CENTRAL_VALUE requires at least one supported numeric feature
+mushroom,MNAR_CENTRAL_VALUE,0.3,0,3562814062,unsupported,,ValueError: MNAR_CENTRAL_VALUE requires at least one supported numeric feature
+mushroom,MNAR_CENTRAL_VALUE,0.4,0,1234405797,unsupported,,ValueError: MNAR_CENTRAL_VALUE requires at least one supported numeric feature
+mushroom,MNAR_CENTRAL_VALUE,0.5,0,1525406498,unsupported,,ValueError: MNAR_CENTRAL_VALUE requires at least one supported numeric feature
+mushroom,MNAR_LOGISTIC,0.1,0,647464177,unsupported,,ValueError: MNAR_LOGISTIC requires at least one supported numeric feature
+mushroom,MNAR_LOGISTIC,0.2,0,3782736124,unsupported,,ValueError: MNAR_LOGISTIC requires at least one supported numeric feature
+mushroom,MNAR_LOGISTIC,0.3,0,2630682969,unsupported,,ValueError: MNAR_LOGISTIC requires at least one supported numeric feature
+mushroom,MNAR_LOGISTIC,0.4,0,3615194531,unsupported,,ValueError: MNAR_LOGISTIC requires at least one supported numeric feature
+mushroom,MNAR_LOGISTIC,0.5,0,4062252816,unsupported,,ValueError: MNAR_LOGISTIC requires at least one supported numeric feature

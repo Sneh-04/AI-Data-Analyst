@@ -1,0 +1,66 @@
+DTYPE dermatology.erythema: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.scaling: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.definite_borders: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.itching: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.koebner_phenomenon: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.polygonal_papules: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.follicular_papules: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.oral_mucosal_involvement: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.knee_and_elbow_involvement: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.scalp_involvement: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.family_history: metadata=nominal raw=category final=category nunique=2
+DTYPE dermatology.melanin_incontinence: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.eosinophils_in_the_infiltrate: metadata=nominal raw=category final=category nunique=3
+DTYPE dermatology.PNL_infiltrate: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.fibrosis_of_the_papillary_dermis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.exocytosis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.acanthosis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.hyperkeratosis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.parakeratosis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.clubbing_of_the_rete_ridges: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.elongation_of_the_rete_ridges: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.thinning_of_the_suprapapillary_epidermis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.spongiform_pustule: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.munro_microabcess: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.focal_hypergranulosis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.disappearance_of_the_granular_layer: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.vacuolisation_and_damage_of_basal_layer: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.spongiosis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.saw-tooth_appearance_of_retes: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.follicular_horn_plug: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.perifollicular_parakeratosis: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.inflammatory_monoluclear_inflitrate: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.band-like_infiltrate: metadata=nominal raw=category final=category nunique=4
+DTYPE dermatology.Age: metadata=numeric raw=float64 final=float64 nunique=60
+LOADED dermatology: rows=366 features=34 natural_missing=0.0006 OpenML=35v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/recovery_encoding_fix/dermatology/runner_output
+Successfully loaded 1 of 1 requested datasets.
+       name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+dermatology     366          1             33                  0.000643      loaded
+
+Protocol A rows: 432
+method
+iterative_single   NaN
+knn5               NaN
+mean               NaN
+median             NaN
+Protocol A MICE did not win on 0 paired dataset/mechanism/metric comparisons.
+
+Protocol B (natural missingness) rows: 300
+                               accuracy  auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset     method                                                                              
+dermatology iterative_single   0.974022  NaN              0.956812                      0.690496
+            knn5               0.974022  NaN              0.990183                      0.687761
+            mean               0.974022  NaN              1.020833                      0.687097
+            median             0.974479  NaN              1.004099                      0.691563
+            mice_multiple_NEW  0.974022  NaN              0.998925                      0.695591
+
+Protocol B MICE did not win on 6 paired dataset/metric comparisons.
+    dataset               metric               vs  mean_loss_diff  p_holm
+dermatology             accuracy             mean        0.000000     1.0
+dermatology             accuracy           median        0.000457     1.0
+dermatology             accuracy             knn5        0.000000     1.0
+dermatology             accuracy iterative_single        0.000000     1.0
+dermatology heldout_numeric_rmse             knn5        0.008742     1.0
+dermatology heldout_numeric_rmse iterative_single        0.042113     1.0

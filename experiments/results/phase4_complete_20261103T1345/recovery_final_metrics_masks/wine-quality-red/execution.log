@@ -1,0 +1,37 @@
+PROTOCOL B SKIP wine-quality-red: Protocol B skipped: no naturally missing predictor entries.
+DTYPE wine-quality-red.fixed_acidity: metadata=numeric raw=float64 final=float64 nunique=96
+DTYPE wine-quality-red.volatile_acidity: metadata=numeric raw=float64 final=float64 nunique=143
+DTYPE wine-quality-red.citric_acid: metadata=numeric raw=float64 final=float64 nunique=80
+DTYPE wine-quality-red.residual_sugar: metadata=numeric raw=float64 final=float64 nunique=91
+DTYPE wine-quality-red.chlorides: metadata=numeric raw=float64 final=float64 nunique=153
+DTYPE wine-quality-red.free_sulfur_dioxide: metadata=numeric raw=float64 final=float64 nunique=60
+DTYPE wine-quality-red.total_sulfur_dioxide: metadata=numeric raw=float64 final=float64 nunique=144
+DTYPE wine-quality-red.density: metadata=numeric raw=float64 final=float64 nunique=436
+DTYPE wine-quality-red.pH: metadata=numeric raw=float64 final=float64 nunique=89
+DTYPE wine-quality-red.sulphates: metadata=numeric raw=float64 final=float64 nunique=96
+DTYPE wine-quality-red.alcohol: metadata=numeric raw=float64 final=float64 nunique=65
+LOADED wine-quality-red: rows=1599 features=11 natural_missing=0.0000 OpenML=40691v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/recovery_final_metrics_masks/wine-quality-red/runner_output
+Successfully loaded 1 of 1 requested datasets.
+            name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+wine-quality-red    1599         11              0                       0.0      loaded
+
+Protocol A rows: 540
+method
+iterative_single     1.895831
+knn5                 1.641156
+mean                 1.895831
+median               1.933734
+mice_multiple_NEW    1.895831
+Protocol A MICE did not win on 9 paired dataset/mechanism/metric comparisons.
+         dataset mechanism       metric               vs  mean_loss_diff       p_holm
+wine-quality-red       MAR numeric_rmse             mean        0.000000 1.000000e+00
+wine-quality-red       MAR numeric_rmse             knn5        0.303197 3.492460e-10
+wine-quality-red       MAR numeric_rmse iterative_single        0.000000 1.000000e+00
+wine-quality-red      MCAR numeric_rmse             mean        0.000000 1.000000e+00
+wine-quality-red      MCAR numeric_rmse             knn5        0.223403 3.492460e-10
+wine-quality-red      MCAR numeric_rmse iterative_single        0.000000 1.000000e+00
+wine-quality-red      MNAR numeric_rmse             mean        0.000000 1.000000e+00
+wine-quality-red      MNAR numeric_rmse             knn5        0.237426 3.492460e-10
+wine-quality-red      MNAR numeric_rmse iterative_single        0.000000 1.000000e+00

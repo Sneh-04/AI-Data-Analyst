@@ -1,0 +1,13 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,telco-customer-churn,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,telco-customer-churn,median,0.0004833333333333282,26,60,0.3739146725995961,1.0,False
+,,accuracy,telco-customer-churn,knn5,0.0007333333333333321,26,60,0.24285657346521605,1.0,False
+,,accuracy,telco-customer-churn,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,telco-customer-churn,mean,-0.005138405342319308,36,60,0.24477543370760468,1.0,True
+,,heldout_numeric_rmse,telco-customer-churn,median,-0.04100615493669552,48,60,3.2394980324885967e-07,3.563447835737456e-06,True
+,,heldout_numeric_rmse,telco-customer-churn,knn5,0.6207292026016196,0,60,1.629555794311934e-11,1.9554669531743208e-10,False
+,,heldout_numeric_rmse,telco-customer-churn,iterative_single,-0.0010801937112402626,28,60,0.9296070550032541,1.0,True
+,,heldout_categorical_error_rate,telco-customer-churn,mean,-0.00021866581084482585,29,60,0.9530374737406601,1.0,True
+,,heldout_categorical_error_rate,telco-customer-churn,median,-0.0006658466133446006,26,60,0.9413159156405683,1.0,True
+,,heldout_categorical_error_rate,telco-customer-churn,knn5,-0.00033637277010757914,27,60,0.9237581745177248,1.0,True
+,,heldout_categorical_error_rate,telco-customer-churn,iterative_single,-0.0030675073450754766,36,60,0.08363443724969018,0.8363443724969017,True

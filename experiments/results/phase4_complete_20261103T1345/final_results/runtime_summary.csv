@@ -1,0 +1,16 @@
+dataset,both_protocols_wall_seconds,protocol_a_status,protocol_b_status
+adult,245.60313029099962,completed,completed
+heart-statlog,7.882205500000055,completed,skipped_no_natural_missingness
+breast-w,36.53465766699992,completed,completed
+hepatitis,20.71619187500073,completed,completed
+cylinder-bands,44.099114917000406,completed,completed
+soybean,18.594476250000298,skipped,completed
+credit-approval,32.4612772499986,completed,completed
+dermatology,25.87730512500093,completed,completed
+mushroom,43.20548874999986,completed,completed
+credit-g,17.663276792000033,completed,skipped_no_natural_missingness
+bank-marketing,163.15976770799898,completed,skipped_no_natural_missingness
+wine-quality-red,33.34063008300109,completed,skipped_no_natural_missingness
+diabetes,45.33665312500125,completed,completed
+telco-customer-churn,178.33102875000077,completed,completed
+pc1,31.25393987500138,completed,skipped_no_natural_missingness

@@ -1,0 +1,52 @@
+DTYPE breast-w.Clump_Thickness: metadata=numeric raw=int64 final=int64 nunique=10
+DTYPE breast-w.Cell_Size_Uniformity: metadata=numeric raw=int64 final=int64 nunique=10
+DTYPE breast-w.Cell_Shape_Uniformity: metadata=numeric raw=int64 final=int64 nunique=10
+DTYPE breast-w.Marginal_Adhesion: metadata=numeric raw=int64 final=int64 nunique=10
+DTYPE breast-w.Single_Epi_Cell_Size: metadata=numeric raw=int64 final=int64 nunique=10
+DTYPE breast-w.Bare_Nuclei: metadata=numeric raw=float64 final=float64 nunique=10
+DTYPE breast-w.Bland_Chromatin: metadata=numeric raw=int64 final=int64 nunique=10
+DTYPE breast-w.Normal_Nucleoli: metadata=numeric raw=int64 final=int64 nunique=10
+DTYPE breast-w.Mitoses: metadata=numeric raw=int64 final=int64 nunique=9
+LOADED breast-w: rows=699 features=9 natural_missing=0.0025 OpenML=15v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/datasets/breast-w/runner_output
+Successfully loaded 1 of 1 requested datasets.
+    name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+breast-w     699          9              0                  0.002543      loaded
+
+Protocol A rows: 540
+method
+iterative_single     2.356614
+knn5                 1.916016
+mean                 2.356614
+median               2.584488
+mice_multiple_NEW    2.356614
+Protocol A MICE did not win on 9 paired dataset/mechanism/metric comparisons.
+ dataset mechanism       metric               vs  mean_loss_diff       p_holm
+breast-w       MAR numeric_rmse             mean        0.000000 1.000000e+00
+breast-w       MAR numeric_rmse             knn5        0.427140 3.492460e-10
+breast-w       MAR numeric_rmse iterative_single        0.000000 1.000000e+00
+breast-w      MCAR numeric_rmse             mean        0.000000 1.000000e+00
+breast-w      MCAR numeric_rmse             knn5        0.281103 3.492460e-10
+breast-w      MCAR numeric_rmse iterative_single        0.000000 1.000000e+00
+breast-w      MNAR numeric_rmse             mean        0.000000 1.000000e+00
+breast-w      MNAR numeric_rmse             knn5        0.613549 3.492460e-10
+breast-w      MNAR numeric_rmse iterative_single        0.000000 1.000000e+00
+
+Protocol B (natural missingness) rows: 300
+                            accuracy       auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset  method                                                                                   
+breast-w iterative_single   0.964483  0.991180              1.006917                           NaN
+         knn5               0.966749  0.990662              0.661245                           NaN
+         mean               0.964483  0.991180              1.013925                           NaN
+         median             0.964242  0.990942              1.134071                           NaN
+         mice_multiple_NEW  0.964483  0.991180              1.025693                           NaN
+
+Protocol B MICE did not win on 6 paired dataset/metric comparisons.
+ dataset               metric               vs  mean_loss_diff       p_holm
+breast-w             accuracy             mean        0.000000 1.000000e+00
+breast-w             accuracy             knn5        0.002266 2.402070e-01
+breast-w             accuracy iterative_single        0.000000 1.000000e+00
+breast-w heldout_numeric_rmse             mean        0.011768 9.321361e-01
+breast-w heldout_numeric_rmse             knn5        0.364448 1.303645e-10
+breast-w heldout_numeric_rmse iterative_single        0.018776 5.110047e-01

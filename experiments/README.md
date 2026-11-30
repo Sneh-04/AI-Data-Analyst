@@ -6,6 +6,77 @@ supplementary research scripts default to a new temporary output directory.
 The datasets are bundled with scikit-learn and statsmodels, so the runs do not
 download data.
 
+## Phase 4 Part 2 benchmark extension
+
+A separate, safety-first benchmark path was added in `run_phase4_part2.py` and
+`phase4_part2_methods.py` without altering the existing Phase 1 runner or the
+historical result directories under `experiments/results/`.
+
+The Part 2 extension includes:
+
+- A genuine bootstrap MICE comparator based on the existing Rubin-study
+  implementation in `experiments/rubin_study/imputers.py` and the shared
+  `impute_m_datasets(..., method="mice_proper")` path. It is explicitly named
+  `mice_proper_bootstrap`, preserves observed cells, and averages completed
+  datasets without Rubin's Rules.
+- A genuine missForest baseline with (
+  `RandomForestRegressor` for numeric targets and `RandomForestClassifier` for
+  categorical/binary targets) and explicit train-only fitting guardrails.
+- Expanded self-masking MNAR variants: `MNAR_HIGH_VALUE`,
+  `MNAR_LOW_VALUE`, `MNAR_CENTRAL_VALUE`, and `MNAR_LOGISTIC`, along with the
+  configured rates `{0.10, 0.20, 0.30, 0.40, 0.50}`.
+- A documented requirement that NFCP-MI only sees supported continuous/integer
+  features; binary and categorical columns are excluded or tracked separately.
+- Explicit failure and exclusion reporting for unsupported scenarios, including
+  datasets with fewer than two complete nonconstant predictors and cases where
+  MAR would require a driver feature that is not available.
+
+The first validated implementation and test pass are in
+`experiments/tests/test_phase4_part2.py` and
+`experiments/tests/test_phase4_part2_runner.py`. The bounded benchmark batches
+were written under
+`experiments/results/phase4_part2_final_20261105T083000Z/` and include
+`experiment_results.csv`, `dataset_summary.csv`, `scenario_summary.csv`,
+`experiment_failures.csv`, and `analysis.md`.
+
+No GAIN or MIWAE implementation was added. PyTorch and TensorFlow are installed
+in the current environment, but there was no declared or validated neural baseline
+implementation in the experiment codebase, so the Part 2 pipeline documents the
+feasibility gap rather than silently introducing a new dependency or unverified
+method.
+
+## Downstream predictive evaluation
+
+`run_downstream_evaluation.py` evaluates each completed dataset separately before
+aggregating predictive metrics. The default `--n-imputations` value is 20;
+historical runs configured with two imputations used an explicit override.
+`classification_results.csv` and `regression_results.csv` retain aggregate
+metrics and include `draw_metrics_json` (the metrics for each draw) and
+`draw_diagnostics_json` (masked-cell fill counts, observed-cell changes, and
+per-draw differences from draw 0). The run's `config.json` records the Git
+revision, dirty-worktree indicator and status hash, and SHA-256 hashes of the
+benchmark and imputation source files.
+Each run also writes method-comparison summary CSVs, paired differences against
+the complete-data baseline, `classification_comparison.png` and
+`regression_comparison.png` where those tasks are present, and
+`interpretation.md`. Graph error bars show standard deviations across completed
+dataset/mechanism/seed rows, not confidence intervals; draw-level variation is
+reported separately in raw CSV columns and JSON.
+The exact KNN imputer runs with a single native thread and a 128 MiB
+pairwise working-memory budget, both recorded in `config.json`. These execution
+settings do not change the distance metric, neighbor count, masks, or imputed
+values.
+
+Use a narrow dataset/condition selection for diagnostics; write each run to a
+new output root rather than resuming or replacing historical results:
+
+```sh
+PYTHONPATH=../ml-service python run_downstream_evaluation.py \
+  --task all --datasets diabetes house_prices \
+  --mechanisms MNAR --rates 0.1 --seeds 12 --n-imputations 2 \
+  --output-root results/nfcp_draw_diagnostics
+```
+
 ## Real-dataset imputation extension
 
 `datasets/registry.py` contains 15 OpenML datasets whose names, IDs, versions,
@@ -30,6 +101,90 @@ dtypes. The Telco `TotalCharges` string column is explicitly parsed as numeric;
 11 invalid values become missing and are recorded in the manifest. The raw
 data should not be committed or redistributed without checking upstream terms.
 
+### Registered dataset inventory
+
+The 15 cached registry entries below are dataset registrations, not a claim
+that a benchmark run was executed for each dataset. Dimensions and targets are
+from the registry; the numeric/categorical counts follow OpenML metadata.
+Binary counts are the number of numeric features classified from cached values
+as bool or integer variables whose observed values are confined to `{0, 1}`
+(binary variables are a subset of the OpenML numeric count). Other integer
+features, including two-level values such as `{1, 2}`, are treated as integer
+numeric, not assumed binary. OpenML dataset IDs link to the registered source
+entry.
+Attribution and license notes are recorded in `datasets/registry.py`; OpenML
+does not state a license for most entries, so check the upstream terms before
+redistribution.
+
+| Dataset | OpenML ID | Rows | Features | Numeric | Categorical | Binary numeric | Target | Attribution / license note |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| Adult | [1590](https://www.openml.org/d/1590) | 48,842 | 14 | 6 | 8 | 0 | `class` | UCI Census Income, Kohavi (1996); license not stated in OpenML metadata |
+| Heart Statlog | [53](https://www.openml.org/d/53) | 270 | 13 | 13 | 0 | 3 | `class` | Statlog Heart / UCI; license not stated |
+| Breast Wisconsin | [15](https://www.openml.org/d/15) | 699 | 9 | 9 | 0 | 0 | `Class` | Wisconsin Breast Cancer Original, Wolberg; license not stated |
+| Hepatitis | [55](https://www.openml.org/d/55) | 155 | 19 | 6 | 13 | 0 | `Class` | UCI Hepatitis; license not stated |
+| Cylinder Bands | [6332](https://www.openml.org/d/6332) | 540 | 37 | 18 | 19 | 0 | `band_type` | UCI Cylinder Bands; license not stated |
+| Soybean | [42](https://www.openml.org/d/42) | 683 | 35 | 0 | 35 | 0 | `class` | UCI Soybean Large; license not stated |
+| Credit Approval | [29](https://www.openml.org/d/29) | 690 | 15 | 6 | 9 | 0 | `class` | UCI Credit Approval; license not stated |
+| Dermatology | [35](https://www.openml.org/d/35) | 366 | 34 | 1 | 33 | 1 | `class` | UCI Dermatology; license not stated |
+| Mushroom | [24](https://www.openml.org/d/24) | 8,124 | 22 | 0 | 22 | 0 | `class` | UCI Mushroom; license not stated |
+| German Credit | [31](https://www.openml.org/d/31) | 1,000 | 20 | 7 | 13 | 0 | `class` | Statlog German Credit / UCI; license not stated |
+| Bank Marketing | [1461](https://www.openml.org/d/1461) | 45,211 | 16 | 7 | 9 | 0 | `Class` | UCI Bank Marketing, Moro et al. (2014); verify source license |
+| Red Wine Quality | [40691](https://www.openml.org/d/40691) | 1,599 | 11 | 11 | 0 | 0 | `class` | Wine Quality, Cortez et al. (2009); verify source license |
+| Pima Diabetes | [37](https://www.openml.org/d/37) | 768 | 8 | 8 | 0 | 0 | `class` | UCI Pima Indians Diabetes; sentinel zero handling is documented below |
+| Telco Customer Churn | [42178](https://www.openml.org/d/42178) | 7,043 | 19 | 4 | 15 | 1 | `Churn` | IBM Telco Customer Churn OpenML copy; license not stated |
+| PC1 | [1068](https://www.openml.org/d/1068) | 1,109 | 21 | 21 | 0 | 0 | `defects` | NASA Metrics Data Program; license not stated |
+
+This collection covers numeric-only (for example PC1 and Wine Quality),
+categorical-only (Soybean and Mushroom), mixed-type, and numeric binary
+features. In addition, the legacy bundled benchmark continues to use the
+scikit-learn Diabetes, Wine, and Breast Cancer datasets; this registry does
+not replace or remove those benchmarks.
+
+### Phase 4 execution status (2026-11-03)
+
+All 15 registered datasets were available in the verified local cache. The
+final, consistent 12-repeat run is in
+`results/phase4_complete_20261103T1345/final_results/`; it used seed 42,
+`max_rows=5000`, the existing five methods, default `m=20`, and unchanged
+MCAR/MAR/MNAR rates of 10%, 20%, and 30%. Cache and manifest writes were
+bypassed and their hashes remained unchanged.
+
+- **Protocol A:** 14 datasets completed (7,344 completed method-by-mask rows;
+  no failed rows). Soybean was skipped because only one predictor column met
+  the existing naturally-complete feature eligibility rule. All three
+  mechanisms, all three rates, and 12 repeats ran for each eligible dataset.
+- **Protocol B:** 10 datasets completed (2,880 method-by-fold rows); Heart
+  Statlog, German Credit, Bank Marketing, Red Wine Quality, and PC1 were
+  skipped because they have no naturally missing predictor entries. Natural
+  missing values were not treated as ground truth.
+- NFCP-MI was limited to supported continuous/integer numerical features.
+  Categorical and binary columns were excluded and retained in the separate
+  baseline evaluation; Soybean and Mushroom have no NFCP-MI result rows.
+- Descriptive paired Protocol A numeric-RMSE comparisons (1,260 matched pairs
+  across 12 datasets) show ties against mean and single iterative imputation;
+  NFCP-MI had lower error than the median baseline in 1,228 pairs, and lower
+  error than KNN-5 in 565 pairs (623 losses, 72 ties). These are descriptive
+  comparisons, not evidence of universal superiority or statistical
+  significance. Categorical and binary paired results tie because those
+  columns use the same non-NFCP mode fallback.
+- Two issues in earlier attempts were corrected before this final run:
+  numeric-valued categorical columns now encode consistently after masking,
+  and Protocol B holdout masks no longer vary by method. Unseen categorical
+  levels are scored as errors rather than silently omitted. Superseded failures
+  remain preserved in `superseded_failures.csv` and the earlier run directories.
+
+The final package includes per-experiment Protocol A and B CSVs, dataset
+statuses, exclusions and failures, grouped and paired comparison tables,
+existing significance outputs, run configuration, timing, reproducibility
+check, validation, and a descriptive analysis in `analysis.md`. The PC1
+Protocol A MCAR 10% trial was repeated with seed 42; all method metrics and
+mask metadata matched within `1e-12`. Combined dataset-run wall time was about
+944 seconds; per-method runtime and peak memory were not instrumented.
+The runner does not emit MAE or Wasserstein distance. Earlier pilot and failed
+attempt artifacts, including `phase4_execution_20261103T1319_pilot/` and
+`phase4_execution_20261103T1325_full/`, are retained and are not represented
+as final benchmark results.
+
 Run the extension from the repository root:
 
 ```sh
@@ -53,11 +208,13 @@ The two protocols and their estimates must not be pooled:
 - **Protocol A (ground-truth masking):** drop naturally incomplete predictor
   columns, retain rows with an observed target, then mask complete features at
   10%, 20%, and 30% using MCAR, MAR, and MNAR. Datasets with fewer than 100
-  rows are logged as skipped. Numeric RMSE uses each feature's standard
-  deviation computed once from the full pre-mask data, identically across
-  methods and mechanisms; numeric and categorical outcomes are never pooled.
-  Numeric features with full-data standard deviation below `1e-8` are excluded
-  from numeric scoring and logged. Trial CSVs include numeric RMSE in these
+  rows are logged as skipped. The mask simulator may inspect complete feature
+  values to construct synthetic MAR/MNAR masks, but category mappings and
+  scaling used by imputers are fit after masking using only visible values.
+  Numeric RMSE is standardized by the observed-data standard deviation, shared
+  across methods for each trial; numeric and categorical outcomes are never pooled.
+  Numeric features with observed-data standard deviation below `1e-8` are
+  excluded from numeric scoring and logged. Trial CSVs include numeric RMSE in these
   standardized units, categorical accuracy/error rate, and numeric-only MICE
   uncertainty coverage/Spearman metrics. Paired Wilcoxon tests compare MICE
   with each baseline, followed by Holm correction.
@@ -69,18 +226,43 @@ The two protocols and their estimates must not be pooled:
   identify these rows as `natural missingness`. Paired fold tests are Holm
   corrected.
 
-Categorical columns are ordinal-encoded within the experiment and decoded by
-rounding the imputed ordinal code to the nearest observed category. The
-production feature-aware MICE and KNN implementations model numeric columns;
-categorical columns in the service use a separate mode fallback, rather than
-being modeled jointly. Thus the real-dataset benchmark's ordinal handling is a
-harness-only adapter and does not imply production categorical MICE support.
-Ordinal codes impose an artificial order on categories and can affect
-distance/regression imputers. When a masked column has only one observed value,
-the benchmark's MICE adapter minimally widens that feature's bounds so
-scikit-learn's iterative imputer can fit; the production service implementation
-remains unchanged. Pima Diabetes zero values in `plas`, `pres`,
-`skin`, `insu`, and `mass` are treated as sentinel missing values before either
+The benchmark adapter classifies each feature as continuous numeric, integer
+numeric, binary numeric, or categorical after excluding the target and any
+explicitly registered identifiers. Integer numeric values are modeled on the
+numeric scale, then only imputed cells are rounded in original unscaled units;
+observed values are preserved. Binary numeric features (bool or numeric
+features whose values are confined to `{0, 1}`) and categorical features are
+not sent to NFCP-MI. They
+receive a mode fallback estimated from visible values in Protocol A or the
+training fold in Protocol B; they are scored separately as binary accuracy or
+harness-only ordinal categorical accuracy. This is an experiment fallback, not
+categorical or binary multiple imputation. NFCP-MI therefore supports only the
+classified continuous/integer numeric subset; a categorical-only dataset has
+no NFCP-supported features, and a mixed dataset reports its excluded feature
+names in run rows and `dataset_summary.csv`.
+When no supported numeric feature remains, the runner omits the
+`mice_multiple_NEW` result row rather than presenting mode-only output as an
+NFCP-MI result; dataset summary status records that no supported numeric
+features were available.
+
+Categorical columns are ordinal-encoded only to keep the shared tabular
+evaluation arrays aligned; those codes are never passed to NFCP-MI. The codes
+impose an artificial order, so categorical accuracy is descriptive harness
+evaluation and not a production categorical imputation result. When a masked
+numeric column has only one observed value, the benchmark's MICE adapter
+minimally widens that feature's bounds so scikit-learn's iterative imputer can
+fit. The shared preprocessing metadata records feature types, target and
+identifier exclusions, supported/excluded columns, per-column natural
+missingness, seed, mask seed/counts, and relevant fitting scope. Protocol A
+fits encoding/scaling from visible values after masking; Protocol B fits these
+transformations and the imputer on training-fold data only. Production and
+current benchmark imputers share `ml-service/app/services/imputation_config.py`:
+Bayesian Ridge, 20 chained iterations, randomized feature order, and
+reproducible per-draw seeds. The pooled inference endpoint defaults to 20
+retained imputations; cleaning still returns a single point fill and is not an
+inferential substitute.
+Pima Diabetes zero values in `plas`, `pres`, `skin`, `insu`, and `mass` are
+treated as sentinel missing values before either
 protocol; this is documented in the registry and manifest.
 
 `run_stage.py` runs one dataset at a time into `<out>/<dataset>/`, checks
@@ -181,6 +363,12 @@ tables. Targets are respectively `bmi`, `alcohol`, and `mean radius`; MAR
 propensity source features are respectively `bp`, `malic_acid`, and
 `mean texture`.
 
+- The shared main-research defaults are 10%, 20%, and 30%, with MCAR, MAR, and
+  MNAR in both benchmark entry points. The target-only benchmark runs 10 score
+  trials per condition; the research feature-matrix benchmark retains its
+  existing 12 trials. The target-only benchmark writes each run to a unique
+  timestamped directory and refuses to overwrite a non-empty explicit output
+  directory. Existing reports and result directories are not rewritten.
 - **MAR:** target missingness propensity is calibrated to the requested
   expected rate and depends on a fully observed, different numeric predictor.
 - **MNAR:** target missingness propensity is calibrated to the requested
@@ -195,17 +383,28 @@ propensity source features are respectively `bp`, `malic_acid`, and
   observed predictors. Numeric scaling is computed from observed cells only
   and shared by all methods.
 - RMSE and MAE are computed only for artificially masked target cells that
-  were observed before simulation. Runtime is recorded per method, excluding
-  mask generation, shared scaling, and metric calculation.
+  were observed before simulation. Wasserstein distance compares the empirical
+  distributions at those same masked positions and is labeled
+  `synthetic_ground_truth_reconstruction`; it is not a real-missingness
+  diagnostic. Runtime is recorded per method, excluding
+  mask generation, shared scaling, and metric calculation. The target-only
+  benchmark performs one unrecorded warm-up and five timed measurements per
+  method and trial; the median is the trial runtime. A separate
+  preprocessing-plus-method measurement adds the shared preprocessing time.
+  Methods are timed in shuffled order, and the per-repeat measurements plus
+  run-specific software/hardware metadata are saved.
 - Per-method error summaries report trial-level mean, sample standard deviation,
-  and t-based 95% confidence intervals. A separate comparison file reports
-  paired proposed-minus-baseline RMSE/MAE differences and exploratory,
+  and t-based 95% confidence intervals for RMSE, MAE, and Wasserstein distance.
+  A separate comparison file reports paired proposed-minus-baseline
+  RMSE/MAE/Wasserstein differences and exploratory,
   unadjusted t-based 95% intervals over identical trial masks. These intervals
   describe repeated-mask variability on each fixed dataset, not uncertainty
   across datasets or populations; they are not confirmatory significance tests.
-  Runtime is measured per method and summarized descriptively by mean and
-  standard deviation, without confidence intervals because timings are
-  environment-sensitive and can be strongly skewed.
+  Runtime summaries report the mean, sample standard deviation, and median of
+  the per-trial median timings, without confidence intervals because timings are
+  environment-sensitive and can be strongly skewed. The five-draw proposed
+  imputer and one-fit iterative baseline have unequal compute budgets; runtime
+  per model fit is also recorded and should not be mistaken for equal total work.
 
 Only numerical targets and numerical predictors are included in these
 comparisons. Categorical predictor columns are omitted from every method's
@@ -215,6 +414,26 @@ and all-missing predictor columns are excluded; non-finite numeric values,
 constant targets, and constant MAR source predictors are rejected. Bundled
 datasets are used without network downloads. Verify each upstream dataset's
 license before redistributing data.
+
+The production cleaning endpoint's `multiple` strategy creates five stochastic
+numeric imputations internally but currently returns one cellwise mean point
+fill; that endpoint does not retain the individual datasets or pool downstream
+analysis estimates. The separate pooled-inference endpoint retains the draws
+and applies Rubin's Rules for supported mean and OLS-slope analyses. Binary and
+Boolean columns in cleaning use mode filling, and categorical multiple
+imputation is not implemented. Joint categorical/mixed-type multiple
+imputation is a distinct research extension, not a capability measured by the
+numeric benchmark.
+
+The shared production pooling utility defines Rubin's `lambda_fraction` as
+`(1 + 1/m) * B / T`; `finite_df_adjusted_fmi` is a distinct
+Barnard-Rubin-adjusted quantity. The experiment-side
+`variance_decomposition()` reports relative increase in variance as undefined
+when within variance is zero and between variance is positive, and as `0.0`
+with status `defined_zero_variance` when both are zero. Production returns
+`None` for relative increase whenever within variance is zero, including the
+both-zero case. This is an edge-case reporting convention difference; the
+Rubin variance formulas are unchanged.
 
 Reproduce both the experiment and its unit tests:
 

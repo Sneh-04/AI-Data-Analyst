@@ -1,0 +1,28 @@
+{
+  "datasets": [
+    "house_prices"
+  ],
+  "mask_policy": "one independent train and test mask per dataset/mechanism/rate/seed, shared by every method and downstream model",
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "multiple_imputation_prediction": "fit/evaluate a downstream model separately on each completed dataset; report mean and sample SD of predictive metrics; no Rubin pooling",
+  "n_imputations": 2,
+  "native_missing_values": "filled with training-fold medians before synthetic masking; test medians are never used",
+  "pilot": false,
+  "predictors": "numeric OpenML predictors only; target excluded",
+  "rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "seeds": [
+    11,
+    23
+  ],
+  "task_filter": "regression"
+}

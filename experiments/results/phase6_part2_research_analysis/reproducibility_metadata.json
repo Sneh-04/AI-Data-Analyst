@@ -1,0 +1,44 @@
+{
+  "ablation_status": "no_new_nfcp_ablation_executed",
+  "analysis_timestamp_utc": "2026-11-18T10:23:55Z",
+  "analysis_types": [
+    "historical_descriptive_analysis",
+    "mechanism_stratified_summary",
+    "best_condition_identification",
+    "failure_condition_analysis",
+    "ablation_design_and_exploration"
+  ],
+  "independent_replication_status": "not_available",
+  "phase": "Phase 6 Part 2",
+  "phase5_mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "phase5_missingness_rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "phase5_seeds": [
+    11,
+    12
+  ],
+  "phase5_source": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase5_part2/downstream_evaluation_20261112T100259.626626Z",
+  "phase6_part1_source": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase6_part1_statistical_validation",
+  "phase6_part1_summary": {
+    "confidence_intervals": "95% student-t intervals for mean performance when n>=3; paired bootstrap intervals for paired differences when n>=4; otherwise omitted.",
+    "descriptive_summary": "mean, sample SD, median, min, max over independent dataset-seed experimental units.",
+    "effect_size": "paired mean difference and Cohen's dz for nfcp_mi versus complete_data using dataset-seed units within each mechanism-rate; n<3 is labeled descriptive_only.",
+    "inferential_minimum_n": 3,
+    "significance_tests": "paired two-sided t-tests with Holm correction across within-family comparisons; all inferential regression comparisons with n<3 are excluded. The historical benchmark therefore uses only eligible comparisons and explicitly omits underpowered regression tests."
+  },
+  "source_sha256": {
+    "classification_results.csv": "90b8a6d3c7bbb9167970ee4b32fba76b1126af49261b5eb34de5ffafd56adfc3",
+    "phase1_report": "7660b1e392c66c51f53f3db265f0c40d3eb6a3bbb9680c01c5a142981c21a7c0",
+    "regression_results.csv": "3e968af103bbecdce14b2100eb1ee860f3c3b4ad717b8e5ab2deae57ba03a3b6"
+  },
+  "statistical_status": "exploratory_only"
+}

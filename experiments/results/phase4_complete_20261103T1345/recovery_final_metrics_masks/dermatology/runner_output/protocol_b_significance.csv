@@ -1,0 +1,13 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,dermatology,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,dermatology,median,0.00045662100456621003,2,60,0.5785147215079439,1.0,False
+,,accuracy,dermatology,knn5,0.0,0,60,1.0,1.0,False
+,,accuracy,dermatology,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,dermatology,mean,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,dermatology,median,-0.0047031547747157666,29,60,0.24436786916319186,1.0,True
+,,heldout_numeric_rmse,dermatology,knn5,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,dermatology,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,dermatology,mean,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,dermatology,median,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,dermatology,knn5,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,dermatology,iterative_single,0.0,0,60,1.0,1.0,False

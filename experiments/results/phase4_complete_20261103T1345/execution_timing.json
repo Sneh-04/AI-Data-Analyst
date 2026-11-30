@@ -1,0 +1,272 @@
+{
+  "total_wall_seconds": 860.1246073330003,
+  "datasets": [
+    {
+      "dataset": "adult",
+      "total_wall_seconds": 222.18725350000022,
+      "protocols": [
+        {
+          "dataset": "adult",
+          "protocol": "A",
+          "elapsed_seconds": 133.34063287500067,
+          "result_rows": 540,
+          "skip_reason": null
+        },
+        {
+          "dataset": "adult",
+          "protocol": "B",
+          "elapsed_seconds": 88.43771120899873,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "heart-statlog",
+      "total_wall_seconds": 5.2907839590006915,
+      "protocols": [
+        {
+          "dataset": "heart-statlog",
+          "protocol": "A",
+          "elapsed_seconds": 5.241422958999465,
+          "result_rows": 540,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "breast-w",
+      "total_wall_seconds": 32.747040707999986,
+      "protocols": [
+        {
+          "dataset": "breast-w",
+          "protocol": "A",
+          "elapsed_seconds": 7.179725292000512,
+          "result_rows": 540,
+          "skip_reason": null
+        },
+        {
+          "dataset": "breast-w",
+          "protocol": "B",
+          "elapsed_seconds": 25.49396649999835,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "hepatitis",
+      "total_wall_seconds": 18.977196916999674,
+      "protocols": [
+        {
+          "dataset": "hepatitis",
+          "protocol": "A",
+          "elapsed_seconds": 1.8540146249997633,
+          "result_rows": 540,
+          "skip_reason": null
+        },
+        {
+          "dataset": "hepatitis",
+          "protocol": "B",
+          "elapsed_seconds": 17.06777458400029,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "cylinder-bands",
+      "total_wall_seconds": 37.46774508400085,
+      "protocols": [
+        {
+          "dataset": "cylinder-bands",
+          "protocol": "A",
+          "elapsed_seconds": 0.852510374999838,
+          "result_rows": 540,
+          "skip_reason": null
+        },
+        {
+          "dataset": "cylinder-bands",
+          "protocol": "B",
+          "elapsed_seconds": 36.558690957999715,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "soybean",
+      "total_wall_seconds": 16.930604250001124,
+      "protocols": [
+        {
+          "dataset": "soybean",
+          "protocol": "A",
+          "elapsed_seconds": 0.001665584000875242,
+          "result_rows": 0,
+          "skip_reason": "Protocol A skipped: only 1 naturally complete feature columns."
+        },
+        {
+          "dataset": "soybean",
+          "protocol": "B",
+          "elapsed_seconds": 16.90146949999871,
+          "result_rows": 240,
+          "skip_reason": null
+        }
+      ],
+      "failed": true
+    },
+    {
+      "dataset": "credit-approval",
+      "total_wall_seconds": 30.044588749999093,
+      "protocols": [
+        {
+          "dataset": "credit-approval",
+          "protocol": "A",
+          "elapsed_seconds": 6.166951541999879,
+          "result_rows": 540,
+          "skip_reason": null
+        },
+        {
+          "dataset": "credit-approval",
+          "protocol": "B",
+          "elapsed_seconds": 23.81829191700126,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "dermatology",
+      "total_wall_seconds": 22.477708500000517,
+      "protocols": [
+        {
+          "dataset": "dermatology",
+          "protocol": "A",
+          "elapsed_seconds": 3.795748291999189,
+          "result_rows": 432,
+          "skip_reason": null
+        },
+        {
+          "dataset": "dermatology",
+          "protocol": "B",
+          "elapsed_seconds": 18.628359708000062,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "mushroom",
+      "total_wall_seconds": 38.14755791600146,
+      "protocols": [
+        {
+          "dataset": "mushroom",
+          "protocol": "A",
+          "elapsed_seconds": 8.040786249999655,
+          "result_rows": 432,
+          "skip_reason": null
+        },
+        {
+          "dataset": "mushroom",
+          "protocol": "B",
+          "elapsed_seconds": 30.05462441599957,
+          "result_rows": 240,
+          "skip_reason": null
+        }
+      ],
+      "failed": true
+    },
+    {
+      "dataset": "credit-g",
+      "total_wall_seconds": 14.580458791999263,
+      "protocols": [
+        {
+          "dataset": "credit-g",
+          "protocol": "A",
+          "elapsed_seconds": 14.52913020899905,
+          "result_rows": 540,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "bank-marketing",
+      "total_wall_seconds": 148.9433214159999,
+      "protocols": [
+        {
+          "dataset": "bank-marketing",
+          "protocol": "A",
+          "elapsed_seconds": 148.69353704199966,
+          "result_rows": 540,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "wine-quality-red",
+      "total_wall_seconds": 31.79170745800002,
+      "protocols": [
+        {
+          "dataset": "wine-quality-red",
+          "protocol": "A",
+          "elapsed_seconds": 31.726685040999655,
+          "result_rows": 540,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "diabetes",
+      "total_wall_seconds": 42.639848165999865,
+      "protocols": [
+        {
+          "dataset": "diabetes",
+          "protocol": "A",
+          "elapsed_seconds": 4.97248079199926,
+          "result_rows": 540,
+          "skip_reason": null
+        },
+        {
+          "dataset": "diabetes",
+          "protocol": "B",
+          "elapsed_seconds": 37.61319012500098,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "total_wall_seconds": 163.94755987499957,
+      "protocols": [
+        {
+          "dataset": "telco-customer-churn",
+          "protocol": "A",
+          "elapsed_seconds": 66.34659012500015,
+          "result_rows": 540,
+          "skip_reason": null
+        },
+        {
+          "dataset": "telco-customer-churn",
+          "protocol": "B",
+          "elapsed_seconds": 97.48820579200037,
+          "result_rows": 300,
+          "skip_reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "pc1",
+      "total_wall_seconds": 32.8115776249997,
+      "protocols": [
+        {
+          "dataset": "pc1",
+          "protocol": "A",
+          "elapsed_seconds": 32.74988200000007,
+          "result_rows": 540,
+          "skip_reason": null
+        }
+      ]
+    }
+  ]
+}

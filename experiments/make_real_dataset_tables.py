@@ -1004,6 +1004,11 @@ def build_tables(
             for name in DATASETS
         },
     }
+    for placement in (placements_a, placements_b):
+        for values in placement.values():
+            for key, value in list(values.items()):
+                if isinstance(value, float) and not np.isfinite(value):
+                    values[key] = None
     (output_dir / "rules.json").write_text(
         json.dumps(rules, indent=2, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",

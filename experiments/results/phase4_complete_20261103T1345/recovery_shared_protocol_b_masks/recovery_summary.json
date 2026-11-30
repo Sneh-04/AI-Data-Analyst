@@ -1,0 +1,143 @@
+{
+  "datasets": [
+    {
+      "dataset": "adult",
+      "status": "completed",
+      "elapsed_seconds": 92.08171124999899,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "heart-statlog",
+      "status": "skipped_no_natural_missingness",
+      "elapsed_seconds": 0.017783916999178473,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "rows": 0,
+      "failure_count": 0
+    },
+    {
+      "dataset": "breast-w",
+      "status": "completed",
+      "elapsed_seconds": 26.0595647500013,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "hepatitis",
+      "status": "completed",
+      "elapsed_seconds": 18.448765166000157,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "cylinder-bands",
+      "status": "completed",
+      "elapsed_seconds": 40.08987591699952,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "soybean",
+      "status": "completed",
+      "elapsed_seconds": 17.44551741699979,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "no_supported_numeric_features",
+      "rows": 240,
+      "failure_count": 0
+    },
+    {
+      "dataset": "credit-approval",
+      "status": "completed",
+      "elapsed_seconds": 23.853200916999413,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "dermatology",
+      "status": "completed",
+      "elapsed_seconds": 18.772805666998465,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "mushroom",
+      "status": "completed",
+      "elapsed_seconds": 31.55440195799929,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "no_supported_numeric_features",
+      "rows": 240,
+      "failure_count": 0
+    },
+    {
+      "dataset": "credit-g",
+      "status": "skipped_no_natural_missingness",
+      "elapsed_seconds": 0.0195335829994292,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "rows": 0,
+      "failure_count": 0
+    },
+    {
+      "dataset": "bank-marketing",
+      "status": "skipped_no_natural_missingness",
+      "elapsed_seconds": 0.19575591600005282,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "rows": 0,
+      "failure_count": 0
+    },
+    {
+      "dataset": "wine-quality-red",
+      "status": "skipped_no_natural_missingness",
+      "elapsed_seconds": 0.017910458000187646,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "rows": 0,
+      "failure_count": 0
+    },
+    {
+      "dataset": "diabetes",
+      "status": "completed",
+      "elapsed_seconds": 39.27635158299927,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "status": "completed",
+      "elapsed_seconds": 100.14202020899938,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "rows": 300,
+      "failure_count": 0
+    },
+    {
+      "dataset": "pc1",
+      "status": "skipped_no_natural_missingness",
+      "elapsed_seconds": 0.022410542000216083,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "rows": 0,
+      "failure_count": 0
+    }
+  ],
+  "seed": 42,
+  "repeats": 12,
+  "n_imputations": 20,
+  "cache_manifest_unchanged": true
+}

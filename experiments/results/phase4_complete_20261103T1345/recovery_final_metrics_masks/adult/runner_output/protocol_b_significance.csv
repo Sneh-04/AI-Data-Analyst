@@ -1,0 +1,13 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,adult,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,adult,median,0.0,0,60,1.0,1.0,False
+,,accuracy,adult,knn5,0.0,0,60,1.0,1.0,False
+,,accuracy,adult,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,adult,mean,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,adult,median,-0.008211271631811524,58,60,3.293683695279845e-11,3.6230520648078296e-10,True
+,,heldout_numeric_rmse,adult,knn5,-0.05249443782606655,60,60,1.629555794311934e-11,1.9554669531743208e-10,True
+,,heldout_numeric_rmse,adult,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,adult,mean,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,adult,median,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,adult,knn5,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,adult,iterative_single,0.0,0,60,1.0,1.0,False
