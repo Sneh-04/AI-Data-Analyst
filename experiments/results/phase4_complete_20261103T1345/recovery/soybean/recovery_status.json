@@ -1,0 +1,22 @@
+{
+  "dataset": "soybean",
+  "status": "completed",
+  "elapsed_seconds": 17.44396733299982,
+  "protocol_a_status": "skipped",
+  "protocol_b_status": "completed",
+  "protocol_b_rows": 240,
+  "protocol_a_rows": 0,
+  "protocol_timings": [
+    {
+      "protocol": "A",
+      "seconds": 0.0019687500007421477,
+      "rows": 0,
+      "skip_reason": "Protocol A skipped: only 1 naturally complete feature columns."
+    },
+    {
+      "protocol": "B",
+      "seconds": 17.335820542000874,
+      "rows": 240
+    }
+  ]
+}

@@ -16,14 +16,14 @@ import pandas as pd
 from scipy import stats
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.experimental import enable_iterative_imputer as _enable_iterative_imputer  # noqa: F401
-from sklearn.impute import IterativeImputer, KNNImputer
-from sklearn.linear_model import BayesianRidge
+from sklearn.impute import KNNImputer
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import KFold, StratifiedKFold
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 
-from common import holm_adjust
+from common import environment_metadata, holm_adjust, repair_empty_mask_rows
+from benchmark_config import MAIN_MISSINGNESS_MECHANISMS, MAIN_MISSINGNESS_RATES
 from datasets.registry import (
     CACHE_DIR,
     DATASETS,
@@ -35,16 +35,33 @@ from datasets.registry import (
     validate_registry,
     write_manifest_record,
 )
+from preprocessing import (
+    classify_experiment_features,
+    nfcp_numeric_mask,
+)
 
 sys.path.insert(0, str(EXPERIMENTS_DIR.parent / "ml-service"))
 
+from app.services.imputation_config import (  # noqa: E402
+    NFCP_DEFAULT_IMPUTATIONS,
+    make_nfcp_imputer,
+)
+
 
 METHODS = ("mean", "median", "knn5", "iterative_single", "mice_multiple_NEW")
-MECHANISMS = ("MCAR", "MAR", "MNAR")
-MASK_RATES = (0.10, 0.20, 0.30)
-N_IMPUTATIONS = 5
+MECHANISMS = MAIN_MISSINGNESS_MECHANISMS
+MASK_RATES = MAIN_MISSINGNESS_RATES
+N_IMPUTATIONS = NFCP_DEFAULT_IMPUTATIONS
 QUICK_DATASETS = ("breast-w", "hepatitis", "credit-approval")
 warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
+
+
+class UnsupportedFeatureError(ValueError):
+    def __init__(self, column_index: int):
+        self.column_index = column_index
+        super().__init__(
+            f"unsupported feature at position {column_index} has no observed training values"
+        )
 
 
 @dataclass
@@ -86,7 +103,7 @@ class EncodedFrame:
             series = frame[column]
             if self.categorical_columns[position]:
                 mapping = {value: index for index, value in enumerate(self.categories[column])}
-                strings = series.astype("string")
+                strings = series.astype(str).where(series.notna(), pd.NA)
                 result[:, position] = strings.map(mapping).to_numpy(dtype=float, na_value=np.nan)
                 result[np.isnan(result[:, position]), position] = np.nan
             else:
@@ -134,6 +151,51 @@ class ObservedScaler:
         return values * self.scale + self.center
 
 
+def _round_imputed_integer_cells(
+    completed: np.ndarray,
+    original: np.ndarray,
+    integer_columns: np.ndarray,
+    scaler: ObservedScaler,
+) -> np.ndarray:
+    """Round only imputed integer-feature values in original, unscaled units."""
+    integer_columns = np.asarray(integer_columns, dtype=bool)
+    if integer_columns.shape != (original.shape[1],) or completed.shape != original.shape:
+        raise ValueError("integer feature mask and completed array must match the input shape")
+    result = np.array(completed, dtype=float, copy=True)
+    for column in np.flatnonzero(integer_columns):
+        missing = ~np.isfinite(original[:, column])
+        if not missing.any():
+            continue
+        raw = result[:, column] * scaler.scale[column] + scaler.center[column]
+        raw[missing] = np.rint(raw[missing])
+        result[missing, column] = (
+            raw[missing] - scaler.center[column]
+        ) / scaler.scale[column]
+        result[~missing, column] = original[~missing, column]
+    return result
+
+
+def _fit_masked_preprocessing(
+    features: pd.DataFrame, mask: np.ndarray
+) -> tuple[EncodedFrame, ObservedScaler, np.ndarray, np.ndarray, np.ndarray]:
+    """Fit category mappings and scales using only values visible to imputers."""
+    if mask.shape != features.shape:
+        raise ValueError("mask shape must match the feature frame")
+    masked_features = features.mask(mask)
+    encoder = EncodedFrame.fit_transformer(masked_features)
+    encoded_masked = encoder.values
+    scaler = ObservedScaler.fit(encoded_masked)
+    scaled_masked = scaler.transform(encoded_masked)
+    evaluation_truth = encoder.encode(features)
+    observed_std = np.array([
+        np.std(column[np.isfinite(column)])
+        if np.isfinite(column).any()
+        else 0.0
+        for column in encoded_masked.T
+    ])
+    return encoder, scaler, scaled_masked, evaluation_truth, observed_std
+
+
 def _calibrate_intercept(values: np.ndarray, expected_rate: float) -> float:
     low, high = -30.0, 30.0
     for _ in range(70):
@@ -179,8 +241,7 @@ def make_mask(
     for column in range(columns):
         if mask[:, column].sum() > rows - 5:
             mask[rng.choice(rows, size=min(5, rows), replace=False), column] = False
-    for row in np.flatnonzero(mask.all(axis=1)):
-        mask[row, rng.randint(columns)] = False
+    repair_empty_mask_rows(mask, rng)
     if not mask.any() and rows and columns:
         candidates = np.argwhere(probabilities > 0)
         if candidates.size:
@@ -189,7 +250,11 @@ def make_mask(
 
 
 def _project_mice_train_test(
-    train: np.ndarray, test: np.ndarray, seed: int, n_imputations: int = N_IMPUTATIONS
+    train: np.ndarray,
+    test: np.ndarray,
+    seed: int,
+    n_imputations: int = N_IMPUTATIONS,
+    diagnostics: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Fit repeated production-style Bayesian chained models on train, then transform test."""
     if n_imputations < 2:
@@ -207,61 +272,127 @@ def _project_mice_train_test(
     train_draws = []
     test_draws = []
     for draw in range(n_imputations):
-        imputer = IterativeImputer(
-            estimator=BayesianRidge(),
+        imputer = make_nfcp_imputer(
+            seed + draw,
             sample_posterior=True,
-            max_iter=10,
-            random_state=seed + draw,
             min_value=mins,
             max_value=maxs,
             skip_complete=True,
-            keep_empty_features=True,
+            keep_empty_features=False,
         )
         # This fit_transform sees training rows only; test rows are passed to transform afterward.
         train_draws.append(imputer.fit_transform(train))
         test_draws.append(imputer.transform(test))
+        if diagnostics is not None:
+            diagnostics.setdefault("mice_n_iter_by_draw", []).append(
+                int(imputer.n_iter_)
+            )
     train_stack = np.stack(train_draws)
     test_stack = np.stack(test_draws)
     return train_stack.mean(axis=0), test_stack.mean(axis=0), test_stack.std(axis=0, ddof=1)
 
 
 def _fit_transform_method(
-    method: str, train: np.ndarray, test: np.ndarray, seed: int
+    method: str,
+    train: np.ndarray,
+    test: np.ndarray,
+    seed: int,
+    nfcp_numeric_columns: np.ndarray | None = None,
+    diagnostics: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
-    if method in {"mean", "median"}:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", category=RuntimeWarning)
+    if train.ndim != 2 or test.ndim != 2 or train.shape[1] != test.shape[1]:
+        raise ValueError("train and test must be 2D arrays with matching feature columns")
+    if np.isinf(train).any() or np.isinf(test).any():
+        raise ValueError("train and test must represent missing values with NaN, not infinity")
+    if nfcp_numeric_columns is None:
+        numeric_columns = np.ones(train.shape[1], dtype=bool)
+    else:
+        numeric_columns = np.asarray(nfcp_numeric_columns, dtype=bool)
+        if numeric_columns.shape != (train.shape[1],):
+            raise ValueError("nfcp_numeric_columns must match the feature count")
+    train_completed = np.array(train, dtype=float, copy=True)
+    test_completed = np.array(test, dtype=float, copy=True)
+    unsupported_columns = np.flatnonzero(~numeric_columns)
+    for column in unsupported_columns:
+        observed_values = train_completed[np.isfinite(train_completed[:, column]), column]
+        if not observed_values.size:
+            raise UnsupportedFeatureError(column)
+        values, counts = np.unique(observed_values, return_counts=True)
+        mode = values[np.flatnonzero(counts == counts.max())[0]]
+        train_missing = ~np.isfinite(train_completed[:, column])
+        test_missing = ~np.isfinite(test_completed[:, column])
+        train_completed[train_missing, column] = mode
+        test_completed[test_missing, column] = mode
+
+    selected_columns = np.flatnonzero(numeric_columns)
+    uncertainty = None
+    if selected_columns.size:
+        numeric_train = train_completed[:, selected_columns]
+        numeric_test = test_completed[:, selected_columns]
+        if not np.isfinite(numeric_train).any(axis=0).all():
+            raise ValueError("NFCP numeric training feature has no observed values")
+        if method in {"mean", "median"}:
             statistic = (
-                np.nanmean(train, axis=0) if method == "mean" else np.nanmedian(train, axis=0)
+                np.nanmean(numeric_train, axis=0)
+                if method == "mean"
+                else np.nanmedian(numeric_train, axis=0)
             )
-        statistic = np.where(np.isfinite(statistic), statistic, 0.0)
-        return (
-            np.where(np.isnan(train), statistic, train),
-            np.where(np.isnan(test), statistic, test),
-            None,
-        )
-    if method == "knn5":
-        imputer = KNNImputer(n_neighbors=5, keep_empty_features=True)
-        return imputer.fit_transform(train), imputer.transform(test), None
-    if method == "iterative_single":
-        imputer = IterativeImputer(
-            sample_posterior=False,
-            max_iter=10,
-            random_state=seed,
-            skip_complete=True,
-            keep_empty_features=True,
-        )
-        return imputer.fit_transform(train), imputer.transform(test), None
-    if method == "mice_multiple_NEW":
-        filled_train, filled_test, uncertainty = _project_mice_train_test(train, test, seed)
-        return filled_train, filled_test, uncertainty
-    raise ValueError(f"Unknown imputation method: {method}")
+            filled_train = np.where(~np.isfinite(numeric_train), statistic, numeric_train)
+            filled_test = np.where(~np.isfinite(numeric_test), statistic, numeric_test)
+        elif method == "knn5":
+            imputer = KNNImputer(n_neighbors=5, keep_empty_features=True)
+            filled_train = imputer.fit_transform(numeric_train)
+            filled_test = imputer.transform(numeric_test)
+        elif method == "iterative_single":
+            imputer = make_nfcp_imputer(
+                seed,
+                sample_posterior=False,
+                skip_complete=True,
+                keep_empty_features=False,
+            )
+            filled_train = imputer.fit_transform(numeric_train)
+            filled_test = imputer.transform(numeric_test)
+            if diagnostics is not None:
+                diagnostics["iterative_n_iter"] = int(imputer.n_iter_)
+        elif method == "mice_multiple_NEW":
+            project_options = {"diagnostics": diagnostics} if diagnostics is not None else {}
+            filled_train, filled_test, numeric_uncertainty = _project_mice_train_test(
+                numeric_train, numeric_test, seed, **project_options
+            )
+            if diagnostics is not None:
+                diagnostics["mice_n_iter_mean"] = float(
+                    np.mean(diagnostics["mice_n_iter_by_draw"])
+                )
+            uncertainty = np.full(test.shape, np.nan, dtype=float)
+            uncertainty[:, selected_columns] = numeric_uncertainty
+        else:
+            raise ValueError(f"Unknown imputation method: {method}")
+
+        train_completed[:, selected_columns] = filled_train
+        test_completed[:, selected_columns] = filled_test
+    elif method not in {"mean", "median", "knn5", "iterative_single", "mice_multiple_NEW"}:
+        raise ValueError(f"Unknown imputation method: {method}")
+
+    return train_completed, test_completed, uncertainty
 
 
 def _project_mice_complete(
-    masked: np.ndarray, seed: int
+    masked: np.ndarray,
+    seed: int,
+    nfcp_numeric_columns: np.ndarray | None = None,
+    diagnostics: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
-    _, filled, uncertainty = _project_mice_train_test(masked, masked, seed)
+    method_options = {"diagnostics": diagnostics} if diagnostics is not None else {}
+    _, filled, uncertainty = _fit_transform_method(
+        "mice_multiple_NEW",
+        masked,
+        masked,
+        seed,
+        nfcp_numeric_columns=nfcp_numeric_columns,
+        **method_options,
+    )
+    if uncertainty is None:
+        uncertainty = np.full(masked.shape, np.nan, dtype=float)
     observed = np.isfinite(masked)
     filled[observed] = masked[observed]
     uncertainty[observed] = np.nan
@@ -276,6 +407,7 @@ def _metric_rows(
     scaler: ObservedScaler,
     prefix: str = "",
     numeric_metric_columns: np.ndarray | None = None,
+    binary_metric_columns: np.ndarray | None = None,
 ) -> dict[str, float | int]:
     truth_raw = truth
     estimate_raw = encoder.decode(estimate_scaled, scaler)
@@ -285,16 +417,33 @@ def _metric_rows(
         else numeric_metric_columns
     )
     numeric_mask = mask & numeric_columns[np.newaxis, :]
+    binary_columns = (
+        np.zeros_like(encoder.numeric_columns)
+        if binary_metric_columns is None
+        else binary_metric_columns
+    )
+    binary_mask = mask & binary_columns[np.newaxis, :] & np.isfinite(truth)
     categorical_mask = mask & encoder.categorical_columns[np.newaxis, :]
+    known_categorical_truth = categorical_mask & np.isfinite(truth)
     truth_scaled = scaler.transform(truth_raw)
     numeric_rmse = (
         float(np.sqrt(np.mean((estimate_scaled[numeric_mask] - truth_scaled[numeric_mask]) ** 2)))
         if numeric_mask.any()
         else np.nan
     )
+    categorical_correct = np.zeros_like(categorical_mask)
+    categorical_correct[known_categorical_truth] = (
+        np.rint(estimate_raw[known_categorical_truth])
+        == truth_raw[known_categorical_truth]
+    )
     categorical_accuracy = (
-        float(np.mean(np.rint(estimate_raw[categorical_mask]) == truth_raw[categorical_mask]))
+        float(categorical_correct[categorical_mask].mean())
         if categorical_mask.any()
+        else np.nan
+    )
+    binary_accuracy = (
+        float(np.mean(np.rint(estimate_raw[binary_mask]) == truth_raw[binary_mask]))
+        if binary_mask.any()
         else np.nan
     )
     return {
@@ -303,8 +452,13 @@ def _metric_rows(
         f"{prefix}categorical_error_rate": (
             1.0 - categorical_accuracy if np.isfinite(categorical_accuracy) else np.nan
         ),
+        f"{prefix}binary_accuracy": binary_accuracy,
         f"{prefix}n_numeric_evaluated": int(numeric_mask.sum()),
         f"{prefix}n_categorical_evaluated": int(categorical_mask.sum()),
+        f"{prefix}n_categorical_unseen": int(
+            (categorical_mask & ~np.isfinite(truth)).sum()
+        ),
+        f"{prefix}n_binary_evaluated": int(binary_mask.sum()),
     }
 
 
@@ -349,29 +503,31 @@ def run_protocol_a(
         usable = target.notna()
         features, target = features.loc[usable], target.loc[usable]
     features = features.loc[:, complete_columns]
+    feature_classification = classify_experiment_features(features, target_name)
+    binary_metric_columns = np.asarray(
+        [column in feature_classification["nfcp_excluded_binary_columns"]
+         for column in features.columns],
+        dtype=bool,
+    )
+    integer_numeric_columns = np.asarray(
+        [feature_classification["feature_type_by_column"].get(column) == "integer_numeric"
+         for column in features.columns],
+        dtype=bool,
+    )
+    nfcp_columns = nfcp_numeric_mask(features.columns, feature_classification)
     if len(features) < 100:
         return [], f"Protocol A skipped: only {len(features)} complete-target rows (minimum 100)."
     if features.shape[1] < 2:
         return [], f"Protocol A skipped: only {features.shape[1]} naturally complete feature columns."
 
-    encoded = EncodedFrame.fit_transformer(features)
-    complete_raw = encoded.values.copy()
+    mask_signal_encoder = EncodedFrame.fit_transformer(features)
+    complete_raw = mask_signal_encoder.values.copy()
     if not np.isfinite(complete_raw).all():
         raise ValueError(f"{name}: Protocol A complete columns contain non-finite encoded values.")
+    # Full values are used here only to define the synthetic missingness
+    # mechanism. These mask-generation signals never enter the imputer.
     mechanism_scale = ObservedScaler.fit(complete_raw)
     mechanism_values = mechanism_scale.transform(complete_raw)
-    full_data_std = complete_raw.std(axis=0)
-    numeric_metric_columns = encoded.numeric_columns & (full_data_std >= 1e-8)
-    excluded_low_std = [
-        encoded.columns[index]
-        for index in np.flatnonzero(encoded.numeric_columns & (full_data_std < 1e-8))
-    ]
-    if excluded_low_std:
-        print(
-            f"PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS {name}: "
-            f"{', '.join(excluded_low_std)} (full-data std < 1e-8)",
-            flush=True,
-        )
     rows: list[dict] = []
     for mechanism, rate, trial in itertools.product(MECHANISMS, MASK_RATES, range(repeats)):
         trial_seed = seed + 100_000 * list(DATASETS).index(name) + 1_000 * trial + int(rate * 100)
@@ -381,32 +537,162 @@ def run_protocol_a(
             rate,
             np.random.RandomState(trial_seed + MECHANISMS.index(mechanism)),
         )
-        # A fixed full-data scaler makes every method/mechanism use the same
-        # feature scales; fitting after masking would distort MNAR evaluation.
-        scaler = mechanism_scale
-        scaled = scaler.transform(complete_raw)
-        masked = np.where(mask, np.nan, scaled)
+        encoder, scaler, masked, truth, observed_std = _fit_masked_preprocessing(
+            features, mask
+        )
+        numeric_metric_columns = (
+            encoder.numeric_columns & ~binary_metric_columns & (observed_std >= 1e-8)
+        )
+        excluded_low_std = [
+            encoder.columns[index]
+            for index in np.flatnonzero(
+                encoder.numeric_columns & ~binary_metric_columns & (observed_std < 1e-8)
+            )
+        ]
+        if excluded_low_std:
+            print(
+                f"PROTOCOL A EXCLUDED LOW-STD NUMERIC COLUMNS {name}: "
+                f"{', '.join(excluded_low_std)} (observed-data std < 1e-8)",
+                flush=True,
+            )
+        trial_metadata = {
+            "protocol": "A_ground_truth_masking",
+            "dataset": name,
+            "mechanism": mechanism,
+            "mask_rate": rate,
+            "trial": trial,
+            "mask_seed": trial_seed + MECHANISMS.index(mechanism),
+            "n_artificially_masked": int(mask.sum()),
+            "n_maskable_values": int(np.isfinite(truth).sum()),
+            "nfcp_supported_columns": json.dumps(feature_classification["nfcp_supported_columns"]),
+            "nfcp_excluded_binary_columns": json.dumps(feature_classification["nfcp_excluded_binary_columns"]),
+            "nfcp_excluded_categorical_columns": json.dumps(feature_classification["nfcp_excluded_categorical_columns"]),
+            "realized_mask_rate": float(mask.mean()),
+        }
+        trial_rows_start = len(rows)
+        numeric_missing_mask = mask & nfcp_columns[np.newaxis, :]
+        mean_fill: np.ndarray | None = None
+        run_diagnostics: dict[str, float | int] = {
+            "iterative_n_iter_": np.nan,
+            "mice_mean_n_iter_": np.nan,
+            "mice_mean_between_draw_sd_missing": np.nan,
+            "mice_max_abs_diff_from_mean_fill": np.nan,
+        }
         for method in METHODS:
-            if method == "mice_multiple_NEW":
-                estimate, uncertainty = _project_mice_complete(masked, trial_seed)
-                sd = uncertainty
-            else:
-                estimate, _, sd = _fit_transform_method(method, masked, masked, trial_seed)
+            if (
+                method == "mice_multiple_NEW"
+                and (not nfcp_columns.any() or int(nfcp_columns.sum()) < 2)
+            ):
+                continue
+            method_diagnostics: dict = {}
+            try:
+                if method == "mice_multiple_NEW":
+                    estimate, uncertainty = _project_mice_complete(
+                        masked,
+                        trial_seed,
+                        nfcp_numeric_columns=nfcp_columns,
+                        diagnostics=method_diagnostics,
+                    )
+                    sd = uncertainty
+                else:
+                    estimate, _, sd = _fit_transform_method(
+                        method,
+                        masked,
+                        masked,
+                        trial_seed,
+                        nfcp_numeric_columns=nfcp_columns,
+                        diagnostics=method_diagnostics,
+                    )
+            except UnsupportedFeatureError as error:
+                feature = encoder.columns[error.column_index]
+                failure_reason = (
+                    f"Cannot impute unsupported {feature_classification['feature_type_by_column'][feature]} "
+                    f"feature {feature!r}: no observed training values are available after masking."
+                )
+                rows.append({
+                    **trial_metadata,
+                    "method": method,
+                    "nfcp_applied": False,
+                    "experiment_status": "failed",
+                    "failure_reason": failure_reason,
+                    "unsupported_feature": feature,
+                    "unsupported_feature_type": feature_classification["feature_type_by_column"][feature],
+                    "numeric_rmse": np.nan,
+                    "categorical_accuracy": np.nan,
+                    "categorical_error_rate": np.nan,
+                    "binary_accuracy": np.nan,
+                    "n_numeric_evaluated": 0,
+                    "n_categorical_evaluated": 0,
+                    "n_binary_evaluated": 0,
+                    "uncertainty_coverage90_numeric": np.nan,
+                    "uncertainty_spearman_numeric": np.nan,
+                })
+                continue
+            estimate = _round_imputed_integer_cells(
+                estimate, masked, integer_numeric_columns, scaler
+            )
+            if method == "mean":
+                mean_fill = estimate.copy()
+            elif method == "iterative_single":
+                run_diagnostics["iterative_n_iter_"] = method_diagnostics.get(
+                    "iterative_n_iter", np.nan
+                )
+                if (
+                    int(nfcp_columns.sum()) >= 2
+                    and numeric_missing_mask.any()
+                    and run_diagnostics["iterative_n_iter_"] == 0
+                ):
+                    raise RuntimeError(
+                        f"{name}/{mechanism}/{rate}/trial {trial}: "
+                        "iterative_single performed zero imputation iterations."
+                    )
+            elif method == "mice_multiple_NEW":
+                run_diagnostics["mice_mean_n_iter_"] = method_diagnostics.get(
+                    "mice_n_iter_mean", np.nan
+                )
+                if numeric_missing_mask.any():
+                    draw_iterations = method_diagnostics.get("mice_n_iter_by_draw", [])
+                    if draw_iterations and any(value == 0 for value in draw_iterations):
+                        raise RuntimeError(
+                            f"{name}/{mechanism}/{rate}/trial {trial}: "
+                            "at least one MICE draw performed zero imputation iterations."
+                        )
+                    between_draw_sd = np.asarray(sd)[numeric_missing_mask]
+                    mice_fill = estimate[numeric_missing_mask]
+                    reference_fill = mean_fill[numeric_missing_mask]
+                    scale = max(1.0, float(np.max(np.abs(reference_fill))))
+                    machine_tolerance = np.finfo(float).eps * scale
+                    if np.max(between_draw_sd) <= machine_tolerance:
+                        raise RuntimeError(
+                            f"{name}/{mechanism}/{rate}/trial {trial}: "
+                            "MICE draws have near-zero variation on missing numeric cells."
+                        )
+                    mice_difference = float(np.max(np.abs(mice_fill - reference_fill)))
+                    if mice_difference <= machine_tolerance:
+                        raise RuntimeError(
+                            f"{name}/{mechanism}/{rate}/trial {trial}: "
+                            "MICE completed values are machine-identical to mean fill."
+                        )
+                    run_diagnostics["mice_mean_between_draw_sd_missing"] = float(
+                        np.mean(between_draw_sd)
+                    )
+                    run_diagnostics["mice_max_abs_diff_from_mean_fill"] = mice_difference
             metrics = _metric_rows(
-                complete_raw,
+                truth,
                 estimate,
                 mask,
-                encoded,
+                encoder,
                 scaler,
                 numeric_metric_columns=numeric_metric_columns,
+                binary_metric_columns=binary_metric_columns,
             )
             coverage, spearman = (
                 _uncertainty_metrics(
-                    complete_raw,
+                    truth,
                     estimate,
                     sd,
                     mask,
-                    encoded,
+                    encoder,
                     scaler,
                     numeric_metric_columns,
                 )
@@ -414,17 +700,19 @@ def run_protocol_a(
                 else (np.nan, np.nan)
             )
             rows.append({
-                "protocol": "A_ground_truth_masking",
-                "dataset": name,
-                "mechanism": mechanism,
-                "mask_rate": rate,
-                "trial": trial,
+                **trial_metadata,
                 "method": method,
-                "realized_mask_rate": float(mask.mean()),
+                "nfcp_applied": method == "mice_multiple_NEW",
+                "experiment_status": "completed",
+                "failure_reason": "",
+                "unsupported_feature": "",
+                "unsupported_feature_type": "",
                 **metrics,
                 "uncertainty_coverage90_numeric": coverage,
                 "uncertainty_spearman_numeric": spearman,
             })
+        for row in rows[trial_rows_start:]:
+            row.update(run_diagnostics)
     return rows, None
 
 
@@ -459,7 +747,6 @@ def run_protocol_b(
         features, y = features.loc[valid].reset_index(drop=True), y[valid]
         splitter = KFold(n_splits=5, shuffle=True, random_state=seed)
         splits = splitter.split(features)
-
     rows: list[dict] = []
     for repeat in range(repeats):
         if repeat:
@@ -472,7 +759,28 @@ def run_protocol_b(
         for fold, (train_index, test_index) in enumerate(splits):
             train_frame = features.iloc[train_index].reset_index(drop=True)
             test_frame = features.iloc[test_index].reset_index(drop=True)
+            feature_classification = classify_experiment_features(
+                train_frame, target_column=str(target.name)
+            )
             encoder = EncodedFrame.fit_transformer(train_frame)
+            nfcp_columns = nfcp_numeric_mask(encoder.columns, feature_classification)
+            integer_numeric_columns = np.asarray(
+                [
+                    feature_classification["feature_type_by_column"].get(column)
+                    == "integer_numeric"
+                    for column in encoder.columns
+                ],
+                dtype=bool,
+            )
+            binary_metric_columns = np.asarray(
+                [
+                    feature_classification["feature_type_by_column"].get(column)
+                    == "binary_numeric"
+                    for column in encoder.columns
+                ],
+                dtype=bool,
+            )
+            numeric_metric_columns = encoder.numeric_columns & ~binary_metric_columns
             train_raw = encoder.values
             test_raw = encoder.encode(test_frame)
             scaler = ObservedScaler.fit(train_raw)
@@ -481,10 +789,29 @@ def run_protocol_b(
             # Every imputer below is fitted using this training fold only. Test-fold
             # values are transformed, never included in fit or fit_transform.
             train_y, test_y = y[train_index], y[test_index]
+            holdout_seed = (
+                seed
+                + 100_000 * list(DATASETS).index(name)
+                + repeat * 1_000
+                + fold * 20
+                + 50_000
+            )
             for method_index, method in enumerate(METHODS):
+                if method == "mice_multiple_NEW" and not nfcp_columns.any():
+                    continue
                 fit_seed = seed + 100_000 * list(DATASETS).index(name) + repeat * 1_000 + fold * 20 + method_index
                 imputed_train, imputed_test, _ = _fit_transform_method(
-                    method, train_encoded, test_encoded, fit_seed
+                    method,
+                    train_encoded,
+                    test_encoded,
+                    fit_seed,
+                    nfcp_numeric_columns=nfcp_columns,
+                )
+                imputed_train = _round_imputed_integer_cells(
+                    imputed_train, train_encoded, integer_numeric_columns, scaler
+                )
+                imputed_test = _round_imputed_integer_cells(
+                    imputed_test, test_encoded, integer_numeric_columns, scaler
                 )
                 if is_classification:
                     model = RandomForestClassifier(
@@ -509,16 +836,33 @@ def run_protocol_b(
                     }
 
                 observed_mask = np.isfinite(test_encoded)
-                holdout_rng = np.random.RandomState(fit_seed + 50_000)
+                for position, column in enumerate(encoder.columns):
+                    if encoder.categorical_columns[position]:
+                        observed_mask[:, position] = test_frame[column].notna().to_numpy()
+                holdout_rng = np.random.RandomState(holdout_seed)
                 holdout_mask = (holdout_rng.random_sample(test_encoded.shape) < 0.10) & observed_mask
                 if not holdout_mask.any() and observed_mask.any():
                     holdout_mask.flat[np.flatnonzero(observed_mask)[0]] = True
                 corrupted_test = np.where(holdout_mask, np.nan, test_encoded)
                 _, heldout_filled, _ = _fit_transform_method(
-                    method, train_encoded, corrupted_test, fit_seed
+                    method,
+                    train_encoded,
+                    corrupted_test,
+                    fit_seed,
+                    nfcp_numeric_columns=nfcp_columns,
+                )
+                heldout_filled = _round_imputed_integer_cells(
+                    heldout_filled, corrupted_test, integer_numeric_columns, scaler
                 )
                 holdout_metrics = _metric_rows(
-                    test_raw, heldout_filled, holdout_mask, encoder, scaler, prefix="heldout_"
+                    test_raw,
+                    heldout_filled,
+                    holdout_mask,
+                    encoder,
+                    scaler,
+                    prefix="heldout_",
+                    numeric_metric_columns=numeric_metric_columns,
+                    binary_metric_columns=binary_metric_columns,
                 )
                 rows.append({
                     "protocol": "B_natural_missingness",
@@ -527,11 +871,20 @@ def run_protocol_b(
                     "task_type": task_type,
                     "repeat": repeat,
                     "fold": fold,
+                    "fold_seed": seed + repeat,
+                    "holdout_seed": holdout_seed,
                     "method": method,
+                    "nfcp_applied": method == "mice_multiple_NEW",
+                    "n_holdout_masked": int(holdout_mask.sum()),
+                    "nfcp_supported_columns": json.dumps(feature_classification["nfcp_supported_columns"]),
+                    "nfcp_excluded_binary_columns": json.dumps(feature_classification["nfcp_excluded_binary_columns"]),
+                    "nfcp_excluded_categorical_columns": json.dumps(feature_classification["nfcp_excluded_categorical_columns"]),
                     **predictive_metrics,
                     **holdout_metrics,
                     "heldout_observed_rate": float(holdout_mask.sum() / max(1, observed_mask.sum())),
-                    "natural_missing_rate_test_features": float(np.isnan(test_raw).mean()),
+                    "natural_missing_rate_test_features": float(
+                        test_frame.isna().to_numpy().mean()
+                    ),
                 })
     return rows
 
@@ -551,7 +904,11 @@ def _significance_a(raw: pd.DataFrame) -> pd.DataFrame:
         )
         for (dataset, mechanism), block in pivot.groupby(level=["dataset", "mechanism"]):
             for other in METHODS:
-                if other == "mice_multiple_NEW" or other not in block:
+                if (
+                    "mice_multiple_NEW" not in block
+                    or other == "mice_multiple_NEW"
+                    or other not in block
+                ):
                     continue
                 pairs = block[["mice_multiple_NEW", other]].dropna()
                 if pairs.empty:
@@ -594,7 +951,11 @@ def _significance_b(raw: pd.DataFrame) -> pd.DataFrame:
         )
         for dataset, block in pivot.groupby(level="dataset"):
             for other in METHODS:
-                if other == "mice_multiple_NEW" or other not in block:
+                if (
+                    "mice_multiple_NEW" not in block
+                    or other == "mice_multiple_NEW"
+                    or other not in block
+                ):
                     continue
                 pairs = block[["mice_multiple_NEW", other]].dropna()
                 if pairs.empty:
@@ -738,6 +1099,9 @@ def run(args: argparse.Namespace) -> Path:
         combined = features.copy()
         combined[target.name] = target
         combined.attrs["target_column"] = target.name
+        dataset_classification = classify_experiment_features(
+            features, target_column=str(target.name)
+        )
         incomplete_feature_columns = [
             column for column in features if not features[column].notna().all()
         ]
@@ -752,6 +1116,9 @@ def run(args: argparse.Namespace) -> Path:
             protocol_a_rows.extend(a_rows)
             if a_skip:
                 print(f"PROTOCOL A SKIP {name}: {a_skip}", flush=True)
+        a_failures = [
+            row for row in a_rows if row.get("experiment_status") == "failed"
+        ]
         b_rows: list[dict] = []
         b_skip = None
         if args.protocol in {"B", "both"}:
@@ -781,12 +1148,76 @@ def run(args: argparse.Namespace) -> Path:
             **asdict(spec),
             "n_numeric": int(feature_numeric),
             "n_categorical": int(len(features.columns) - feature_numeric),
+            "n_continuous_numeric": len(
+                dataset_classification["columns_by_type"]["continuous_numeric"]
+            ),
+            "n_integer_numeric": len(
+                dataset_classification["columns_by_type"]["integer_numeric"]
+            ),
+            "n_binary_numeric": len(
+                dataset_classification["columns_by_type"]["binary_numeric"]
+            ),
+            "n_categorical_classified": len(
+                dataset_classification["columns_by_type"]["categorical"]
+            ),
+            "target_column_excluded": str(target.name),
+            "identifier_columns_excluded": json.dumps(
+                dataset_classification["identifier_columns"]
+            ),
+            "feature_type_by_column": json.dumps(
+                dataset_classification["feature_type_by_column"], sort_keys=True
+            ),
+            "nfcp_supported_columns": json.dumps(
+                dataset_classification["nfcp_supported_columns"]
+            ),
+            "nfcp_excluded_binary_columns": json.dumps(
+                dataset_classification["nfcp_excluded_binary_columns"]
+            ),
+            "nfcp_excluded_categorical_columns": json.dumps(
+                dataset_classification["nfcp_excluded_categorical_columns"]
+            ),
             "n_rows_evaluated": int(len(features)),
             "natural_missing_fraction": float(features.isna().to_numpy().mean()),
+            "per_column_natural_missing_fraction": json.dumps(
+                features.isna().mean().to_dict(), sort_keys=True
+            ),
             "load_status": "loaded",
             "load_failure_reason": "",
-            "protocol_a_status": "skipped" if a_skip else ("completed" if args.protocol in {"A", "both"} else "not_requested"),
+            "protocol_a_status": (
+                "not_requested"
+                if args.protocol not in {"A", "both"}
+                else (
+                    "skipped"
+                    if a_skip
+                    else ("failed" if a_failures else "completed")
+                )
+            ),
             "protocol_a_skip_reason": a_skip or "",
+            "protocol_a_failure_count": len(a_failures),
+            "protocol_a_failure_reasons": json.dumps(
+                sorted({row["failure_reason"] for row in a_failures})
+            ),
+            "protocol_a_nfcp_status": (
+                "not_requested"
+                if args.protocol not in {"A", "both"}
+                else (
+                    "skipped"
+                    if a_skip
+                    else (
+                        "failed"
+                        if any(
+                            row.get("method") == "mice_multiple_NEW"
+                            and row.get("experiment_status") == "failed"
+                            for row in a_rows
+                        )
+                        else (
+                            "evaluated_numeric_subset"
+                            if any(row["method"] == "mice_multiple_NEW" for row in a_rows)
+                            else "no_supported_numeric_features"
+                        )
+                    )
+                )
+            ),
             "protocol_a_dropped_incomplete_columns": json.dumps(incomplete_feature_columns),
             "protocol_a_dropped_constant_columns": json.dumps(constant_complete_columns),
             "protocol_b_status": (
@@ -794,6 +1225,19 @@ def run(args: argparse.Namespace) -> Path:
                 else ("completed" if args.protocol in {"B", "both"} else "not_requested")
             ),
             "protocol_b_skip_reason": b_skip or "",
+            "protocol_b_nfcp_status": (
+                "not_requested"
+                if args.protocol not in {"B", "both"}
+                else (
+                    "skipped"
+                    if b_skip
+                    else (
+                        "evaluated_numeric_subset"
+                        if any(row["method"] == "mice_multiple_NEW" for row in b_rows)
+                        else "no_supported_numeric_features"
+                    )
+                )
+            ),
             "cache_sha256": write_manifest_record(
                 spec,
                 table,
@@ -819,8 +1263,15 @@ def run(args: argparse.Namespace) -> Path:
         if a_frame.empty:
             a_frame = pd.DataFrame(columns=[
                 "protocol", "dataset", "mechanism", "mask_rate", "trial", "method",
-                "realized_mask_rate", "numeric_rmse", "categorical_accuracy",
-                "categorical_error_rate", "n_numeric_evaluated", "n_categorical_evaluated",
+                "mask_seed", "n_artificially_masked", "n_maskable_values",
+                "nfcp_supported_columns", "nfcp_excluded_binary_columns",
+                "nfcp_excluded_categorical_columns", "nfcp_applied",
+                "experiment_status", "failure_reason", "unsupported_feature",
+                "unsupported_feature_type",
+                "realized_mask_rate", "numeric_rmse",
+                "categorical_accuracy", "categorical_error_rate", "binary_accuracy",
+                "n_numeric_evaluated", "n_categorical_evaluated", "n_binary_evaluated",
+                "n_categorical_unseen",
                 "uncertainty_coverage90_numeric", "uncertainty_spearman_numeric",
             ])
         a_frame.to_csv(output_dir / "protocol_a_ground_truth.csv", index=False)
@@ -831,9 +1282,14 @@ def run(args: argparse.Namespace) -> Path:
         if b_frame.empty:
             b_frame = pd.DataFrame(columns=[
                 "protocol", "label", "dataset", "task_type", "repeat", "fold",
-                "method", "accuracy", "auc", "rmse", "heldout_numeric_rmse",
+                "fold_seed", "holdout_seed", "method", "n_holdout_masked",
+                "nfcp_supported_columns", "nfcp_excluded_binary_columns",
+                "nfcp_excluded_categorical_columns", "nfcp_applied", "accuracy", "auc",
+                "rmse", "heldout_numeric_rmse",
                 "heldout_categorical_accuracy", "heldout_categorical_error_rate",
-                "heldout_n_numeric_evaluated", "heldout_n_categorical_evaluated",
+                "heldout_binary_accuracy",                 "heldout_n_numeric_evaluated",
+                "heldout_n_categorical_evaluated",
+                "heldout_n_categorical_unseen", "heldout_n_binary_evaluated",
                 "heldout_observed_rate", "natural_missing_rate_test_features",
             ])
         b_frame.to_csv(output_dir / "protocol_b_natural_missingness.csv", index=False)
@@ -841,7 +1297,9 @@ def run(args: argparse.Namespace) -> Path:
         protocol_b_significance.to_csv(output_dir / "protocol_b_significance.csv", index=False)
     summary_frame = pd.DataFrame(summary)
     summary_frame.to_csv(output_dir / "dataset_summary.csv", index=False)
+    environment = environment_metadata()
     run_info = {
+        "environment": environment,
         "protocol": args.protocol,
         "seed": args.seed,
         "max_rows": args.max_rows,
@@ -850,11 +1308,27 @@ def run(args: argparse.Namespace) -> Path:
         "mechanisms_protocol_a": list(MECHANISMS),
         "natural_missingness_label_protocol_b": "natural missingness",
         "n_imputations": N_IMPUTATIONS,
+        "protocol_a_preprocessing": "category mappings and scales fit on observed masked values",
+        "preprocessing_config": {
+            "target_handling": "target excluded from feature imputation",
+            "identifier_handling": "explicit identifier columns excluded; none registered in current OpenML datasets",
+            "protocol_a_fit_scope": "feature encoding and scaling fit using visible values after artificial masking",
+            "protocol_b_fit_scope": "feature encoding, scaling, and imputation fit on training fold only",
+            "nfcp_supported_feature_types": ["continuous_numeric", "integer_numeric"],
+            "nfcp_excluded_feature_types": ["binary_numeric", "categorical"],
+            "unsupported_feature_fallback": "training-fold/visible-value mode for binary and categorical encoded columns",
+            "integer_numeric_imputed_value_handling": "round imputed cells to nearest integer; preserve observed values",
+            "categorical_encoding": "ordinal codes are harness-only and are not passed to NFCP-MI",
+            "random_seed": args.seed,
+        },
         "datasets_requested": requested,
         "manifest": str(MANIFEST_PATH),
     }
     (output_dir / "run_config.json").write_text(
         json.dumps(run_info, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    (output_dir / "environment.json").write_text(
+        json.dumps(environment, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print(f"\nOutput directory: {output_dir.resolve()}")
     print(f"Successfully loaded {sum(row['load_status'] == 'loaded' for row in summary)} of {len(requested)} requested datasets.")

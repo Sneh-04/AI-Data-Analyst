@@ -1,0 +1,5 @@
+dataset,mechanism,missing_rate,seed,task,is_reproducibility_repeat,elapsed_seconds
+breast-w,MCAR,0.1,13,classification,False,5.413302166998619
+breast-w,MCAR,0.1,13,classification,True,5.313559208007064
+adult,MAR,0.3,13,classification,False,77.28860229199927
+house_prices,MNAR,0.5,13,regression,False,62.16435024999373

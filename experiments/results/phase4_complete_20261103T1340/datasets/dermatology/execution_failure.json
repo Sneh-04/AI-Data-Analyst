@@ -1,0 +1,10 @@
+{
+  "dataset": "dermatology",
+  "source": "OpenML:dermatology",
+  "status": "failed",
+  "exception_type": "FileExistsError",
+  "reason": "Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/dermatology",
+  "elapsed_seconds": 0.00028904200007673353,
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 62, in <module>\n  File \"/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py\", line 957, in run\n    _validate_output_path(output_dir)\n  File \"/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py\", line 893, in _validate_output_path\n    raise FileExistsError(f\"Output directory is not empty: {resolved}\")\nFileExistsError: Output directory is not empty: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1340/datasets/dermatology\n",
+  "protocol_timings": []
+}

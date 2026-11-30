@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useCallback, useContext, useRef, useState } from 'react'
+import { getPreviewDataset, UI_PREVIEW_ENABLED } from './uiPreview.js'
 
 const DatasetContext = createContext(null)
 
@@ -64,10 +65,19 @@ function parseCsv(text) {
 }
 
 export function DatasetProvider({ children }) {
-  const [fileName, setFileName] = useState(null)
-  const [headers, setHeaders] = useState([])
-  const [records, setRecords] = useState([])
-  const [datasetId, setDatasetId] = useState(null)
+  const [previewDataset] = useState(() => UI_PREVIEW_ENABLED ? getPreviewDataset() : null)
+  const [fileName, setFileName] = useState(previewDataset?.fileName ?? null)
+  const [headers, setHeaders] = useState(previewDataset?.headers ?? [])
+  const [records, setRecords] = useState(previewDataset?.records ?? [])
+  const [datasetId, setDatasetIdState] = useState(previewDataset?.datasetId ?? null)
+  const [activeVersion, setActiveVersion] = useState(null)
+  const datasetIdRef = useRef(null)
+  const setDatasetId = useCallback(nextId => {
+    const resolvedId = typeof nextId === 'function' ? nextId(datasetIdRef.current) : nextId
+    if (resolvedId !== datasetIdRef.current) setActiveVersion(null)
+    datasetIdRef.current = resolvedId
+    setDatasetIdState(resolvedId)
+  }, [])
 
   const loadFile = (file) => new Promise((resolve, reject) => {
     setFileName(null)
@@ -90,7 +100,10 @@ export function DatasetProvider({ children }) {
   })
 
   return (
-    <DatasetContext.Provider value={{ fileName, headers, records, setRecords, setHeaders, loadFile, datasetId, setDatasetId, setFileName }}>
+    <DatasetContext.Provider value={{
+      fileName, headers, records, setRecords, setHeaders, loadFile, datasetId, setDatasetId,
+      setFileName, activeVersion, setActiveVersion,
+    }}>
       {children}
     </DatasetContext.Provider>
   )

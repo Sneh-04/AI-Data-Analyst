@@ -32,4 +32,12 @@ class CsvParserTest {
         assertThrows(IllegalArgumentException.class, () -> CsvParser.validateRowWidths(
                 CsvParser.parseRows("name,value\nitem,1\nanother,2,extra")));
     }
+
+    @Test
+    void stopsParsingWhenDatasetRowOrCellLimitsAreExceeded() {
+        assertThrows(DatasetSizeLimitException.class,
+                () -> CsvParser.parseRows("a,b\n1,2\n3,4\n", 1, 2, 4));
+        assertThrows(DatasetSizeLimitException.class,
+                () -> CsvParser.parseRows("a,b\n1,2\n", 10, 2, 1));
+    }
 }

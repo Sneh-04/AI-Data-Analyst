@@ -1,0 +1,5 @@
+completed adult: classification_rows=2144 regression_rows=0
+completed bank-marketing: classification_rows=2144 regression_rows=0
+completed credit-approval: classification_rows=2144 regression_rows=0
+completed credit-g: classification_rows=2144 regression_rows=0
+completed cylinder-bands: classification_rows=2400 regression_rows=0

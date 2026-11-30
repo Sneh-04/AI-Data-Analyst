@@ -1,0 +1,227 @@
+{
+  "datasets": [
+    {
+      "dataset": "adult",
+      "execution_status": "completed",
+      "elapsed_seconds": 245.60313029099962,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "heart-statlog",
+      "execution_status": "completed",
+      "elapsed_seconds": 7.882205500000055,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "protocol_b_rows": 0
+    },
+    {
+      "dataset": "breast-w",
+      "execution_status": "completed",
+      "elapsed_seconds": 36.53465766699992,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "hepatitis",
+      "execution_status": "completed",
+      "elapsed_seconds": 20.71619187500073,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "cylinder-bands",
+      "execution_status": "completed",
+      "elapsed_seconds": 44.099114917000406,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "soybean",
+      "execution_status": "completed",
+      "elapsed_seconds": 18.594476250000298,
+      "protocol_a_status": "skipped",
+      "protocol_a_nfcp_status": "skipped",
+      "protocol_a_rows": 0,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "no_supported_numeric_features",
+      "protocol_b_rows": 240
+    },
+    {
+      "dataset": "credit-approval",
+      "execution_status": "completed",
+      "elapsed_seconds": 32.4612772499986,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "dermatology",
+      "execution_status": "completed",
+      "elapsed_seconds": 25.87730512500093,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "no_supported_numeric_features",
+      "protocol_a_rows": 432,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "mushroom",
+      "execution_status": "completed",
+      "elapsed_seconds": 43.20548874999986,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "no_supported_numeric_features",
+      "protocol_a_rows": 432,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "no_supported_numeric_features",
+      "protocol_b_rows": 240
+    },
+    {
+      "dataset": "credit-g",
+      "execution_status": "completed",
+      "elapsed_seconds": 17.663276792000033,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "protocol_b_rows": 0
+    },
+    {
+      "dataset": "bank-marketing",
+      "execution_status": "completed",
+      "elapsed_seconds": 163.15976770799898,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "protocol_b_rows": 0
+    },
+    {
+      "dataset": "wine-quality-red",
+      "execution_status": "completed",
+      "elapsed_seconds": 33.34063008300109,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "protocol_b_rows": 0
+    },
+    {
+      "dataset": "diabetes",
+      "execution_status": "completed",
+      "elapsed_seconds": 45.33665312500125,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "execution_status": "completed",
+      "elapsed_seconds": 178.33102875000077,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "completed",
+      "protocol_b_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_rows": 300
+    },
+    {
+      "dataset": "pc1",
+      "execution_status": "completed",
+      "elapsed_seconds": 31.25393987500138,
+      "protocol_a_status": "completed",
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_a_rows": 540,
+      "protocol_a_failed_rows": 0,
+      "protocol_b_status": "skipped_no_natural_missingness",
+      "protocol_b_nfcp_status": "skipped",
+      "protocol_b_rows": 0
+    }
+  ],
+  "config": {
+    "protocol": "both",
+    "datasets_requested": [
+      "adult",
+      "heart-statlog",
+      "breast-w",
+      "hepatitis",
+      "cylinder-bands",
+      "soybean",
+      "credit-approval",
+      "dermatology",
+      "mushroom",
+      "credit-g",
+      "bank-marketing",
+      "wine-quality-red",
+      "diabetes",
+      "telco-customer-churn",
+      "pc1"
+    ],
+    "seed": 42,
+    "repeats": 12,
+    "max_rows": 5000,
+    "n_imputations": 20,
+    "mechanisms": [
+      "MCAR",
+      "MAR",
+      "MNAR"
+    ],
+    "mask_rates": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "methods": [
+      "mean",
+      "median",
+      "knn5",
+      "iterative_single",
+      "mice_multiple_NEW"
+    ],
+    "cache_manifest_unchanged": true,
+    "wall_seconds": 944.0591439580039
+  }
+}

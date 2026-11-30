@@ -1,0 +1,24 @@
+{
+  "classification_datasets": [],
+  "classification_methods": [
+    "complete_data",
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "mice_proper",
+    "missforest",
+    "nfcp_mi"
+  ],
+  "dataset_failures": [],
+  "n_classification_failed": 0,
+  "n_classification_rows": 0,
+  "n_imputations": 2,
+  "n_regression_failed": 0,
+  "n_regression_rows": 480,
+  "process_peak_rss_bytes": 291799040,
+  "regression_datasets": [
+    "house_prices"
+  ],
+  "runtime_seconds": 344.4643478329963
+}

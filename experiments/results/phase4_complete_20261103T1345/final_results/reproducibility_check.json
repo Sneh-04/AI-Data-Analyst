@@ -1,0 +1,88 @@
+{
+  "all_methods_match": true,
+  "comparison_tolerance": 1e-12,
+  "dataset": "pc1",
+  "mask_rate": 0.1,
+  "mechanism": "MCAR",
+  "methods_compared": [
+    {
+      "absolute_differences": {
+        "binary_accuracy": 0.0,
+        "categorical_accuracy": 0.0,
+        "categorical_error_rate": 0.0,
+        "mask_seed": 0.0,
+        "n_artificially_masked": 0.0,
+        "numeric_rmse": 0.0,
+        "realized_mask_rate": 8.326672684688674e-17,
+        "uncertainty_coverage90_numeric": 0.0,
+        "uncertainty_spearman_numeric": 0.0
+      },
+      "matches_saved": true,
+      "method": "iterative_single"
+    },
+    {
+      "absolute_differences": {
+        "binary_accuracy": 0.0,
+        "categorical_accuracy": 0.0,
+        "categorical_error_rate": 0.0,
+        "mask_seed": 0.0,
+        "n_artificially_masked": 0.0,
+        "numeric_rmse": 0.0,
+        "realized_mask_rate": 8.326672684688674e-17,
+        "uncertainty_coverage90_numeric": 0.0,
+        "uncertainty_spearman_numeric": 0.0
+      },
+      "matches_saved": true,
+      "method": "knn5"
+    },
+    {
+      "absolute_differences": {
+        "binary_accuracy": 0.0,
+        "categorical_accuracy": 0.0,
+        "categorical_error_rate": 0.0,
+        "mask_seed": 0.0,
+        "n_artificially_masked": 0.0,
+        "numeric_rmse": 0.0,
+        "realized_mask_rate": 8.326672684688674e-17,
+        "uncertainty_coverage90_numeric": 0.0,
+        "uncertainty_spearman_numeric": 0.0
+      },
+      "matches_saved": true,
+      "method": "mean"
+    },
+    {
+      "absolute_differences": {
+        "binary_accuracy": 0.0,
+        "categorical_accuracy": 0.0,
+        "categorical_error_rate": 0.0,
+        "mask_seed": 0.0,
+        "n_artificially_masked": 0.0,
+        "numeric_rmse": 2.220446049250313e-16,
+        "realized_mask_rate": 8.326672684688674e-17,
+        "uncertainty_coverage90_numeric": 0.0,
+        "uncertainty_spearman_numeric": 0.0
+      },
+      "matches_saved": true,
+      "method": "median"
+    },
+    {
+      "absolute_differences": {
+        "binary_accuracy": 0.0,
+        "categorical_accuracy": 0.0,
+        "categorical_error_rate": 0.0,
+        "mask_seed": 0.0,
+        "n_artificially_masked": 0.0,
+        "numeric_rmse": 0.0,
+        "realized_mask_rate": 8.326672684688674e-17,
+        "uncertainty_coverage90_numeric": 5.204170427930421e-17,
+        "uncertainty_spearman_numeric": 0.0
+      },
+      "matches_saved": true,
+      "method": "mice_multiple_NEW"
+    }
+  ],
+  "protocol": "A_ground_truth_masking",
+  "seed": 42,
+  "skip_reason": null,
+  "trial": 0
+}

@@ -1,0 +1,187 @@
+{
+  "baseline_design_fingerprint": "a6350280522c49aca3995f10af3aab3541581e36ccfd5222bbd5f35290a1c210",
+  "baseline_directory": "/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase6_final_closure_20261114/independent_replication/independent_replication_reduced_rates_20261114T053215Z",
+  "baseline_raw_results_sha256": "ce0db4eefe2dc776bcd04ccfc89be6e3d82c1a02dd80bb7d38682235d9305222",
+  "comparisons": [
+    [
+      "posterior_sampling_off",
+      "nfcp_reference"
+    ],
+    [
+      "draw_count_1",
+      "nfcp_reference"
+    ],
+    [
+      "single_cycle",
+      "nfcp_reference"
+    ],
+    [
+      "order_ascending",
+      "nfcp_reference"
+    ],
+    [
+      "bayesianridge_deterministic",
+      "nfcp_reference"
+    ],
+    [
+      "estimator_extratrees",
+      "bayesianridge_deterministic"
+    ],
+    [
+      "mean_noniterative_reference",
+      "nfcp_reference"
+    ]
+  ],
+  "condition_timings": [
+    {
+      "dataset": "breast-w",
+      "elapsed_seconds": 5.413302166998619,
+      "is_reproducibility_repeat": false,
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 13,
+      "task": "classification"
+    },
+    {
+      "dataset": "breast-w",
+      "elapsed_seconds": 5.313559208007064,
+      "is_reproducibility_repeat": true,
+      "mechanism": "MCAR",
+      "missing_rate": 0.1,
+      "seed": 13,
+      "task": "classification"
+    },
+    {
+      "dataset": "adult",
+      "elapsed_seconds": 77.28860229199927,
+      "is_reproducibility_repeat": false,
+      "mechanism": "MAR",
+      "missing_rate": 0.3,
+      "seed": 13,
+      "task": "classification"
+    },
+    {
+      "dataset": "house_prices",
+      "elapsed_seconds": 62.16435024999373,
+      "is_reproducibility_repeat": false,
+      "mechanism": "MNAR",
+      "missing_rate": 0.5,
+      "seed": 13,
+      "task": "regression"
+    }
+  ],
+  "created_at_utc": "2026-11-14T11:53:04.899993+00:00",
+  "design_fingerprint": "ceff974cbb89c436dcb561fe822d10ef4625fb59cbed04ba3c2df3ae893fe8d3",
+  "phase": "Phase 6 reduced ablation pilot",
+  "pilot_conditions": [
+    [
+      "breast-w",
+      "MCAR",
+      0.1,
+      13
+    ],
+    [
+      "adult",
+      "MAR",
+      0.3,
+      13
+    ],
+    [
+      "house_prices",
+      "MNAR",
+      0.5,
+      13
+    ]
+  ],
+  "pilot_protocol_sha256": "fe85ce9750e616d6568c2441085815100522124b81bfd8f8cb72055a7f27f927",
+  "protocol_sha256": "cb641e88bdb2a3c8597fccaad3c92b1d6c0d642be1ea0fff553b8542b2413d25",
+  "source_sha256": {
+    "experiments/downstream_evaluation.py": "1b60dd69fb8b00b21310f462d775c700f46b34bc358b671840f2c8f5d0d72e18",
+    "experiments/phase6_final_ablation.py": "27e8b4d62c9a54dcae554d2c48fbc48dfc324da12cb05ec4286c513538b4c107",
+    "experiments/phase6_final_replication.py": "dfa7aa5483138c5adccb966c31aa4ed45ddb603f70dd1b188c52ce616cb80f50",
+    "experiments/phase6_part2b_ablation.py": "942dff1a58ed77c6dc3ec59b142c2d0b9c46d37a4fde323e20abd78bb755382d",
+    "experiments/results/phase6_final_closure_20261114/ablation_pilot_protocol.md": "fe85ce9750e616d6568c2441085815100522124b81bfd8f8cb72055a7f27f927",
+    "experiments/results/phase6_final_closure_20261114/replication_protocol.md": "cb641e88bdb2a3c8597fccaad3c92b1d6c0d642be1ea0fff553b8542b2413d25",
+    "experiments/run_real_datasets.py": "4785c5bd1de067773c39d9a5dd4e3d8fd1aba908cd1fd5268c7a8b802e78daf0",
+    "ml-service/app/services/imputation_config.py": "e4410b6cf63cc90a1f53c0342abbb3ac85222452841356fb5c40a54bb7760a34"
+  },
+  "variant_configs": [
+    {
+      "component": "posterior_sampling",
+      "config_id": "posterior_sampling_off",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": false
+    },
+    {
+      "component": "imputation_draw_count",
+      "config_id": "draw_count_1",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "iteration_budget",
+      "config_id": "single_cycle",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 1,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "imputation_order",
+      "config_id": "order_ascending",
+      "estimator": "BayesianRidge",
+      "imputation_order": "ascending",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 2,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    },
+    {
+      "component": "conditional_estimator",
+      "config_id": "estimator_extratrees",
+      "estimator": "ExtraTreesRegressor",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "bayesianridge_deterministic",
+      "sample_posterior": false
+    },
+    {
+      "component": "conditional_estimator_control",
+      "config_id": "bayesianridge_deterministic",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "iterative",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "bayesianridge_deterministic",
+      "sample_posterior": false
+    },
+    {
+      "component": "iterative_vs_noniterative_reference",
+      "config_id": "mean_noniterative_reference",
+      "estimator": "BayesianRidge",
+      "imputation_order": "random",
+      "imputer_kind": "mean",
+      "max_iter": 20,
+      "n_imputations": 1,
+      "paired_reference": "nfcp_reference",
+      "sample_posterior": true
+    }
+  ]
+}

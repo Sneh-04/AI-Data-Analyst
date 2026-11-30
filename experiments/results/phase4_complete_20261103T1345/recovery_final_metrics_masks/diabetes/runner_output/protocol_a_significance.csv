@@ -1,0 +1,13 @@
+metric,dataset,mechanism,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+numeric_rmse,diabetes,MAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,diabetes,MAR,median,-0.17601624764757762,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,diabetes,MAR,knn5,0.15248060210547443,1,36,8.731149137020111e-11,7.8580342233181e-10,False
+numeric_rmse,diabetes,MAR,iterative_single,0.0,0,36,1.0,1.0,False
+numeric_rmse,diabetes,MCAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,diabetes,MCAR,median,-0.047862015881967764,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,diabetes,MCAR,knn5,-0.0025357683595898916,20,36,0.6137056066945661,1.0,True
+numeric_rmse,diabetes,MCAR,iterative_single,0.0,0,36,1.0,1.0,False
+numeric_rmse,diabetes,MNAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,diabetes,MNAR,median,-0.25705890698729916,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,diabetes,MNAR,knn5,0.10888556124880944,7,36,1.2977689038962126e-06,1.03821512311697e-05,False
+numeric_rmse,diabetes,MNAR,iterative_single,0.0,0,36,1.0,1.0,False

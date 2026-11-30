@@ -1,0 +1,5 @@
+metric,dataset,mechanism,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+numeric_rmse,pc1,MCAR,mean,0.0,0,1,1.0,1.0,False
+numeric_rmse,pc1,MCAR,median,-0.03484240107515357,1,1,1.0,1.0,True
+numeric_rmse,pc1,MCAR,knn5,0.4299864534016714,0,1,1.0,1.0,False
+numeric_rmse,pc1,MCAR,iterative_single,0.0,0,1,1.0,1.0,False

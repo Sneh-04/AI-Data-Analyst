@@ -6,12 +6,15 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.io.ByteArrayInputStream;
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +25,7 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -105,5 +109,113 @@ class MlServiceClientTest {
                 () -> client.numericStats(Map.of("records", "sample")));
 
         assertEquals(HttpStatus.BAD_GATEWAY, exception.getStatusCode());
+    }
+
+    @Test
+    void preservesPayloadTooLargeFromInternalProfilingService() {
+        RestTemplate restTemplate = new RestTemplate();
+        MlServiceClient client = new MlServiceClient(restTemplate);
+        ReflectionTestUtils.setField(client, "mlServiceBaseUrl", "http://ml.test");
+        ReflectionTestUtils.setField(client, "internalApiKey", "0123456789abcdef0123456789abcdef");
+        MockRestServiceServer server = MockRestServiceServer.createServer(restTemplate);
+        server.expect(requestTo("http://ml.test/api/ml/profiling/profile"))
+                .andRespond(withStatus(HttpStatus.PAYLOAD_TOO_LARGE)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body("{\"detail\":\"Profiling payload exceeds the request limit.\"}"));
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> client.profileDataset(Map.of("columns", List.of("value"), "records", List.of())));
+
+        assertEquals(HttpStatus.PAYLOAD_TOO_LARGE, exception.getStatusCode());
+        assertEquals("Dataset exceeds the supported profiling size limit.", exception.getReason());
+        server.verify();
+    }
+
+    @Test
+    void enforcesSpringImputationRequestBoundaryOnSerializedBytes() throws Exception {
+        String internalKey = "0123456789abcdef0123456789abcdef";
+        MlServiceClient client = new MlServiceClient(new RestTemplate());
+        ReflectionTestUtils.setField(client, "mlServiceBaseUrl", "http://ml.test");
+        ReflectionTestUtils.setField(client, "internalApiKey", internalKey);
+        RestTemplate imputationRestTemplate =
+                (RestTemplate) ReflectionTestUtils.getField(client, "imputationRestTemplate");
+        MockRestServiceServer server = MockRestServiceServer.createServer(imputationRestTemplate);
+        int limit = 33_554_432;
+        int emptyPayloadLength = new com.fasterxml.jackson.databind.ObjectMapper()
+                .writeValueAsBytes(Map.of("value", ""))
+                .length;
+
+        for (int requestSize : List.of(limit - 1, limit)) {
+            server.expect(requestTo("http://ml.test/api/ml/imputations"))
+                    .andExpect(method(HttpMethod.POST))
+                    .andExpect(header("X-Internal-Key", internalKey))
+                    .andExpect(request -> assertEquals(
+                            Integer.toString(requestSize),
+                            request.getHeaders().getFirst(HttpHeaders.CONTENT_LENGTH)))
+                    .andRespond(withSuccess("{\"status\":\"no_changes\"}", MediaType.APPLICATION_JSON));
+        }
+
+        for (int requestSize : List.of(limit - 1, limit)) {
+            Map<String, Object> response = client.imputeDataset(
+                    Map.of("value", "x".repeat(requestSize - emptyPayloadLength)));
+            assertEquals("no_changes", response.get("status"));
+        }
+
+        ResponseStatusException oversized = assertThrows(
+                ResponseStatusException.class,
+                () -> client.imputeDataset(Map.of(
+                        "value", "x".repeat(limit + 1 - emptyPayloadLength))));
+        assertEquals(HttpStatus.PAYLOAD_TOO_LARGE, oversized.getStatusCode());
+        assertEquals("IMPUTATION_REQUEST_TOO_LARGE", oversized.getReason());
+        server.verify();
+    }
+
+    @Test
+    void rejectsStreamingImputationResponseAtOneByteOverLimit() {
+        MlServiceClient client = new MlServiceClient(new RestTemplate());
+        ReflectionTestUtils.setField(client, "mlServiceBaseUrl", "http://ml.test");
+        ReflectionTestUtils.setField(client, "internalApiKey", "0123456789abcdef0123456789abcdef");
+        RestTemplate imputationRestTemplate =
+                (RestTemplate) ReflectionTestUtils.getField(client, "imputationRestTemplate");
+        MockRestServiceServer server = MockRestServiceServer.createServer(imputationRestTemplate);
+        byte[] oversizedBody = new byte[33_554_433];
+
+        server.expect(requestTo("http://ml.test/api/ml/imputations"))
+                .andRespond(request -> new ClientHttpResponse() {
+                    private final HttpHeaders headers = new HttpHeaders();
+
+                    @Override
+                    public HttpStatusCode getStatusCode() {
+                        return HttpStatus.OK;
+                    }
+
+                    @Override
+                    public String getStatusText() {
+                        return "OK";
+                    }
+
+                    @Override
+                    public HttpHeaders getHeaders() {
+                        return headers;
+                    }
+
+                    @Override
+                    public ByteArrayInputStream getBody() {
+                        return new ByteArrayInputStream(oversizedBody);
+                    }
+
+                    @Override
+                    public void close() {
+                    }
+                });
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> client.imputeDataset(Map.of("value", "small")));
+
+        assertEquals(HttpStatus.BAD_GATEWAY, exception.getStatusCode());
+        assertEquals("IMPUTATION_RESULT_TOO_LARGE", exception.getReason());
+        server.verify();
     }
 }

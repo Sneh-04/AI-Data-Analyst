@@ -1,0 +1,24 @@
+ROW CAP mushroom: stratified 8124 -> 5000 (max_rows=5000, seed=42)
+DTYPE mushroom.cap-shape: metadata=nominal raw=category final=category nunique=6
+DTYPE mushroom.cap-surface: metadata=nominal raw=category final=category nunique=4
+DTYPE mushroom.cap-color: metadata=nominal raw=category final=category nunique=10
+DTYPE mushroom.bruises%3F: metadata=nominal raw=category final=category nunique=2
+DTYPE mushroom.odor: metadata=nominal raw=category final=category nunique=9
+DTYPE mushroom.gill-attachment: metadata=nominal raw=category final=category nunique=2
+DTYPE mushroom.gill-spacing: metadata=nominal raw=category final=category nunique=2
+DTYPE mushroom.gill-size: metadata=nominal raw=category final=category nunique=2
+DTYPE mushroom.gill-color: metadata=nominal raw=category final=category nunique=12
+DTYPE mushroom.stalk-shape: metadata=nominal raw=category final=category nunique=2
+DTYPE mushroom.stalk-root: metadata=nominal raw=category final=category nunique=4
+DTYPE mushroom.stalk-surface-above-ring: metadata=nominal raw=category final=category nunique=4
+DTYPE mushroom.stalk-surface-below-ring: metadata=nominal raw=category final=category nunique=4
+DTYPE mushroom.stalk-color-above-ring: metadata=nominal raw=category final=category nunique=9
+DTYPE mushroom.stalk-color-below-ring: metadata=nominal raw=category final=category nunique=9
+DTYPE mushroom.veil-type: metadata=nominal raw=category final=category nunique=1
+DTYPE mushroom.veil-color: metadata=nominal raw=category final=category nunique=4
+DTYPE mushroom.ring-number: metadata=nominal raw=category final=category nunique=3
+DTYPE mushroom.ring-type: metadata=nominal raw=category final=category nunique=5
+DTYPE mushroom.spore-print-color: metadata=nominal raw=category final=category nunique=9
+DTYPE mushroom.population: metadata=nominal raw=category final=category nunique=6
+DTYPE mushroom.habitat: metadata=nominal raw=category final=category nunique=7
+LOADED mushroom: rows=5000 features=22 natural_missing=0.0138 OpenML=24v1

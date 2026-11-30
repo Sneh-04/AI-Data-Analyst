@@ -1,0 +1,42 @@
+{
+  "study": "bounded Phase 1 controlled uncertainty validation",
+  "status": "complete_exploratory_not_confirmatory",
+  "truth": 1.0,
+  "n": 400,
+  "seeds": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "rates": [
+    0.1,
+    0.3,
+    0.5
+  ],
+  "m_values": [
+    5,
+    20
+  ],
+  "methods": [
+    "posterior_only",
+    "bootstrap_only",
+    "combined",
+    "mice_reference"
+  ],
+  "environment": {
+    "python": "3.11.9",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.15.3",
+    "scikit_learn": "1.5.1"
+  },
+  "raw_sha256": "e764335bb2d1c40669954187d4279b080bddc46eef79441282b97a0c775ce039",
+  "summary_sha256": "0a1441d8a2f72ae46f014ceddf3ff80d1ffd430e656b301bad2cfcd02cc328ab"
+}

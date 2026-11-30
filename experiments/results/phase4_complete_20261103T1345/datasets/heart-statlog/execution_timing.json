@@ -1,0 +1,13 @@
+{
+  "dataset": "heart-statlog",
+  "total_wall_seconds": 5.2907839590006915,
+  "protocols": [
+    {
+      "dataset": "heart-statlog",
+      "protocol": "A",
+      "elapsed_seconds": 5.241422958999465,
+      "result_rows": 540,
+      "skip_reason": null
+    }
+  ]
+}

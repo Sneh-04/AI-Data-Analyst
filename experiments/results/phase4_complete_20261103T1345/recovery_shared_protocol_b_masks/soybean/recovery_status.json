@@ -1,0 +1,9 @@
+{
+  "dataset": "soybean",
+  "status": "completed",
+  "elapsed_seconds": 17.44551741699979,
+  "protocol_b_status": "completed",
+  "protocol_b_nfcp_status": "no_supported_numeric_features",
+  "rows": 240,
+  "failure_count": 0
+}

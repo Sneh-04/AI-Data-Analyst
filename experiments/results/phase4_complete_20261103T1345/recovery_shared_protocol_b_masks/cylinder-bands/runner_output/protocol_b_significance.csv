@@ -1,0 +1,13 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,cylinder-bands,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,cylinder-bands,median,-0.0070987654320987656,28,60,0.03911012498915147,0.39110124989151474,True
+,,accuracy,cylinder-bands,knn5,-0.006327160493827154,33,60,0.06940977073612924,0.6246879366251631,True
+,,accuracy,cylinder-bands,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,cylinder-bands,mean,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,cylinder-bands,median,-0.03542653791117543,54,60,1.4366410357796404e-10,1.7239692429355686e-09,True
+,,heldout_numeric_rmse,cylinder-bands,knn5,0.0271989014314576,14,60,4.536072974901745e-05,0.0004989680272391919,False
+,,heldout_numeric_rmse,cylinder-bands,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,cylinder-bands,mean,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,cylinder-bands,median,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,cylinder-bands,knn5,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,cylinder-bands,iterative_single,0.0,0,60,1.0,1.0,False

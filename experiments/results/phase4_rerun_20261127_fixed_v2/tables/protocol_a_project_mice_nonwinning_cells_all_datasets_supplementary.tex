@@ -1,0 +1,94 @@
+\begin{table}[ht]
+\centering
+\caption{Supplementary all-dataset non-winning cells. For each dataset × mechanism × mask-rate cell, the best conventional baseline is the lowest mean-imputer-relative numeric RMSE among mean, median, KNN5, and single IterativeImputer. Each listed method is compared with that best baseline: win means >1% lower RMSE, tie means within 1%, and loss means >1% higher RMSE.}
+\label{tab:protocol_a_project_mice_nonwinning_cells_all_datasets_supplementary}
+\begin{tabular}{llrrlrl}
+\hline
+ dataset              & mechanism   &   mask\_rate &   project\_mice\_rmse\_ratio\_vs\_mean & best\_baseline    &   best\_baseline\_rmse\_ratio\_vs\_mean & result               \\
+\hline
+ adult                & MAR         &         0.1 &                          1.09947  & mean             &                           1        & loss                 \\
+ adult                & MAR         &         0.2 &                          1.11479  & mean             &                           1        & loss                 \\
+ adult                & MAR         &         0.3 &                          1.09697  & mean             &                           1        & loss                 \\
+ adult                & MCAR        &         0.1 &                          1.07708  & iterative\_single &                           0.991087 & loss                 \\
+ adult                & MCAR        &         0.2 &                          1.07524  & iterative\_single &                           0.992681 & loss                 \\
+ adult                & MCAR        &         0.3 &                          1.07315  & iterative\_single &                           0.997103 & loss                 \\
+ adult                & MNAR        &         0.1 &                          0.991138 & iterative\_single &                           0.999565 & tie\_within\_1\_percent \\
+ adult                & MNAR        &         0.2 &                          0.992195 & mean             &                           1        & tie\_within\_1\_percent \\
+ adult                & MNAR        &         0.3 &                          0.991617 & mean             &                           1        & tie\_within\_1\_percent \\
+ bank-marketing       & MAR         &         0.1 &                          1.08607  & mean             &                           1        & loss                 \\
+ bank-marketing       & MAR         &         0.2 &                          1.08059  & iterative\_single &                           0.989972 & loss                 \\
+ bank-marketing       & MAR         &         0.3 &                          1.07973  & mean             &                           1        & loss                 \\
+ bank-marketing       & MCAR        &         0.1 &                          1.0757   & mean             &                           1        & loss                 \\
+ bank-marketing       & MCAR        &         0.2 &                          1.06534  & mean             &                           1        & loss                 \\
+ bank-marketing       & MCAR        &         0.3 &                          1.04198  & mean             &                           1        & loss                 \\
+ breast-w             & MAR         &         0.1 &                          0.698251 & iterative\_single &                           0.703065 & tie\_within\_1\_percent \\
+ breast-w             & MAR         &         0.3 &                          0.694552 & iterative\_single &                           0.687071 & loss                 \\
+ breast-w             & MCAR        &         0.1 &                          0.710986 & iterative\_single &                           0.648051 & loss                 \\
+ breast-w             & MCAR        &         0.2 &                          0.714242 & iterative\_single &                           0.657206 & loss                 \\
+ credit-approval      & MAR         &         0.1 &                          0.964461 & iterative\_single &                           0.963041 & tie\_within\_1\_percent \\
+ credit-approval      & MAR         &         0.2 &                          0.983096 & iterative\_single &                           0.963338 & loss                 \\
+ credit-approval      & MAR         &         0.3 &                          0.995195 & iterative\_single &                           0.975289 & loss                 \\
+ credit-approval      & MCAR        &         0.1 &                          1.12355  & iterative\_single &                           0.968644 & loss                 \\
+ credit-approval      & MCAR        &         0.2 &                          1.07732  & mean             &                           1        & loss                 \\
+ credit-approval      & MCAR        &         0.3 &                          1.11025  & mean             &                           1        & loss                 \\
+ credit-g             & MAR         &         0.1 &                          0.985093 & iterative\_single &                           0.939781 & loss                 \\
+ credit-g             & MAR         &         0.2 &                          0.994353 & iterative\_single &                           0.960121 & loss                 \\
+ credit-g             & MAR         &         0.3 &                          1.01988  & iterative\_single &                           0.974321 & loss                 \\
+ credit-g             & MCAR        &         0.1 &                          0.987499 & iterative\_single &                           0.939045 & loss                 \\
+ credit-g             & MCAR        &         0.2 &                          0.993487 & iterative\_single &                           0.946064 & loss                 \\
+ credit-g             & MCAR        &         0.3 &                          1.00183  & iterative\_single &                           0.988628 & loss                 \\
+ credit-g             & MNAR        &         0.2 &                          0.975256 & iterative\_single &                           0.981616 & tie\_within\_1\_percent \\
+ credit-g             & MNAR        &         0.3 &                          0.98794  & knn5             &                           0.995734 & tie\_within\_1\_percent \\
+ cylinder-bands       & MAR         &         0.1 &                          1.03195  & mean             &                           1        & loss                 \\
+ cylinder-bands       & MAR         &         0.2 &                          1.02763  & iterative\_single &                           0.999892 & loss                 \\
+ cylinder-bands       & MAR         &         0.3 &                          1.02434  & mean             &                           1        & loss                 \\
+ cylinder-bands       & MCAR        &         0.1 &                          1.0301   & mean             &                           1        & loss                 \\
+ cylinder-bands       & MCAR        &         0.2 &                          1.02754  & mean             &                           1        & loss                 \\
+ cylinder-bands       & MCAR        &         0.3 &                          1.02714  & mean             &                           1        & loss                 \\
+ diabetes             & MAR         &         0.1 &                          0.843305 & iterative\_single &                           0.819677 & loss                 \\
+ diabetes             & MAR         &         0.2 &                          0.83371  & iterative\_single &                           0.813538 & loss                 \\
+ diabetes             & MAR         &         0.3 &                          0.827281 & iterative\_single &                           0.8088   & loss                 \\
+ diabetes             & MCAR        &         0.1 &                          0.95725  & iterative\_single &                           0.90765  & loss                 \\
+ diabetes             & MCAR        &         0.2 &                          0.962874 & iterative\_single &                           0.916194 & loss                 \\
+ diabetes             & MCAR        &         0.3 &                          0.972397 & iterative\_single &                           0.940148 & loss                 \\
+ heart-statlog        & MAR         &         0.1 &                          0.971346 & iterative\_single &                           0.940937 & loss                 \\
+ heart-statlog        & MAR         &         0.2 &                          0.961387 & iterative\_single &                           0.942553 & loss                 \\
+ heart-statlog        & MAR         &         0.3 &                          0.961485 & iterative\_single &                           0.956461 & tie\_within\_1\_percent \\
+ heart-statlog        & MCAR        &         0.1 &                          0.936537 & iterative\_single &                           0.900387 & loss                 \\
+ heart-statlog        & MCAR        &         0.2 &                          0.951368 & iterative\_single &                           0.91791  & loss                 \\
+ hepatitis            & MCAR        &         0.1 &                        nan        & mean             &                           1        & loss                 \\
+ hepatitis            & MCAR        &         0.2 &                        nan        & mean             &                           1        & loss                 \\
+ hepatitis            & MCAR        &         0.3 &                        nan        & mean             &                           1        & loss                 \\
+ hepatitis            & MNAR        &         0.1 &                        nan        & mean             &                           1        & loss                 \\
+ hepatitis            & MNAR        &         0.2 &                        nan        & mean             &                           1        & loss                 \\
+ hepatitis            & MNAR        &         0.3 &                        nan        & mean             &                           1        & loss                 \\
+ house\_prices         & MAR         &         0.1 &                          0.856918 & iterative\_single &                           0.82084  & loss                 \\
+ house\_prices         & MAR         &         0.2 &                          0.89583  & iterative\_single &                           0.854483 & loss                 \\
+ house\_prices         & MAR         &         0.3 &                          0.931098 & iterative\_single &                           0.886686 & loss                 \\
+ house\_prices         & MCAR        &         0.1 &                          0.812094 & iterative\_single &                           0.757482 & loss                 \\
+ house\_prices         & MCAR        &         0.2 &                          0.835786 & iterative\_single &                           0.808304 & loss                 \\
+ house\_prices         & MNAR        &         0.1 &                          0.985553 & iterative\_single &                           0.964671 & loss                 \\
+ house\_prices         & MNAR        &         0.2 &                          0.982269 & iterative\_single &                           0.988639 & tie\_within\_1\_percent \\
+ house\_prices         & MNAR        &         0.3 &                          0.981035 & iterative\_single &                           0.988649 & tie\_within\_1\_percent \\
+ pc1                  & MAR         &         0.1 &                          0.832624 & iterative\_single &                           0.750978 & loss                 \\
+ pc1                  & MAR         &         0.2 &                          0.86894  & iterative\_single &                           0.798486 & loss                 \\
+ pc1                  & MAR         &         0.3 &                          0.861166 & iterative\_single &                           0.797563 & loss                 \\
+ pc1                  & MCAR        &         0.1 &                          0.587126 & iterative\_single &                           0.417097 & loss                 \\
+ pc1                  & MNAR        &         0.1 &                          0.916807 & knn5             &                           0.897129 & loss                 \\
+ pc1                  & MNAR        &         0.2 &                          0.920703 & knn5             &                           0.922163 & tie\_within\_1\_percent \\
+ telco-customer-churn & MAR         &         0.1 &                          0.993126 & iterative\_single &                           0.969667 & loss                 \\
+ telco-customer-churn & MAR         &         0.2 &                          0.999416 & iterative\_single &                           0.979963 & loss                 \\
+ telco-customer-churn & MAR         &         0.3 &                          1.00589  & iterative\_single &                           0.987592 & loss                 \\
+ telco-customer-churn & MCAR        &         0.1 &                          0.992907 & iterative\_single &                           0.973361 & loss                 \\
+ telco-customer-churn & MCAR        &         0.2 &                          0.994299 & iterative\_single &                           0.975187 & loss                 \\
+ telco-customer-churn & MCAR        &         0.3 &                          0.995403 & iterative\_single &                           0.983508 & loss                 \\
+ wine-quality-red     & MAR         &         0.1 &                          0.687051 & knn5             &                           0.672189 & loss                 \\
+ wine-quality-red     & MAR         &         0.2 &                          0.721383 & iterative\_single &                           0.710374 & loss                 \\
+ wine-quality-red     & MAR         &         0.3 &                          0.762896 & iterative\_single &                           0.755008 & loss                 \\
+ wine-quality-red     & MCAR        &         0.1 &                          0.715271 & knn5             &                           0.677326 & loss                 \\
+ wine-quality-red     & MNAR        &         0.1 &                          0.893204 & iterative\_single &                           0.884876 & tie\_within\_1\_percent \\
+ wine-quality-red     & MNAR        &         0.2 &                          0.894059 & iterative\_single &                           0.87554  & loss                 \\
+ wine-quality-red     & MNAR        &         0.3 &                          0.897377 & iterative\_single &                           0.882434 & loss                 \\
+\hline
+\end{tabular}
+\end{table}

@@ -39,6 +39,9 @@ public class Dataset {
     @Column(name = "deletion_status", nullable = false, length = 16)
     private String deletionStatus = "ACTIVE";
 
+    @Column(name = "original_uploaded_file_sha256", length = 64)
+    private String originalUploadedFileSha256;
+
     @Column(name = "row_count")
     private Integer rowCount;
 
@@ -60,12 +63,18 @@ public class Dataset {
 
     public Dataset(Long workspaceId, Long uploadedBy, String fileName, String storagePath,
                    Integer rowCount, Integer columnCount) {
+        this(workspaceId, uploadedBy, fileName, storagePath, rowCount, columnCount, null);
+    }
+
+    public Dataset(Long workspaceId, Long uploadedBy, String fileName, String storagePath,
+                   Integer rowCount, Integer columnCount, String originalUploadedFileSha256) {
         this.workspaceId = workspaceId;
         this.uploadedBy = uploadedBy;
         this.fileName = fileName;
         this.storagePath = storagePath;
         this.rowCount = rowCount;
         this.columnCount = columnCount;
+        this.originalUploadedFileSha256 = originalUploadedFileSha256;
         this.createdAt = Instant.now();
     }
 
@@ -85,6 +94,10 @@ public class Dataset {
         return deletionStatus;
     }
 
+    public String getOriginalUploadedFileSha256() {
+        return originalUploadedFileSha256;
+    }
+
     public Long getUploadedBy() {
         return uploadedBy;
     }
@@ -99,6 +112,11 @@ public class Dataset {
 
     public Integer getColumnCount() {
         return columnCount;
+    }
+
+    public void updateDimensions(int rowCount, int columnCount) {
+        this.rowCount = rowCount;
+        this.columnCount = columnCount;
     }
 
     public Integer getHealthScore() {

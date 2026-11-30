@@ -1,0 +1,6 @@
+ablation,component,baseline,variant,matched_on,status
+posterior_sampling_toggle,BayesianRidge.sample_posterior,sample_posterior=False,sample_posterior=True,"same dataset, seed, missingness mask, downstream model",proposed design; not executed in the preserved benchmark
+multiple_imputation_draw_count,n_imputations,1 draw,5 draws / 20 draws,"same dataset, seed, missingness mask, downstream model",proposed design; not executed in the preserved benchmark
+iterative_vs_single_stage,iterative update loop,single deterministic pass,iterative refinement with repeated draws,"same dataset, seed, missingness mask, downstream model",exploratory historical evidence only; existing MICE ablation tables are descriptive
+randomized_order,feature update order,fixed order,randomized order,"same dataset, seed, missingness mask, downstream model",proposed design; not executed in the preserved benchmark
+iteration_budget,max_iter,default iteration budget,reduced/expanded budget,"same dataset, seed, missingness mask, downstream model",proposed design; not executed in the preserved benchmark

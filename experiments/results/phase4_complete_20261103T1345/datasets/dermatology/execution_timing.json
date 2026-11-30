@@ -1,0 +1,20 @@
+{
+  "dataset": "dermatology",
+  "total_wall_seconds": 22.477708500000517,
+  "protocols": [
+    {
+      "dataset": "dermatology",
+      "protocol": "A",
+      "elapsed_seconds": 3.795748291999189,
+      "result_rows": 432,
+      "skip_reason": null
+    },
+    {
+      "dataset": "dermatology",
+      "protocol": "B",
+      "elapsed_seconds": 18.628359708000062,
+      "result_rows": 300,
+      "skip_reason": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "datasets": [
+    "breast-w",
+    "heart-statlog"
+  ],
+  "linear_regression_solver": "train-only centered truncated-SVD OLS with relative singular-value cutoff 1e-12",
+  "mask_policy": "one independent train and test mask per dataset/mechanism/rate/seed, shared by every method and downstream model",
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR"
+  ],
+  "memory_measurement": "process-wide peak RSS high-water mark; repeated on result rows and run status, not isolated per-method allocation",
+  "missforest_max_iter": 2,
+  "missforest_n_estimators": 15,
+  "multiple_imputation_prediction": "fit/evaluate a downstream model separately on each completed dataset; report mean and sample SD of predictive metrics; no Rubin pooling",
+  "n_imputations": 2,
+  "native_missing_values": "filled with training-fold medians before synthetic masking; test medians are never used",
+  "pilot": false,
+  "predictors": "numeric OpenML predictors only; target excluded",
+  "proper_mice_estimator": "sklearn IterativeImputer(estimator=BayesianRidge(), sample_posterior=True, max_iter=20, random order) with bootstrap-resampled training rows per draw",
+  "random_forest_trees": 30,
+  "rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "seeds": [
+    11,
+    12
+  ],
+  "single_iterative_estimator": "sklearn IterativeImputer(estimator=BayesianRidge(), sample_posterior=False, max_iter=20, ascending)",
+  "synthetic_mask_preprocessing": "mask generation uses training-fitted scaling; imputation scaling is refit on visible training values after the synthetic mask is applied",
+  "task_filter": "classification"
+}

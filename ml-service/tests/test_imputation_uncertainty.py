@@ -29,8 +29,10 @@ class RubinPoolingTests(unittest.TestCase):
         self.assertEqual(pooled.total_variance, 0.0)
         self.assertEqual(pooled.standard_error, 0.0)
         self.assertIsNone(pooled.confidence_interval)
+        self.assertIsNone(pooled.relative_increase_in_variance)
         self.assertIsNone(pooled.lambda_fraction)
         self.assertIsNone(pooled.missing_information_fraction)
+        self.assertIsNone(pooled.finite_df_adjusted_fmi)
         self.assertIsNone(pooled.relative_efficiency)
 
     def test_positive_between_variance_without_within_variance_has_no_finite_interval(self):

@@ -7,11 +7,14 @@ import com.aidataanalyst.repository.DatasetRepository;
 import com.aidataanalyst.repository.UserRepository;
 import com.aidataanalyst.repository.WorkspaceRepository;
 import com.aidataanalyst.service.DatasetStorageService;
-import com.aidataanalyst.service.CsvParser;
+import com.aidataanalyst.service.DatasetSizeLimitException;
+import com.aidataanalyst.service.TabularFileParser;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.util.unit.DataSize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -20,8 +23,8 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 import java.util.UUID;
 
 @RestController
@@ -32,13 +35,18 @@ public class UploadController {
     private final DatasetStorageService storageService;
     private final UserRepository userRepository;
     private final WorkspaceRepository workspaceRepository;
+    private final String maxUploadSize;
+    private final long maxUploadSizeBytes;
 
     public UploadController(DatasetRepository datasetRepository, DatasetStorageService storageService,
-                            UserRepository userRepository, WorkspaceRepository workspaceRepository) {
+                            UserRepository userRepository, WorkspaceRepository workspaceRepository,
+                            @Value("${spring.servlet.multipart.max-file-size:20MB}") String maxUploadSize) {
         this.datasetRepository = datasetRepository;
         this.storageService = storageService;
         this.userRepository = userRepository;
         this.workspaceRepository = workspaceRepository;
+        this.maxUploadSize = maxUploadSize;
+        this.maxUploadSizeBytes = "-1".equals(maxUploadSize.trim()) ? -1 : DataSize.parse(maxUploadSize).toBytes();
     }
 
     @PostMapping("/upload")
@@ -46,29 +54,45 @@ public class UploadController {
             @RequestPart("file") @NotNull MultipartFile file,
             Authentication authentication) {
         if (file.isEmpty() || file.getOriginalFilename() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A CSV file is required");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A CSV or Excel file is required");
         }
-        if (!file.getOriginalFilename().toLowerCase().endsWith(".csv")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only CSV files are supported");
+        String originalFileName = file.getOriginalFilename();
+        String normalizedFileName = originalFileName.toLowerCase(Locale.ROOT);
+        String extension;
+        if (normalizedFileName.endsWith(".csv")) {
+            extension = ".csv";
+        } else if (normalizedFileName.endsWith(".xls")) {
+            extension = ".xls";
+        } else if (normalizedFileName.endsWith(".xlsx")) {
+            extension = ".xlsx";
+        } else {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Supported file formats are CSV, XLS, and XLSX.");
+        }
+        if (maxUploadSizeBytes >= 0 && file.getSize() > maxUploadSizeBytes) {
+            throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE,
+                    "Upload exceeds the configured multipart size limit. Maximum file size: "
+                            + maxUploadSize + ".");
         }
 
         User user = userRepository.findByEmailIgnoreCase(authentication.getName())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User is unavailable"));
-        Workspace workspace = workspaceRepository.findFirstByOwnerIdOrderByIdAsc(user.getId())
-                .orElseGet(() -> workspaceRepository.save(new Workspace("My Workspace", user.getId())));
-        String storageName = UUID.randomUUID() + ".csv";
+        String storageName = UUID.randomUUID() + extension;
         try {
             byte[] content = file.getBytes();
-            CsvShape shape;
+            TabularFileParser.ParsedTable table;
             try {
-                shape = inspect(content);
+                table = TabularFileParser.parse(storageName, content);
+            } catch (DatasetSizeLimitException exception) {
+                throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, exception.getMessage(), exception);
             } catch (IllegalArgumentException exception) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, exception.getMessage(), exception);
             }
+            Workspace workspace = workspaceRepository.findFirstByOwnerIdOrderByIdAsc(user.getId())
+                    .orElseGet(() -> workspaceRepository.save(new Workspace("My Workspace", user.getId())));
             storageService.store(storageName, content);
             Dataset dataset = datasetRepository.save(new Dataset(
-                    workspace.getId(), user.getId(), file.getOriginalFilename(), storageName,
-                    shape.rowCount(), shape.columnCount()));
+                    workspace.getId(), user.getId(), originalFileName, storageName,
+                    table.rowCount(), table.columnCount(), storageService.sha256(content)));
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                     "datasetId", dataset.getId(),
                     "fileName", dataset.getFileName(),
@@ -79,16 +103,4 @@ public class UploadController {
         }
     }
 
-    private CsvShape inspect(byte[] content) {
-        String text = new String(content, java.nio.charset.StandardCharsets.UTF_8);
-        List<List<String>> rows = CsvParser.parseRows(text);
-        CsvParser.validateRowWidths(rows);
-        if (rows.isEmpty() || rows.get(0).isEmpty() || rows.get(0).get(0).isBlank()) {
-            return new CsvShape(0, 0);
-        }
-        return new CsvShape(rows.size() - 1, rows.get(0).size());
-    }
-
-    private record CsvShape(int rowCount, int columnCount) {
-    }
 }

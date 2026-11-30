@@ -1,8 +1,11 @@
 import React from 'react'
 import { HashRouter, Routes, Route, NavLink, Navigate, useLocation } from 'react-router-dom'
 import { DatasetProvider, useDataset } from './api/DatasetContext.jsx'
+import api from './api/client.js'
+import { RENDER_REVIEWER_DEMO, UI_PREVIEW_ENABLED } from './api/uiPreview.js'
 import LogoutControl from './components/LogoutControl.jsx'
 import Upload from './pages/Upload.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import Overview from './pages/Overview.jsx'
 import Cleaning from './pages/Cleaning.jsx'
 import Visualization from './pages/Visualization.jsx'
@@ -15,17 +18,36 @@ import Reports from './pages/Reports.jsx'
 import Inference from './pages/Inference.jsx'
 import Research from './pages/Research.jsx'
 
-const links = [
-  { to: '/', label: 'Upload', end: true, icon: 'upload' },
-  { to: '/overview', label: 'Overview', icon: 'overview' },
-  { to: '/cleaning', label: 'Cleaning', icon: 'cleaning' },
-  { to: '/inference', label: 'Inference', icon: 'inference' },
-  { to: '/research', label: 'Research', icon: 'research' },
-  { to: '/visualization', label: 'Visualization', icon: 'visualization' },
-  { to: '/forecasting', label: 'Forecasting', icon: 'forecasting' },
-  { to: '/insights', label: 'Insights', icon: 'insights' },
-  { to: '/chat', label: 'Chat', icon: 'chat' },
-  { to: '/reports', label: 'Reports', icon: 'reports' },
+const navigationGroups = [
+  {
+    label: 'Workspace',
+    links: [
+      { to: '/', label: 'Dashboard', end: true, icon: 'overview' },
+      { to: '/upload', label: 'Upload & datasets', icon: 'upload' },
+    ],
+  },
+  {
+    label: 'Analyze',
+    links: [
+      { to: '/overview', label: 'Data quality', icon: 'overview' },
+      { to: '/cleaning', label: 'Cleaning', icon: 'cleaning' },
+      { to: '/visualization', label: 'EDA & charts', icon: 'visualization' },
+      { to: '/forecasting', label: 'Forecasting', icon: 'forecasting' },
+      { to: '/insights', label: 'Insights', icon: 'insights' },
+      { to: '/inference', label: 'Inference', icon: 'inference' },
+    ],
+  },
+  {
+    label: 'Assist',
+    links: [
+      { to: '/chat', label: 'Data assistant', icon: 'chat' },
+      { to: '/reports', label: 'Reports & exports', icon: 'reports' },
+    ],
+  },
+  {
+    label: 'Research',
+    links: [{ to: '/research', label: 'Research lab', icon: 'research' }],
+  },
 ]
 
 function NavIcon({ name }) {
@@ -52,20 +74,86 @@ function NavIcon({ name }) {
 
 function ProtectedRoute({ children }) {
   const location = useLocation()
+  if (UI_PREVIEW_ENABLED) return children
   return localStorage.getItem('jwt')
     ? children
     : <Navigate to="/login" replace state={{ from: location.pathname }} />
 }
 
+function DatasetBootstrap({ pathname }) {
+  const { datasetId, setDatasetId, setFileName, setHeaders, setRecords } = useDataset()
+  const [error, setError] = React.useState('')
+  const isAuthRoute = ['/login', '/register'].includes(pathname)
+
+  React.useEffect(() => {
+    if (UI_PREVIEW_ENABLED || isAuthRoute || pathname === '/' || pathname === '/upload'
+      || !localStorage.getItem('jwt') || datasetId) return undefined
+
+    let active = true
+    setError('')
+    const restoreSelectedDataset = async () => {
+      try {
+        const { data: datasets } = await api.get('/datasets')
+        const available = datasets.filter(dataset => dataset.deletionStatus !== 'DELETING')
+        if (!active) return
+        if (available.length === 0) {
+          localStorage.removeItem('selectedDatasetId')
+          setDatasetId(null)
+          setFileName(null)
+          setHeaders([])
+          setRecords([])
+          return
+        }
+
+        const storedId = Number(localStorage.getItem('selectedDatasetId'))
+        const selected = available.find(dataset => dataset.datasetId === storedId) || available[0]
+        const { data: records } = await api.get(`/datasets/${selected.datasetId}/records`)
+        if (!active) return
+        setDatasetId(selected.datasetId)
+        setFileName(selected.fileName)
+        setRecords(records)
+        setHeaders(records.length > 0 ? Object.keys(records[0]) : [])
+        localStorage.setItem('selectedDatasetId', String(selected.datasetId))
+      } catch (requestError) {
+        if (active) {
+          setError(requestError.response?.data?.message || 'Unable to restore the selected dataset.')
+        }
+      }
+    }
+
+    void restoreSelectedDataset()
+    return () => { active = false }
+  }, [datasetId, isAuthRoute, pathname, setDatasetId, setFileName, setHeaders, setRecords])
+
+  return error ? <p className="alert alert-error dataset-bootstrap-error" role="alert">{error}</p> : null
+}
+
 function Workspace() {
   const location = useLocation()
-  const { fileName, datasetId } = useDataset()
+  const { fileName, datasetId, activeVersion } = useDataset()
   const isAuthRoute = ['/login', '/register'].includes(location.pathname)
-  const currentPage = links.find(link => link.to === location.pathname)
+  const currentPage = navigationGroups.flatMap(group => group.links)
+    .find(link => link.to === location.pathname)
   const title = currentPage?.label || (location.pathname === '/register' ? 'Create account' : 'Sign in')
 
   return (
-    <div className={`layout${isAuthRoute ? ' auth-layout' : ''}`}>
+    <div className="app-shell">
+      {UI_PREVIEW_ENABLED && (
+        <div className="ui-preview-banner" role="status">
+          <strong>DEMO PREVIEW — Sample Data</strong>
+          <span>Development only · illustrative sample results · no authentication or backend calls</span>
+        </div>
+      )}
+      {RENDER_REVIEWER_DEMO && !UI_PREVIEW_ENABLED && (
+        <div className="ui-preview-banner" role="status">
+          <strong>REVIEWER DEMO — TEMPORARY STORAGE</strong>
+          <span>
+            Uploaded files and generated results may disappear after service restarts or redeployments.
+            Do not rely on retention.
+          </span>
+        </div>
+      )}
+      <div className={`layout${isAuthRoute ? ' auth-layout' : ''}`}>
       <aside className="sidebar">
         <NavLink className="brand" to="/" aria-label="AI Data Analyst home">
           <span className="brand-mark" aria-hidden="true">
@@ -79,14 +167,18 @@ function Workspace() {
           <span className="brand-copy"><strong>AI Data Analyst</strong><small>DATA WORKSPACE</small></span>
         </NavLink>
 
-        <p className="nav-caption">WORKSPACE</p>
         <nav className="primary-nav" aria-label="Main navigation">
-          {links.map(link => (
-            <NavLink key={link.to} to={link.to} end={link.end}
-              className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-              <NavIcon name={link.icon} />
-              <span>{link.label}</span>
-            </NavLink>
+          {navigationGroups.map(group => (
+            <div className="nav-group" key={group.label}>
+              <span className="nav-group-label">{group.label}</span>
+              {group.links.map(link => (
+                <NavLink key={link.to} to={link.to} end={link.end}
+                  className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                  <NavIcon name={link.icon} />
+                  <span>{link.label}</span>
+                </NavLink>
+              ))}
+            </div>
           ))}
           {!isAuthRoute && <LogoutControl />}
         </nav>
@@ -103,18 +195,29 @@ function Workspace() {
               <span className="header-kicker">AI DATA ANALYST</span>
               <h1>{title}</h1>
             </div>
-            <div className={`dataset-status${datasetId ? ' is-ready' : ''}`}>
+            <NavLink to="/" className={`dataset-status${datasetId ? UI_PREVIEW_ENABLED ? ' is-demo' : ' is-ready' : ''}`}
+              aria-label="Open dashboard and dataset manager">
               <span className="status-indicator" aria-hidden="true" />
               <span className="status-copy">
-                <strong>{datasetId ? 'Dataset connected' : 'Workspace ready'}</strong>
-                <small>{datasetId ? (fileName || `Dataset #${datasetId}`) : 'Upload a CSV to get started'}</small>
+                <strong>{UI_PREVIEW_ENABLED
+                  ? datasetId ? 'Local demo dataset' : 'Demo preview ready'
+                  : datasetId ? 'Dataset connected' : 'Workspace ready'}</strong>
+                <small>
+                  {datasetId
+                    ? `${fileName || `Dataset #${datasetId}`}${UI_PREVIEW_ENABLED
+                      ? ' · Local only · Not persisted'
+                      : activeVersion !== null ? ` · Version ${activeVersion}` : ' · Saved data'}`
+                    : UI_PREVIEW_ENABLED ? 'Sample data · Not persisted' : 'Upload a CSV to get started'}
+                </small>
               </span>
-            </div>
+            </NavLink>
           </header>
         )}
         <div className="page-content">
+          {!isAuthRoute && <DatasetBootstrap pathname={location.pathname} />}
           <Routes>
-            <Route path="/" element={<ProtectedRoute><Upload /></ProtectedRoute>} />
+            <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route path="/upload" element={<ProtectedRoute><Upload /></ProtectedRoute>} />
             <Route path="/overview" element={<ProtectedRoute><Overview /></ProtectedRoute>} />
             <Route path="/cleaning" element={<ProtectedRoute><Cleaning /></ProtectedRoute>} />
             <Route path="/inference" element={<ProtectedRoute><Inference /></ProtectedRoute>} />
@@ -129,6 +232,7 @@ function Workspace() {
           </Routes>
         </div>
       </main>
+      </div>
     </div>
   )
 }

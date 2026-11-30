@@ -1,0 +1,5 @@
+completed diabetes: classification_rows=1280 regression_rows=0
+completed hepatitis: classification_rows=1280 regression_rows=0
+completed pc1: classification_rows=1440 regression_rows=0
+completed telco-customer-churn: classification_rows=1920 regression_rows=0
+completed wine-quality-red: classification_rows=2400 regression_rows=0

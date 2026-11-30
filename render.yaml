@@ -1,0 +1,52 @@
+# Preparation only: do not instantiate this Blueprint for the no-database
+# reviewer demo. The production backend requires PostgreSQL and pgvector.
+services:
+  - type: web
+    name: ai-data-analyst-frontend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./frontend/Dockerfile.render
+    dockerContext: ./frontend
+    healthCheckPath: /health
+    envVars:
+      - key: BACKEND_URL
+        sync: false
+
+  - type: web
+    name: ai-data-analyst-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: ML_SERVICE_BASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: INTERNAL_API_KEY
+        sync: false
+      - key: STORAGE_LOCAL_PATH
+        value: /tmp/ai-data-analyst/uploads
+      - key: CHAT_ENABLED
+        value: "false"
+
+  - type: web
+    name: ai-data-analyst-ml
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ml-service/Dockerfile
+    dockerContext: ./ml-service
+    dockerCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    healthCheckPath: /
+    envVars:
+      - key: INTERNAL_API_KEY
+        sync: false

@@ -1,0 +1,79 @@
+{
+  "complete_data_baseline": "same train/test split and synthetic mask condition; no synthetic cells hidden, native missing predictors filled from training-fold medians",
+  "datasets": [
+    "diabetes",
+    "house_prices"
+  ],
+  "downstream_model_parameters": {
+    "classification_random_forest": {
+      "class_weight": "balanced",
+      "n_estimators": 30,
+      "n_jobs": 1,
+      "other_parameters": "scikit-learn defaults",
+      "random_state": "derived downstream seed"
+    },
+    "linear_regression": {
+      "relative_singular_value_cutoff": 1e-06,
+      "solver": "train-only centered truncated-SVD OLS"
+    },
+    "logistic_regression": {
+      "class_weight": null,
+      "max_iter": 2000,
+      "random_state": "derived downstream seed",
+      "solver": "lbfgs (scikit-learn default)"
+    },
+    "regression_random_forest": {
+      "n_estimators": 30,
+      "n_jobs": 1,
+      "other_parameters": "scikit-learn defaults",
+      "random_state": "derived downstream seed"
+    }
+  },
+  "draw_metrics_storage": "draw_metrics_json and draw_diagnostics_json columns in classification_results.csv and regression_results.csv",
+  "interpretation_postprocessing_source_sha256": "7e94f6d4f5e2eaf9a29b97340f2cdfadef2cd8fa0f220d6ece75f8ab69488ed1",
+  "linear_regression_solver": "train-only centered truncated-SVD OLS with relative singular-value cutoff 1e-06",
+  "mask_policy": "one independent train and test mask per dataset/mechanism/rate/seed, shared by every method and downstream model",
+  "mechanisms": [
+    "MNAR"
+  ],
+  "memory_measurement": "process-wide peak RSS high-water mark; repeated on result rows and run status, not isolated per-method allocation",
+  "missforest_max_iter": 2,
+  "missforest_n_estimators": 15,
+  "multiple_imputation_prediction": "fit/evaluate a downstream model separately on each completed dataset; report mean and sample SD of predictive metrics; no Rubin pooling",
+  "n_imputations": 2,
+  "native_missing_values": "filled with training-fold medians before synthetic masking; test medians are never used",
+  "pilot": false,
+  "predictors": "numeric OpenML predictors only; target excluded",
+  "proper_mice_estimator": "sklearn IterativeImputer(estimator=BayesianRidge(), sample_posterior=True, max_iter=20, random order) with bootstrap-resampled training rows per draw",
+  "random_forest_trees": 30,
+  "rates": [
+    0.1
+  ],
+  "seed_derivation": "numpy SeedSequence([seed, dataset_id, mechanism_index, rate_percent, stream_id]) to uint32 for train mask, test mask, imputation, and downstream model",
+  "seeds": [
+    12
+  ],
+  "single_iterative_estimator": "sklearn IterativeImputer(estimator=BayesianRidge(), sample_posterior=False, max_iter=20, ascending)",
+  "source_provenance": {
+    "git_commit": "af695b46fa470d9bdb6326337cf22f0283ccb4dc",
+    "source_file_sha256": {
+      "experiments/benchmark_config.py": "44a73408bf83ae2a43de80d522e7877640ee00e24dc027cf508e6e3b2db32b78",
+      "experiments/common.py": "6e21899f12bb6812a93dcf2e9acd284faf33e5e9d4d79047717db216ac9321c6",
+      "experiments/datasets/registry.py": "a3f9eb5f3f95f640a35e95c1582cf3d8709555557f3a9a1d96cc1752c7351564",
+      "experiments/downstream_evaluation.py": "902d85a3a0cd205fbbc3ae0da41a0d238613cf95b4aeb6044f2b8eba99e9db6c",
+      "experiments/phase4_part2_methods.py": "b23b2a0a87fb6a690e8476a8ace08f869473459d3fa3eda3e41f33196226b5ef",
+      "experiments/run_downstream_evaluation.py": "787a81e8c3405f85ad88b60b26bdc7b49d2a32a883f72221282beb7a58a3b5ae",
+      "experiments/run_real_datasets.py": "4785c5bd1de067773c39d9a5dd4e3d8fd1aba908cd1fd5268c7a8b802e78daf0",
+      "ml-service/app/services/imputation_config.py": "e4410b6cf63cc90a1f53c0342abbb3ac85222452841356fb5c40a54bb7760a34"
+    },
+    "worktree_dirty": true,
+    "worktree_status_sha256": "f39f02d885f9bcc60e8d3be4b705385bd0087825732918ee3c13877917c1749f"
+  },
+  "synthetic_mask_preprocessing": "mask generation uses training-fitted scaling; imputation scaling is refit on visible training values after the synthetic mask is applied",
+  "task_filter": null,
+  "train_test_split": {
+    "classification_stratified": true,
+    "random_state": "dataset-level seed",
+    "test_size": 0.25
+  }
+}

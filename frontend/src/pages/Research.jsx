@@ -130,7 +130,7 @@ function CoverageChart({ title, rows, xKey, methods, nominalCoverage, coverageDo
           </ResponsiveContainer>
         </div>
       )}
-      <p className="research-chart-note">Bars show Monte Carlo standard errors.</p>
+      <p className="research-chart-note">Error bars show Monte Carlo standard errors.</p>
     </section>
   )
 }
@@ -324,7 +324,7 @@ export default function Research() {
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <p className="research-chart-note">Bars show Monte Carlo standard errors.</p>
+        <p className="research-chart-note">Error bars show Monte Carlo standard errors.</p>
       </section>
 
       <section className="card research-caveats">

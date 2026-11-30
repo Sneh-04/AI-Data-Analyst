@@ -5,7 +5,7 @@
     "dtype_counts": {
       "category": 8,
       "int64": 6,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/adult-1590.json",
     "feature_metadata_cache_sha256": "b411eab8424d88132d0fea619deac763818fe7297fd357202d26f7a58abecc1b",
@@ -13,7 +13,7 @@
       "nominal": 8,
       "numeric": 6
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "age": "int64",
       "capital-gain": "int64",
@@ -31,10 +31,10 @@
       "workclass": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 8,
     "n_numeric": 6,
@@ -131,7 +131,7 @@
       "nominal": 9,
       "numeric": 7
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "V1": "int64",
       "V10": "int64",
@@ -151,10 +151,10 @@
       "V9": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 9,
     "n_numeric": 7,
@@ -253,14 +253,14 @@
     "dtype_counts": {
       "float64": 1,
       "int64": 8,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/breast-w-15.json",
     "feature_metadata_cache_sha256": "a1637252d03660d704abeaee574d6147c35dd9210708d5a4bd064e7b01dcb290",
     "feature_type_counts": {
       "numeric": 9
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "Bare_Nuclei": "float64",
       "Bland_Chromatin": "int64",
@@ -273,10 +273,10 @@
       "Single_Epi_Cell_Size": "int64"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 0,
     "n_numeric": 9,
@@ -350,7 +350,7 @@
       "category": 9,
       "float64": 4,
       "int64": 2,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/credit-approval-29.json",
     "feature_metadata_cache_sha256": "5d67204685a2d09feb90764d2f7a07935687b13316869a2f62fa8703bc8382dd",
@@ -358,7 +358,7 @@
       "nominal": 9,
       "numeric": 6
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "A1": "category",
       "A10": "category",
@@ -377,10 +377,10 @@
       "A9": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 9,
     "n_numeric": 6,
@@ -474,7 +474,7 @@
     "dtype_counts": {
       "category": 13,
       "int64": 7,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/credit-g-31.json",
     "feature_metadata_cache_sha256": "15c16ec6eaa839aa4d5abd90ad9578c30da7268188b1d6035d49e5ade571c7d9",
@@ -482,7 +482,7 @@
       "nominal": 13,
       "numeric": 7
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "age": "int64",
       "checking_status": "category",
@@ -506,10 +506,10 @@
       "savings_status": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 13,
     "n_numeric": 7,
@@ -625,7 +625,7 @@
       "category": 19,
       "float64": 16,
       "int64": 2,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/cylinder-bands-6332.json",
     "feature_metadata_cache_sha256": "d0e30641d63352f7b481d95bd731a9916dc4ca1adadbb17e21e91b9329785344",
@@ -633,7 +633,7 @@
       "nominal": 19,
       "numeric": 18
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "ESA_Amperage": "float64",
       "ESA_Voltage": "float64",
@@ -674,10 +674,10 @@
       "wax": "float64"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 19,
     "n_numeric": 18,
@@ -871,7 +871,7 @@
     "dtype_counts": {
       "category": 33,
       "float64": 1,
-      "str": 1
+      "int64": 1
     },
     "feature_metadata_cache_file": "metadata/dermatology-35.json",
     "feature_metadata_cache_sha256": "2b9f357d33480eb70bc1d216db2baa2c0778da45e789ca74ff4204399f12b6b8",
@@ -879,7 +879,7 @@
       "nominal": 33,
       "numeric": 1
     },
-    "fetch_date": "2026-10-11",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "Age": "float64",
       "PNL_infiltrate": "category",
@@ -917,10 +917,10 @@
       "vacuolisation_and_damage_of_basal_layer": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 33,
     "n_numeric": 1,
@@ -1085,14 +1085,14 @@
     "dtype_counts": {
       "float64": 6,
       "int64": 2,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/diabetes-37.json",
     "feature_metadata_cache_sha256": "ab656d1a65761cff5aff8c81c40d71cce97012d2e6103db674e4ce129a16cd61",
     "feature_type_counts": {
       "numeric": 8
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "age": "int64",
       "insu": "float64",
@@ -1104,10 +1104,10 @@
       "skin": "float64"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 0,
     "n_numeric": 8,
@@ -1175,14 +1175,14 @@
     "dtype_counts": {
       "float64": 1,
       "int64": 12,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/heart-statlog-53.json",
     "feature_metadata_cache_sha256": "d2dd71e47cf1714ae46c3ab14193c5793dd6e380d863949609f2955909d7733c",
     "feature_type_counts": {
       "numeric": 13
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "age": "int64",
       "chest": "int64",
@@ -1199,10 +1199,10 @@
       "thal": "int64"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 0,
     "n_numeric": 13,
@@ -1296,7 +1296,7 @@
       "category": 13,
       "float64": 5,
       "int64": 1,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/hepatitis-55.json",
     "feature_metadata_cache_sha256": "72be192518ed0e8f56b9e6358d2464d2fd698c81dc9df4dd6f7ac53bd4a373a6",
@@ -1304,7 +1304,7 @@
       "nominal": 13,
       "numeric": 6
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "AGE": "int64",
       "ALBUMIN": "float64",
@@ -1327,10 +1327,10 @@
       "VARICES": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 13,
     "n_numeric": 6,
@@ -1434,19 +1434,499 @@
     ],
     "version": 1
   },
+  "house_prices": {
+    "cached_file": "house_prices.csv",
+    "data_id": 42165,
+    "dtype_counts": {
+      "category": 43,
+      "float64": 3,
+      "int64": 35
+    },
+    "feature_metadata_cache_file": "metadata/house_prices-42165.json",
+    "feature_metadata_cache_sha256": "14afbe3a5ba5fb88ea8134b3090e55e3ba793d6959dde805c53ad7ae077c6952",
+    "feature_type_counts": {
+      "numeric": 37,
+      "string": 43
+    },
+    "fetch_date": "2026-11-27",
+    "final_dtype_by_column": {
+      "1stFlrSF": "int64",
+      "2ndFlrSF": "int64",
+      "3SsnPorch": "int64",
+      "Alley": "category",
+      "BedroomAbvGr": "int64",
+      "BldgType": "category",
+      "BsmtCond": "category",
+      "BsmtExposure": "category",
+      "BsmtFinSF1": "int64",
+      "BsmtFinSF2": "int64",
+      "BsmtFinType1": "category",
+      "BsmtFinType2": "category",
+      "BsmtFullBath": "int64",
+      "BsmtHalfBath": "int64",
+      "BsmtQual": "category",
+      "BsmtUnfSF": "int64",
+      "CentralAir": "category",
+      "Condition1": "category",
+      "Condition2": "category",
+      "Electrical": "category",
+      "EnclosedPorch": "int64",
+      "ExterCond": "category",
+      "ExterQual": "category",
+      "Exterior1st": "category",
+      "Exterior2nd": "category",
+      "Fence": "category",
+      "FireplaceQu": "category",
+      "Fireplaces": "int64",
+      "Foundation": "category",
+      "FullBath": "int64",
+      "Functional": "category",
+      "GarageArea": "int64",
+      "GarageCars": "int64",
+      "GarageCond": "category",
+      "GarageFinish": "category",
+      "GarageQual": "category",
+      "GarageType": "category",
+      "GarageYrBlt": "float64",
+      "GrLivArea": "int64",
+      "HalfBath": "int64",
+      "Heating": "category",
+      "HeatingQC": "category",
+      "HouseStyle": "category",
+      "Id": "int64",
+      "KitchenAbvGr": "int64",
+      "KitchenQual": "category",
+      "LandContour": "category",
+      "LandSlope": "category",
+      "LotArea": "int64",
+      "LotConfig": "category",
+      "LotFrontage": "float64",
+      "LotShape": "category",
+      "LowQualFinSF": "int64",
+      "MSSubClass": "int64",
+      "MSZoning": "category",
+      "MasVnrArea": "float64",
+      "MasVnrType": "category",
+      "MiscFeature": "category",
+      "MiscVal": "int64",
+      "MoSold": "int64",
+      "Neighborhood": "category",
+      "OpenPorchSF": "int64",
+      "OverallCond": "int64",
+      "OverallQual": "int64",
+      "PavedDrive": "category",
+      "PoolArea": "int64",
+      "PoolQC": "category",
+      "RoofMatl": "category",
+      "RoofStyle": "category",
+      "SaleCondition": "category",
+      "SaleType": "category",
+      "ScreenPorch": "int64",
+      "Street": "category",
+      "TotRmsAbvGrd": "int64",
+      "TotalBsmtSF": "int64",
+      "Utilities": "category",
+      "WoodDeckSF": "int64",
+      "YearBuilt": "int64",
+      "YearRemodAdd": "int64",
+      "YrSold": "int64"
+    },
+    "library_versions": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
+    },
+    "n_categorical": 43,
+    "n_numeric": 37,
+    "numeric_coercion_new_missing_count": {
+      "1stFlrSF": 0,
+      "2ndFlrSF": 0,
+      "3SsnPorch": 0,
+      "BedroomAbvGr": 0,
+      "BsmtFinSF1": 0,
+      "BsmtFinSF2": 0,
+      "BsmtFullBath": 0,
+      "BsmtHalfBath": 0,
+      "BsmtUnfSF": 0,
+      "EnclosedPorch": 0,
+      "Fireplaces": 0,
+      "FullBath": 0,
+      "GarageArea": 0,
+      "GarageCars": 0,
+      "GarageYrBlt": 0,
+      "GrLivArea": 0,
+      "HalfBath": 0,
+      "Id": 0,
+      "KitchenAbvGr": 0,
+      "LotArea": 0,
+      "LotFrontage": 0,
+      "LowQualFinSF": 0,
+      "MSSubClass": 0,
+      "MasVnrArea": 0,
+      "MiscVal": 0,
+      "MoSold": 0,
+      "OpenPorchSF": 0,
+      "OverallCond": 0,
+      "OverallQual": 0,
+      "PoolArea": 0,
+      "ScreenPorch": 0,
+      "TotRmsAbvGrd": 0,
+      "TotalBsmtSF": 0,
+      "WoodDeckSF": 0,
+      "YearBuilt": 0,
+      "YearRemodAdd": 0,
+      "YrSold": 0
+    },
+    "openml_feature_type_by_column": {
+      "1stFlrSF": "numeric",
+      "2ndFlrSF": "numeric",
+      "3SsnPorch": "numeric",
+      "Alley": "string",
+      "BedroomAbvGr": "numeric",
+      "BldgType": "string",
+      "BsmtCond": "string",
+      "BsmtExposure": "string",
+      "BsmtFinSF1": "numeric",
+      "BsmtFinSF2": "numeric",
+      "BsmtFinType1": "string",
+      "BsmtFinType2": "string",
+      "BsmtFullBath": "numeric",
+      "BsmtHalfBath": "numeric",
+      "BsmtQual": "string",
+      "BsmtUnfSF": "numeric",
+      "CentralAir": "string",
+      "Condition1": "string",
+      "Condition2": "string",
+      "Electrical": "string",
+      "EnclosedPorch": "numeric",
+      "ExterCond": "string",
+      "ExterQual": "string",
+      "Exterior1st": "string",
+      "Exterior2nd": "string",
+      "Fence": "string",
+      "FireplaceQu": "string",
+      "Fireplaces": "numeric",
+      "Foundation": "string",
+      "FullBath": "numeric",
+      "Functional": "string",
+      "GarageArea": "numeric",
+      "GarageCars": "numeric",
+      "GarageCond": "string",
+      "GarageFinish": "string",
+      "GarageQual": "string",
+      "GarageType": "string",
+      "GarageYrBlt": "numeric",
+      "GrLivArea": "numeric",
+      "HalfBath": "numeric",
+      "Heating": "string",
+      "HeatingQC": "string",
+      "HouseStyle": "string",
+      "Id": "numeric",
+      "KitchenAbvGr": "numeric",
+      "KitchenQual": "string",
+      "LandContour": "string",
+      "LandSlope": "string",
+      "LotArea": "numeric",
+      "LotConfig": "string",
+      "LotFrontage": "numeric",
+      "LotShape": "string",
+      "LowQualFinSF": "numeric",
+      "MSSubClass": "numeric",
+      "MSZoning": "string",
+      "MasVnrArea": "numeric",
+      "MasVnrType": "string",
+      "MiscFeature": "string",
+      "MiscVal": "numeric",
+      "MoSold": "numeric",
+      "Neighborhood": "string",
+      "OpenPorchSF": "numeric",
+      "OverallCond": "numeric",
+      "OverallQual": "numeric",
+      "PavedDrive": "string",
+      "PoolArea": "numeric",
+      "PoolQC": "string",
+      "RoofMatl": "string",
+      "RoofStyle": "string",
+      "SaleCondition": "string",
+      "SaleType": "string",
+      "ScreenPorch": "numeric",
+      "Street": "string",
+      "TotRmsAbvGrd": "numeric",
+      "TotalBsmtSF": "numeric",
+      "Utilities": "string",
+      "WoodDeckSF": "numeric",
+      "YearBuilt": "numeric",
+      "YearRemodAdd": "numeric",
+      "YrSold": "numeric"
+    },
+    "per_column_missing_rate": {
+      "1stFlrSF": 0.0,
+      "2ndFlrSF": 0.0,
+      "3SsnPorch": 0.0,
+      "Alley": 0.9376712328767123,
+      "BedroomAbvGr": 0.0,
+      "BldgType": 0.0,
+      "BsmtCond": 0.025342465753424658,
+      "BsmtExposure": 0.026027397260273973,
+      "BsmtFinSF1": 0.0,
+      "BsmtFinSF2": 0.0,
+      "BsmtFinType1": 0.025342465753424658,
+      "BsmtFinType2": 0.026027397260273973,
+      "BsmtFullBath": 0.0,
+      "BsmtHalfBath": 0.0,
+      "BsmtQual": 0.025342465753424658,
+      "BsmtUnfSF": 0.0,
+      "CentralAir": 0.0,
+      "Condition1": 0.0,
+      "Condition2": 0.0,
+      "Electrical": 0.0006849315068493151,
+      "EnclosedPorch": 0.0,
+      "ExterCond": 0.0,
+      "ExterQual": 0.0,
+      "Exterior1st": 0.0,
+      "Exterior2nd": 0.0,
+      "Fence": 0.8075342465753425,
+      "FireplaceQu": 0.4726027397260274,
+      "Fireplaces": 0.0,
+      "Foundation": 0.0,
+      "FullBath": 0.0,
+      "Functional": 0.0,
+      "GarageArea": 0.0,
+      "GarageCars": 0.0,
+      "GarageCond": 0.05547945205479452,
+      "GarageFinish": 0.05547945205479452,
+      "GarageQual": 0.05547945205479452,
+      "GarageType": 0.05547945205479452,
+      "GarageYrBlt": 0.05547945205479452,
+      "GrLivArea": 0.0,
+      "HalfBath": 0.0,
+      "Heating": 0.0,
+      "HeatingQC": 0.0,
+      "HouseStyle": 0.0,
+      "Id": 0.0,
+      "KitchenAbvGr": 0.0,
+      "KitchenQual": 0.0,
+      "LandContour": 0.0,
+      "LandSlope": 0.0,
+      "LotArea": 0.0,
+      "LotConfig": 0.0,
+      "LotFrontage": 0.1773972602739726,
+      "LotShape": 0.0,
+      "LowQualFinSF": 0.0,
+      "MSSubClass": 0.0,
+      "MSZoning": 0.0,
+      "MasVnrArea": 0.005479452054794521,
+      "MasVnrType": 0.005479452054794521,
+      "MiscFeature": 0.963013698630137,
+      "MiscVal": 0.0,
+      "MoSold": 0.0,
+      "Neighborhood": 0.0,
+      "OpenPorchSF": 0.0,
+      "OverallCond": 0.0,
+      "OverallQual": 0.0,
+      "PavedDrive": 0.0,
+      "PoolArea": 0.0,
+      "PoolQC": 0.9952054794520548,
+      "RoofMatl": 0.0,
+      "RoofStyle": 0.0,
+      "SaleCondition": 0.0,
+      "SalePrice": 0.0,
+      "SaleType": 0.0,
+      "ScreenPorch": 0.0,
+      "Street": 0.0,
+      "TotRmsAbvGrd": 0.0,
+      "TotalBsmtSF": 0.0,
+      "Utilities": 0.0,
+      "WoodDeckSF": 0.0,
+      "YearBuilt": 0.0,
+      "YearRemodAdd": 0.0,
+      "YrSold": 0.0
+    },
+    "raw_dtype_by_column": {
+      "1stFlrSF": "int64",
+      "2ndFlrSF": "int64",
+      "3SsnPorch": "int64",
+      "Alley": "object",
+      "BedroomAbvGr": "int64",
+      "BldgType": "object",
+      "BsmtCond": "object",
+      "BsmtExposure": "object",
+      "BsmtFinSF1": "int64",
+      "BsmtFinSF2": "int64",
+      "BsmtFinType1": "object",
+      "BsmtFinType2": "object",
+      "BsmtFullBath": "int64",
+      "BsmtHalfBath": "int64",
+      "BsmtQual": "object",
+      "BsmtUnfSF": "int64",
+      "CentralAir": "object",
+      "Condition1": "object",
+      "Condition2": "object",
+      "Electrical": "object",
+      "EnclosedPorch": "int64",
+      "ExterCond": "object",
+      "ExterQual": "object",
+      "Exterior1st": "object",
+      "Exterior2nd": "object",
+      "Fence": "object",
+      "FireplaceQu": "object",
+      "Fireplaces": "int64",
+      "Foundation": "object",
+      "FullBath": "int64",
+      "Functional": "object",
+      "GarageArea": "int64",
+      "GarageCars": "int64",
+      "GarageCond": "object",
+      "GarageFinish": "object",
+      "GarageQual": "object",
+      "GarageType": "object",
+      "GarageYrBlt": "float64",
+      "GrLivArea": "int64",
+      "HalfBath": "int64",
+      "Heating": "object",
+      "HeatingQC": "object",
+      "HouseStyle": "object",
+      "Id": "int64",
+      "KitchenAbvGr": "int64",
+      "KitchenQual": "object",
+      "LandContour": "object",
+      "LandSlope": "object",
+      "LotArea": "int64",
+      "LotConfig": "object",
+      "LotFrontage": "float64",
+      "LotShape": "object",
+      "LowQualFinSF": "int64",
+      "MSSubClass": "int64",
+      "MSZoning": "object",
+      "MasVnrArea": "float64",
+      "MasVnrType": "object",
+      "MiscFeature": "object",
+      "MiscVal": "int64",
+      "MoSold": "int64",
+      "Neighborhood": "object",
+      "OpenPorchSF": "int64",
+      "OverallCond": "int64",
+      "OverallQual": "int64",
+      "PavedDrive": "object",
+      "PoolArea": "int64",
+      "PoolQC": "object",
+      "RoofMatl": "object",
+      "RoofStyle": "object",
+      "SaleCondition": "object",
+      "SaleType": "object",
+      "ScreenPorch": "int64",
+      "Street": "object",
+      "TotRmsAbvGrd": "int64",
+      "TotalBsmtSF": "int64",
+      "Utilities": "object",
+      "WoodDeckSF": "int64",
+      "YearBuilt": "int64",
+      "YearRemodAdd": "int64",
+      "YrSold": "int64"
+    },
+    "raw_nunique_by_column": {
+      "1stFlrSF": 753,
+      "2ndFlrSF": 417,
+      "3SsnPorch": 20,
+      "Alley": 2,
+      "BedroomAbvGr": 8,
+      "BldgType": 5,
+      "BsmtCond": 4,
+      "BsmtExposure": 4,
+      "BsmtFinSF1": 637,
+      "BsmtFinSF2": 144,
+      "BsmtFinType1": 6,
+      "BsmtFinType2": 6,
+      "BsmtFullBath": 4,
+      "BsmtHalfBath": 3,
+      "BsmtQual": 4,
+      "BsmtUnfSF": 780,
+      "CentralAir": 2,
+      "Condition1": 9,
+      "Condition2": 8,
+      "Electrical": 5,
+      "EnclosedPorch": 120,
+      "ExterCond": 5,
+      "ExterQual": 4,
+      "Exterior1st": 15,
+      "Exterior2nd": 16,
+      "Fence": 4,
+      "FireplaceQu": 5,
+      "Fireplaces": 4,
+      "Foundation": 6,
+      "FullBath": 4,
+      "Functional": 7,
+      "GarageArea": 441,
+      "GarageCars": 5,
+      "GarageCond": 5,
+      "GarageFinish": 3,
+      "GarageQual": 5,
+      "GarageType": 6,
+      "GarageYrBlt": 97,
+      "GrLivArea": 861,
+      "HalfBath": 3,
+      "Heating": 6,
+      "HeatingQC": 5,
+      "HouseStyle": 8,
+      "Id": 1460,
+      "KitchenAbvGr": 4,
+      "KitchenQual": 4,
+      "LandContour": 4,
+      "LandSlope": 3,
+      "LotArea": 1073,
+      "LotConfig": 5,
+      "LotFrontage": 110,
+      "LotShape": 4,
+      "LowQualFinSF": 24,
+      "MSSubClass": 15,
+      "MSZoning": 5,
+      "MasVnrArea": 327,
+      "MasVnrType": 4,
+      "MiscFeature": 4,
+      "MiscVal": 21,
+      "MoSold": 12,
+      "Neighborhood": 25,
+      "OpenPorchSF": 202,
+      "OverallCond": 9,
+      "OverallQual": 10,
+      "PavedDrive": 3,
+      "PoolArea": 8,
+      "PoolQC": 3,
+      "RoofMatl": 8,
+      "RoofStyle": 6,
+      "SaleCondition": 6,
+      "SaleType": 9,
+      "ScreenPorch": 76,
+      "Street": 2,
+      "TotRmsAbvGrd": 12,
+      "TotalBsmtSF": 721,
+      "Utilities": 2,
+      "WoodDeckSF": 274,
+      "YearBuilt": 112,
+      "YearRemodAdd": 61,
+      "YrSold": 5
+    },
+    "sha256": "b214efc1b289b5675b9f84316549c2a3f44cfaaa1f51ea2f4d0bcdd34fe33882",
+    "shape": [
+      1460,
+      81
+    ],
+    "version": 1
+  },
   "mushroom": {
     "cached_file": "mushroom.csv",
     "data_id": 24,
     "dtype_counts": {
       "category": 22,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/mushroom-24.json",
     "feature_metadata_cache_sha256": "9cb4b358560f234f854ea705359b17100849f3283a70459131702898847b1941",
     "feature_type_counts": {
       "nominal": 22
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "bruises%3F": "category",
       "cap-color": "category",
@@ -1472,10 +1952,10 @@
       "veil-type": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 22,
     "n_numeric": 0,
@@ -1597,7 +2077,7 @@
     "feature_type_counts": {
       "numeric": 21
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "B": "float64",
       "D": "float64",
@@ -1622,10 +2102,10 @@
       "v(g)": "float64"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 0,
     "n_numeric": 21,
@@ -1757,14 +2237,14 @@
     "data_id": 42,
     "dtype_counts": {
       "category": 35,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/soybean-42.json",
     "feature_metadata_cache_sha256": "3aff42494473d78d43b075da29e5502cab4efeeb45aece032c80e4486f855eee",
     "feature_type_counts": {
       "nominal": 35
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "area-damaged": "category",
       "canker-lesion": "category",
@@ -1803,10 +2283,10 @@
       "temp": "category"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 35,
     "n_numeric": 0,
@@ -1974,7 +2454,7 @@
       "category": 15,
       "float64": 2,
       "int64": 2,
-      "str": 1
+      "object": 1
     },
     "feature_metadata_cache_file": "metadata/telco-customer-churn-42178.json",
     "feature_metadata_cache_sha256": "9bd047755697d342d279424589f8ebab06b98646338fd414f7c4e563b41d0c22",
@@ -1982,7 +2462,7 @@
       "numeric": 3,
       "string": 16
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "Contract": "category",
       "Dependents": "category",
@@ -2005,10 +2485,10 @@
       "tenure": "int64"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 15,
     "n_numeric": 4,
@@ -2122,7 +2602,7 @@
     "feature_type_counts": {
       "numeric": 11
     },
-    "fetch_date": "2026-10-12",
+    "fetch_date": "2026-11-27",
     "final_dtype_by_column": {
       "alcohol": "float64",
       "chlorides": "float64",
@@ -2137,10 +2617,10 @@
       "volatile_acidity": "float64"
     },
     "library_versions": {
-      "numpy": "2.5.3",
-      "pandas": "3.0.6",
-      "python": "3.14.5",
-      "scikit_learn": "1.9.1"
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.6",
+      "scikit_learn": "1.7.2"
     },
     "n_categorical": 0,
     "n_numeric": 11,

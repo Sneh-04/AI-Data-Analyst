@@ -1,0 +1,157 @@
+dataset,study_labels,metric,metric_direction,vs,project_mice_mean_metric,baseline_mean_metric,project_minus_baseline_metric,outcome,categorical_metric_caveat
+adult,negligible natural missingness,accuracy,higher,mean,0.8504166666666666,0.8504166666666666,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,accuracy,higher,mean,0.9651986981843097,0.964482699554642,0.0007159986296676468,tie_within_1_percent,
+credit-approval,negligible natural missingness,accuracy,higher,mean,0.8772946859903381,0.8746376811594203,0.0026570048309177974,tie_within_1_percent,
+cylinder-bands,,accuracy,higher,mean,0.807253086419753,0.807253086419753,0.0,tie_within_1_percent,
+dermatology,negligible natural missingness,accuracy,higher,mean,0.9740219671726521,0.9740219671726521,0.0,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",accuracy,higher,mean,0.7593299946241122,0.7584521687462864,0.0008778258778258108,tie_within_1_percent,
+hepatitis,,accuracy,higher,mean,0.8473118279569892,0.836021505376344,0.011290322580645218,better,
+telco-customer-churn,negligible natural missingness,accuracy,higher,mean,0.79325,0.7931000000000001,0.00014999999999987246,tie_within_1_percent,
+adult,negligible natural missingness,accuracy,higher,median,0.8504166666666666,0.8504166666666666,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,accuracy,higher,median,0.9651986981843097,0.9642420349434738,0.0009566632408358755,tie_within_1_percent,
+credit-approval,negligible natural missingness,accuracy,higher,median,0.8772946859903381,0.8743961352657005,0.0028985507246376274,tie_within_1_percent,
+cylinder-bands,,accuracy,higher,median,0.807253086419753,0.8001543209876544,0.0070987654320986415,tie_within_1_percent,
+dermatology,negligible natural missingness,accuracy,higher,median,0.9740219671726521,0.9744785881772183,-0.0004566210045662267,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",accuracy,higher,median,0.7593299946241122,0.7621530430353959,-0.0028230484112836685,tie_within_1_percent,
+hepatitis,,accuracy,higher,median,0.8473118279569892,0.8403225806451613,0.006989247311827929,tie_within_1_percent,
+telco-customer-churn,negligible natural missingness,accuracy,higher,median,0.79325,0.7935833333333334,-0.00033333333333340764,tie_within_1_percent,
+adult,negligible natural missingness,accuracy,higher,knn5,0.8504166666666666,0.8504166666666666,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,accuracy,higher,knn5,0.9651986981843097,0.9667488866050017,-0.0015501884206919891,tie_within_1_percent,
+credit-approval,negligible natural missingness,accuracy,higher,knn5,0.8772946859903381,0.873792270531401,0.003502415458937147,tie_within_1_percent,
+cylinder-bands,,accuracy,higher,knn5,0.807253086419753,0.8009259259259259,0.006327160493827089,tie_within_1_percent,
+dermatology,negligible natural missingness,accuracy,higher,knn5,0.9740219671726521,0.9740219671726521,0.0,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",accuracy,higher,knn5,0.7593299946241122,0.7558597176244235,0.003470276999688715,tie_within_1_percent,
+hepatitis,,accuracy,higher,knn5,0.8473118279569892,0.871505376344086,-0.024193548387096753,worse,
+telco-customer-churn,negligible natural missingness,accuracy,higher,knn5,0.79325,0.7938333333333334,-0.0005833333333333801,tie_within_1_percent,
+adult,negligible natural missingness,accuracy,higher,iterative_single,0.8504166666666666,0.8504166666666666,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,accuracy,higher,iterative_single,0.9651986981843097,0.966985268927715,-0.0017865707434052691,tie_within_1_percent,
+credit-approval,negligible natural missingness,accuracy,higher,iterative_single,0.8772946859903381,0.8739130434782608,0.0033816425120772875,tie_within_1_percent,
+cylinder-bands,,accuracy,higher,iterative_single,0.807253086419753,0.8052469135802469,0.002006172839506104,tie_within_1_percent,
+dermatology,negligible natural missingness,accuracy,higher,iterative_single,0.9740219671726521,0.9740219671726521,0.0,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",accuracy,higher,iterative_single,0.7593299946241122,0.7540064510652745,0.0053235435588376845,tie_within_1_percent,
+hepatitis,,accuracy,higher,iterative_single,0.8473118279569892,0.8451612903225807,0.0021505376344085336,tie_within_1_percent,
+telco-customer-churn,negligible natural missingness,accuracy,higher,iterative_single,0.79325,0.7931333333333334,0.00011666666666665382,tie_within_1_percent,
+adult,negligible natural missingness,auc,higher,mean,0.9026133248041103,0.9026133248041103,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,auc,higher,mean,0.9912221641075207,0.9911797719466031,4.2392160917614774e-05,tie_within_1_percent,
+credit-approval,negligible natural missingness,auc,higher,mean,0.9349882205152321,0.9342667609603789,0.0007214595548532543,tie_within_1_percent,
+cylinder-bands,,auc,higher,mean,0.8910572827385591,0.8928849099160382,-0.0018276271774790853,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",auc,higher,mean,0.8292159620312136,0.8262994700675518,0.002916491963661838,tie_within_1_percent,
+hepatitis,,auc,higher,mean,0.8772857142857142,0.8774623015873017,-0.00017658730158742753,tie_within_1_percent,
+telco-customer-churn,negligible natural missingness,auc,higher,mean,0.8280175114814291,0.8281901656184917,-0.00017265413706257782,tie_within_1_percent,
+adult,negligible natural missingness,auc,higher,median,0.9026133248041103,0.9026133248041103,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,auc,higher,median,0.9912221641075207,0.9909420869647827,0.0002800771427380333,tie_within_1_percent,
+credit-approval,negligible natural missingness,auc,higher,median,0.9349882205152321,0.9335702698558087,0.001417950659423406,tie_within_1_percent,
+cylinder-bands,,auc,higher,median,0.8910572827385591,0.8908713132197627,0.0001859695187964583,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",auc,higher,median,0.8292159620312136,0.8274820055904962,0.001733956440717388,tie_within_1_percent,
+hepatitis,,auc,higher,median,0.8772857142857142,0.8717242063492063,0.005561507936507892,tie_within_1_percent,
+telco-customer-churn,negligible natural missingness,auc,higher,median,0.8280175114814291,0.8282488900320358,-0.00023137855060673118,tie_within_1_percent,
+adult,negligible natural missingness,auc,higher,knn5,0.9026133248041103,0.9026133248041103,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,auc,higher,knn5,0.9912221641075207,0.9906621841830776,0.0005599799244431214,tie_within_1_percent,
+credit-approval,negligible natural missingness,auc,higher,knn5,0.9349882205152321,0.9352995559634869,-0.0003113354482547903,tie_within_1_percent,
+cylinder-bands,,auc,higher,knn5,0.8910572827385591,0.8821977110238759,0.008859571714683212,better,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",auc,higher,knn5,0.8292159620312136,0.8256439552760307,0.003572006755182877,tie_within_1_percent,
+hepatitis,,auc,higher,knn5,0.8772857142857142,0.8825357142857143,-0.005250000000000088,tie_within_1_percent,
+telco-customer-churn,negligible natural missingness,auc,higher,knn5,0.8280175114814291,0.8284439762886386,-0.0004264648072095367,tie_within_1_percent,
+adult,negligible natural missingness,auc,higher,iterative_single,0.9026133248041103,0.9026133248041103,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,auc,higher,iterative_single,0.9912221641075207,0.9908482384084786,0.00037392569904215467,tie_within_1_percent,
+credit-approval,negligible natural missingness,auc,higher,iterative_single,0.9349882205152321,0.9333927831181964,0.001595437397035715,tie_within_1_percent,
+cylinder-bands,,auc,higher,iterative_single,0.8910572827385591,0.8930729428197092,-0.0020156600811500613,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",auc,higher,iterative_single,0.8292159620312136,0.8254621476822734,0.0037538143489401765,tie_within_1_percent,
+hepatitis,,auc,higher,iterative_single,0.8772857142857142,0.8721349206349206,0.005150793650793628,tie_within_1_percent,
+telco-customer-churn,negligible natural missingness,auc,higher,iterative_single,0.8280175114814291,0.8284041032531066,-0.0003865917716775469,tie_within_1_percent,
+house_prices,,rmse,lower,mean,29719.753571056655,29743.31526102943,-23.56168997277564,tie_within_1_percent,
+house_prices,,rmse,lower,median,29719.753571056655,29834.2330125348,-114.47944147814633,tie_within_1_percent,
+house_prices,,rmse,lower,knn5,29719.753571056655,29675.900968284812,43.85260277184352,tie_within_1_percent,
+house_prices,,rmse,lower,iterative_single,29719.753571056655,29726.465596461687,-6.712025405031454,tie_within_1_percent,
+adult,negligible natural missingness,heldout_numeric_rmse,lower,mean,1.0216971141223399,1.0216971141223399,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,heldout_numeric_rmse,lower,mean,0.987180273986097,1.0139245972894975,-0.026744323303400486,better,
+credit-approval,negligible natural missingness,heldout_numeric_rmse,lower,mean,0.9374560496069754,0.9383084709717507,-0.0008524213647753687,tie_within_1_percent,
+cylinder-bands,,heldout_numeric_rmse,lower,mean,0.9308413186275556,0.9978524506830736,-0.06701113205551801,better,
+dermatology,negligible natural missingness,heldout_numeric_rmse,lower,mean,1.020833450071275,1.020833450071275,0.0,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",heldout_numeric_rmse,lower,mean,0.9319727453730061,0.9988968949738506,-0.06692414960084447,better,
+hepatitis,,heldout_numeric_rmse,lower,mean,0.9842971175939239,1.002660107233543,-0.01836298963961913,better,
+house_prices,,heldout_numeric_rmse,lower,mean,1.0449830710110213,1.0571471563086372,-0.012164085297615923,better,
+telco-customer-churn,negligible natural missingness,heldout_numeric_rmse,lower,mean,0.8530320369881351,1.0044568469149087,-0.15142480992677354,better,
+adult,negligible natural missingness,heldout_numeric_rmse,lower,median,1.0216971141223399,1.0299083857541513,-0.008211271631811456,tie_within_1_percent,
+breast-w,negligible natural missingness,heldout_numeric_rmse,lower,median,0.987180273986097,1.1518334778900818,-0.16465320390398486,better,
+credit-approval,negligible natural missingness,heldout_numeric_rmse,lower,median,0.9374560496069754,0.9839620012178039,-0.04650595161082849,better,
+cylinder-bands,,heldout_numeric_rmse,lower,median,0.9308413186275556,1.033278988594249,-0.10243766996669346,better,
+dermatology,negligible natural missingness,heldout_numeric_rmse,lower,median,1.020833450071275,1.0255366048459909,-0.004703154774715834,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",heldout_numeric_rmse,lower,median,0.9319727453730061,1.0216934828268558,-0.08972073745384967,better,
+hepatitis,,heldout_numeric_rmse,lower,median,0.9842971175939239,1.032836603770612,-0.04853948617668813,better,
+house_prices,,heldout_numeric_rmse,lower,median,1.0449830710110213,1.0878299743668765,-0.04284690335585517,better,
+telco-customer-churn,negligible natural missingness,heldout_numeric_rmse,lower,median,0.8530320369881351,1.041446180673243,-0.18841414368510778,better,
+adult,negligible natural missingness,heldout_numeric_rmse,lower,knn5,1.0216971141223399,1.0741915519484064,-0.05249443782606655,better,
+breast-w,negligible natural missingness,heldout_numeric_rmse,lower,knn5,0.987180273986097,0.6706867554759426,0.3164935185101544,worse,
+credit-approval,negligible natural missingness,heldout_numeric_rmse,lower,knn5,0.9374560496069754,0.9315635792740081,0.005892470332967248,tie_within_1_percent,
+cylinder-bands,,heldout_numeric_rmse,lower,knn5,0.9308413186275556,0.970653549251616,-0.03981223062406036,better,
+dermatology,negligible natural missingness,heldout_numeric_rmse,lower,knn5,1.020833450071275,1.020833450071275,0.0,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",heldout_numeric_rmse,lower,knn5,0.9319727453730061,0.9489104083097667,-0.016937662936760578,better,
+hepatitis,,heldout_numeric_rmse,lower,knn5,0.9842971175939239,1.027000829995999,-0.042703712402075045,better,
+house_prices,,heldout_numeric_rmse,lower,knn5,1.0449830710110213,0.8866126181913708,0.15837045281965045,worse,
+telco-customer-churn,negligible natural missingness,heldout_numeric_rmse,lower,knn5,0.8530320369881351,0.36328627993201373,0.4897457570561214,worse,
+adult,negligible natural missingness,heldout_numeric_rmse,lower,iterative_single,1.0216971141223399,1.0216971141223399,0.0,tie_within_1_percent,
+breast-w,negligible natural missingness,heldout_numeric_rmse,lower,iterative_single,0.987180273986097,0.9793128628174831,0.007867411168613891,tie_within_1_percent,
+credit-approval,negligible natural missingness,heldout_numeric_rmse,lower,iterative_single,0.9374560496069754,0.9208870501604349,0.016568999446540444,worse,
+cylinder-bands,,heldout_numeric_rmse,lower,iterative_single,0.9308413186275556,0.8917710611055026,0.039070257522052954,worse,
+dermatology,negligible natural missingness,heldout_numeric_rmse,lower,iterative_single,1.020833450071275,1.020833450071275,0.0,tie_within_1_percent,
+diabetes,"sentinel-coded missingness (zeros treated as missing), not native NaN",heldout_numeric_rmse,lower,iterative_single,0.9319727453730061,0.9218880413157845,0.010084704057221616,worse,
+hepatitis,,heldout_numeric_rmse,lower,iterative_single,0.9842971175939239,0.9416470090426239,0.042650108551300026,worse,
+house_prices,,heldout_numeric_rmse,lower,iterative_single,1.0449830710110213,1.0416221264451329,0.003360944565888424,tie_within_1_percent,
+telco-customer-churn,negligible natural missingness,heldout_numeric_rmse,lower,iterative_single,0.8530320369881351,0.855462512803987,-0.0024304758158518736,tie_within_1_percent,
+adult,negligible natural missingness,heldout_categorical_accuracy,higher,mean,0.5616782285439934,0.5616782285439934,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_accuracy,higher,mean,0.6164793004217776,0.6164793004217776,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_accuracy,higher,mean,0.6673096069364938,0.6673096069364938,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_accuracy,higher,mean,0.6870010632929693,0.6870010632929693,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_accuracy,higher,mean,0.7181557189109286,0.7181557189109286,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_accuracy,higher,mean,0.728284482317591,0.728284482317591,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_accuracy,higher,mean,0.506057616293041,0.506057616293041,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+adult,negligible natural missingness,heldout_categorical_accuracy,higher,median,0.5616782285439934,0.5616782285439934,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_accuracy,higher,median,0.6164793004217776,0.6164793004217776,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_accuracy,higher,median,0.6673096069364938,0.6673096069364938,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_accuracy,higher,median,0.6870010632929693,0.6870010632929693,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_accuracy,higher,median,0.7181557189109286,0.7181557189109286,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_accuracy,higher,median,0.728284482317591,0.728284482317591,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_accuracy,higher,median,0.506057616293041,0.506057616293041,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+adult,negligible natural missingness,heldout_categorical_accuracy,higher,knn5,0.5616782285439934,0.5616782285439934,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_accuracy,higher,knn5,0.6164793004217776,0.6164793004217776,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_accuracy,higher,knn5,0.6673096069364938,0.6673096069364938,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_accuracy,higher,knn5,0.6870010632929693,0.6870010632929693,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_accuracy,higher,knn5,0.7181557189109286,0.7181557189109286,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_accuracy,higher,knn5,0.728284482317591,0.728284482317591,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_accuracy,higher,knn5,0.506057616293041,0.506057616293041,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+adult,negligible natural missingness,heldout_categorical_accuracy,higher,iterative_single,0.5616782285439934,0.5616782285439934,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_accuracy,higher,iterative_single,0.6164793004217776,0.6164793004217776,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_accuracy,higher,iterative_single,0.6673096069364938,0.6673096069364938,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_accuracy,higher,iterative_single,0.6870010632929693,0.6870010632929693,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_accuracy,higher,iterative_single,0.7181557189109286,0.7181557189109286,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_accuracy,higher,iterative_single,0.728284482317591,0.728284482317591,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_accuracy,higher,iterative_single,0.506057616293041,0.506057616293041,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+adult,negligible natural missingness,heldout_categorical_error_rate,lower,mean,0.43832177145600654,0.43832177145600654,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_error_rate,lower,mean,0.38352069957822243,0.38352069957822243,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_error_rate,lower,mean,0.33269039306350623,0.33269039306350623,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_error_rate,lower,mean,0.31299893670703066,0.31299893670703066,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_error_rate,lower,mean,0.2818442810890714,0.2818442810890714,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_error_rate,lower,mean,0.271715517682409,0.271715517682409,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_error_rate,lower,mean,0.493942383706959,0.493942383706959,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+adult,negligible natural missingness,heldout_categorical_error_rate,lower,median,0.43832177145600654,0.43832177145600654,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_error_rate,lower,median,0.38352069957822243,0.38352069957822243,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_error_rate,lower,median,0.33269039306350623,0.33269039306350623,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_error_rate,lower,median,0.31299893670703066,0.31299893670703066,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_error_rate,lower,median,0.2818442810890714,0.2818442810890714,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_error_rate,lower,median,0.271715517682409,0.271715517682409,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_error_rate,lower,median,0.493942383706959,0.493942383706959,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+adult,negligible natural missingness,heldout_categorical_error_rate,lower,knn5,0.43832177145600654,0.43832177145600654,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_error_rate,lower,knn5,0.38352069957822243,0.38352069957822243,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_error_rate,lower,knn5,0.33269039306350623,0.33269039306350623,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_error_rate,lower,knn5,0.31299893670703066,0.31299893670703066,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_error_rate,lower,knn5,0.2818442810890714,0.2818442810890714,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_error_rate,lower,knn5,0.271715517682409,0.271715517682409,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_error_rate,lower,knn5,0.493942383706959,0.493942383706959,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+adult,negligible natural missingness,heldout_categorical_error_rate,lower,iterative_single,0.43832177145600654,0.43832177145600654,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+credit-approval,negligible natural missingness,heldout_categorical_error_rate,lower,iterative_single,0.38352069957822243,0.38352069957822243,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+cylinder-bands,,heldout_categorical_error_rate,lower,iterative_single,0.33269039306350623,0.33269039306350623,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+dermatology,negligible natural missingness,heldout_categorical_error_rate,lower,iterative_single,0.31299893670703066,0.31299893670703066,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+hepatitis,,heldout_categorical_error_rate,lower,iterative_single,0.2818442810890714,0.2818442810890714,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+house_prices,,heldout_categorical_error_rate,lower,iterative_single,0.271715517682409,0.271715517682409,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+telco-customer-churn,negligible natural missingness,heldout_categorical_error_rate,lower,iterative_single,0.493942383706959,0.493942383706959,0.0,tie_within_1_percent,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims

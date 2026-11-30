@@ -1,0 +1,160 @@
+{
+  "batch_wall_runtime_seconds": 2589.9704390420084,
+  "dataset_batches": [
+    {
+      "datasets": [
+        "heart-statlog",
+        "breast-w",
+        "hepatitis",
+        "cylinder-bands",
+        "credit-approval",
+        "credit-g"
+      ],
+      "directory": "batch_01_numeric_mixed",
+      "repeats": 1,
+      "runtime_seconds": 440.6707067080024
+    },
+    {
+      "datasets": [
+        "adult",
+        "bank-marketing",
+        "wine-quality-red",
+        "diabetes",
+        "telco-customer-churn",
+        "pc1",
+        "dermatology"
+      ],
+      "directory": "batch_02_larger_numeric_mixed",
+      "repeats": 1,
+      "runtime_seconds": 2128.433844459003
+    },
+    {
+      "datasets": [
+        "mushroom",
+        "soybean"
+      ],
+      "directory": "batch_03_categorical_v2",
+      "repeats": 1,
+      "runtime_seconds": 20.865887875002954
+    }
+  ],
+  "datasets_requested": [
+    "adult",
+    "heart-statlog",
+    "breast-w",
+    "hepatitis",
+    "cylinder-bands",
+    "soybean",
+    "credit-approval",
+    "dermatology",
+    "mushroom",
+    "credit-g",
+    "bank-marketing",
+    "wine-quality-red",
+    "diabetes",
+    "telco-customer-churn",
+    "pc1"
+  ],
+  "environment": {
+    "hardware": {
+      "logical_cpu_count": 8,
+      "machine": "arm64",
+      "memory_bytes": 8589934592,
+      "platform": "macOS-26.7.2-arm64-arm-64bit",
+      "processor": "arm"
+    },
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.9",
+    "scikit-learn": "1.5.1",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.2"
+  },
+  "max_rows": 5000,
+  "mechanisms": [
+    "MCAR",
+    "MAR",
+    "MNAR",
+    "MNAR_HIGH_VALUE",
+    "MNAR_LOW_VALUE",
+    "MNAR_CENTRAL_VALUE",
+    "MNAR_LOGISTIC"
+  ],
+  "methods": [
+    "mean",
+    "median",
+    "knn5",
+    "iterative_single",
+    "nfcp_mi",
+    "mice_proper_bootstrap",
+    "missforest"
+  ],
+  "missforest": {
+    "categorical_and_binary": "RandomForestClassifier",
+    "categorical_feature_encoding": "one-hot predictors; observed labels for target",
+    "initialization": "mean/mode from observed training values",
+    "max_iter": 3,
+    "n_estimators": 20,
+    "numeric": "RandomForestRegressor",
+    "seed_stream": "SeedSequence(seed, iteration, feature_position, 97)",
+    "tolerance": 0.001
+  },
+  "missingness_rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "nfcp_mi": {
+    "estimator": "BayesianRidge",
+    "feature_scope": "continuous/integer numeric only",
+    "imputation_order": "random",
+    "m": 20,
+    "max_iter": 20,
+    "sample_posterior": true
+  },
+  "phase": "Phase 4 Part 2",
+  "preserved_interrupted_attempt": {
+    "directory": "phase4_part2_full_20261105T080000Z/batch_01_numeric_mixed",
+    "not_included_in_aggregate": true,
+    "reason": "Stopped after the first dataset when the omitted repeat override caused the 3-repeat default to take 1085 seconds for Heart Statlog."
+  },
+  "proper_mice": {
+    "aggregation": "mean completed values; no Rubin pooling",
+    "bootstrap_rows": true,
+    "estimator": "BayesianRidge",
+    "implementation": "experiments/rubin_study/imputers.py::impute_m_datasets",
+    "imputation_order": "random",
+    "m": 5,
+    "max_iter": 20,
+    "sample_posterior": true,
+    "seed_schedule": "bootstrap seed = seed + 100 + draw; imputer seed = seed + 200 + draw"
+  },
+  "protocol": "synthetic ground-truth masking (Protocol A only)",
+  "protocol_b": "not rerun; historical Part 1 natural-missingness results remain unchanged",
+  "registered_dataset_count": 15,
+  "repeats": 1,
+  "result_files": [
+    "experiment_results.csv",
+    "dataset_summary.csv",
+    "scenario_summary.csv",
+    "experiment_failures.csv",
+    "dataset_method_summary.csv",
+    "aggregate_method_summary.csv",
+    "mechanism_rate_summary.csv",
+    "paired_nfcp_numeric_comparisons.csv",
+    "paired_nfcp_comparison_summary.csv",
+    "validation.json",
+    "reproducibility_check.json",
+    "analysis.md"
+  ],
+  "run_status": "completed_with_documented_exclusions",
+  "seed": 42,
+  "sum_dataset_runtime_seconds": 2589.373121665987,
+  "superseded_categorical_batch": {
+    "directory": "batch_03_categorical",
+    "reason": "The earlier run did not emit per-scenario exclusion rows for the ineligible Soybean dataset.",
+    "superseded_by": "batch_03_categorical_v2"
+  }
+}

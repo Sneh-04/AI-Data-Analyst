@@ -1,0 +1,95 @@
+{
+  "total_wall_seconds": 0.07826504200056661,
+  "datasets": [
+    {
+      "dataset": "adult",
+      "total_wall_seconds": 1.4541999917128123e-05,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "heart-statlog",
+      "total_wall_seconds": 9.749999662744813e-06,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "breast-w",
+      "total_wall_seconds": 9.583000064594671e-06,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "hepatitis",
+      "total_wall_seconds": 9.666999176261015e-06,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "cylinder-bands",
+      "total_wall_seconds": 1.462500040361192e-05,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "soybean",
+      "total_wall_seconds": 8.208000508602709e-06,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "credit-approval",
+      "total_wall_seconds": 9.334000424132682e-06,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "dermatology",
+      "total_wall_seconds": 1.2208998668938875e-05,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "mushroom",
+      "total_wall_seconds": 9.16700082598254e-06,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "credit-g",
+      "total_wall_seconds": 1.1583000741666183e-05,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "bank-marketing",
+      "total_wall_seconds": 9.707999197416939e-06,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "wine-quality-red",
+      "total_wall_seconds": 1.608300044608768e-05,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "diabetes",
+      "total_wall_seconds": 1.3708999176742509e-05,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "total_wall_seconds": 1.4624998584622517e-05,
+      "protocols": [],
+      "failed": true
+    },
+    {
+      "dataset": "pc1",
+      "total_wall_seconds": 1.3916998796048574e-05,
+      "protocols": [],
+      "failed": true
+    }
+  ]
+}

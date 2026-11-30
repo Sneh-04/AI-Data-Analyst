@@ -1,0 +1,16 @@
+{
+  "dataset": "pc1",
+  "protocol": "A",
+  "mechanism": "MCAR",
+  "mask_rate": 0.1,
+  "seed": 42,
+  "repeated_rows": 5,
+  "same_mask_seed_and_metrics": true,
+  "max_metric_abs_differences": {
+    "numeric_rmse": 2.220446049250313e-16,
+    "realized_mask_rate": 8.326672684688674e-17,
+    "n_artificially_masked": 0.0,
+    "n_maskable_values": 0.0
+  },
+  "repeat_wall_seconds": 0.18254858300042542
+}

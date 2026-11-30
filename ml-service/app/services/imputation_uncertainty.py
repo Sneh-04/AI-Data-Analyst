@@ -45,7 +45,11 @@ def pool_rubins_rules(
     Returns ``confidence_interval=None`` when Barnard-Rubin degrees of freedom
     are zero, as can occur when between-imputation variance is positive but
     within-imputation variance is zero; a finite t interval is not supported
-    in that case.
+    in that case. ``missing_information_fraction`` and ``lambda_fraction`` are
+    Rubin's lambda, ``(1 + 1/m) * B / T``; ``finite_df_adjusted_fmi`` is the
+    distinct Barnard-Rubin finite-degrees-of-freedom adjusted FMI. When both
+    variance components are zero, production treats relative increase in
+    variance as undefined and returns ``None``.
     """
     q_values = np.asarray(estimates, dtype=float)
     u_values = np.asarray(within_variances, dtype=float)

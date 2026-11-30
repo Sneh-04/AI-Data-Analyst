@@ -1,0 +1,13 @@
+metric,dataset,mechanism,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+numeric_rmse,pc1,MAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,pc1,MAR,median,-0.10999040509850216,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,pc1,MAR,knn5,0.8883468646191715,0,36,2.9103830456733704e-11,3.4924596548080444e-10,False
+numeric_rmse,pc1,MAR,iterative_single,0.0,0,36,1.0,1.0,False
+numeric_rmse,pc1,MCAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,pc1,MCAR,median,-0.03915805323685426,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,pc1,MCAR,knn5,0.37089806415947346,0,36,2.9103830456733704e-11,3.4924596548080444e-10,False
+numeric_rmse,pc1,MCAR,iterative_single,0.0,0,36,1.0,1.0,False
+numeric_rmse,pc1,MNAR,mean,0.0,0,36,1.0,1.0,False
+numeric_rmse,pc1,MNAR,median,-0.14715235724852474,36,36,2.9103830456733704e-11,3.4924596548080444e-10,True
+numeric_rmse,pc1,MNAR,knn5,0.6245605717116058,0,36,2.9103830456733704e-11,3.4924596548080444e-10,False
+numeric_rmse,pc1,MNAR,iterative_single,0.0,0,36,1.0,1.0,False

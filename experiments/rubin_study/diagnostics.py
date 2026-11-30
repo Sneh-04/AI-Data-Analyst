@@ -79,7 +79,10 @@ def variance_decomposition(
 
     `fraction_of_missing_information` reports the Rubin lambda fraction.
     `finite_df_adjusted_fmi` reports the finite-df-adjusted FMI gamma when a
-    complete-data degrees-of-freedom value is supplied.
+    complete-data degrees-of-freedom value is supplied. When both variance
+    components are zero, this experiment reports relative increase in variance
+    as ``0.0`` with status ``defined_zero_variance``; production instead reports
+    that ratio as undefined (``None``). The variance formulas are unchanged.
     """
     if (
         isinstance(imputations, bool)

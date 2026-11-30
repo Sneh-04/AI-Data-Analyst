@@ -1,0 +1,25 @@
+{
+  "dataset": "soybean",
+  "source": "OpenML:soybean",
+  "status": "failed",
+  "exception_type": "KeyError",
+  "reason": "\"['mice_multiple_NEW'] not in index\"",
+  "elapsed_seconds": 16.930604250001124,
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 44, in <module>\n  File \"/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py\", line 1187, in run\n    protocol_b_significance = _significance_b(b_frame)\n                              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/run_real_datasets.py\", line 853, in _significance_b\n    pairs = block[[\"mice_multiple_NEW\", other]].dropna()\n            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/site-packages/pandas/core/frame.py\", line 4108, in __getitem__\n    indexer = self.columns._get_indexer_strict(key, \"columns\")[1]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/site-packages/pandas/core/indexes/base.py\", line 6200, in _get_indexer_strict\n    self._raise_if_missing(keyarr, indexer, axis_name)\n  File \"/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/site-packages/pandas/core/indexes/base.py\", line 6252, in _raise_if_missing\n    raise KeyError(f\"{not_found} not in index\")\nKeyError: \"['mice_multiple_NEW'] not in index\"\n",
+  "protocol_timings": [
+    {
+      "dataset": "soybean",
+      "protocol": "A",
+      "elapsed_seconds": 0.001665584000875242,
+      "result_rows": 0,
+      "skip_reason": "Protocol A skipped: only 1 naturally complete feature columns."
+    },
+    {
+      "dataset": "soybean",
+      "protocol": "B",
+      "elapsed_seconds": 16.90146949999871,
+      "result_rows": 240,
+      "skip_reason": null
+    }
+  ]
+}

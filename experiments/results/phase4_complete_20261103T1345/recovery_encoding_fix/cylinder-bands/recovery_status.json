@@ -1,0 +1,24 @@
+{
+  "dataset": "cylinder-bands",
+  "status": "completed",
+  "elapsed_seconds": 42.016087165999124,
+  "protocol_a_status": "completed",
+  "protocol_a_failure_count": 0,
+  "protocol_a_nfcp_status": "evaluated_numeric_subset",
+  "protocol_b_status": "completed",
+  "protocol_a_rows": 540,
+  "protocol_b_rows": 300,
+  "protocol_timings": [
+    {
+      "protocol": "A",
+      "seconds": 3.875238792001255,
+      "rows": 540,
+      "skip_reason": null
+    },
+    {
+      "protocol": "B",
+      "seconds": 37.99487387499903,
+      "rows": 300
+    }
+  ]
+}

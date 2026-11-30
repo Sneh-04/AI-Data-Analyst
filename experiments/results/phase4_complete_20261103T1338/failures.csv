@@ -1,0 +1,106 @@
+dataset,source,status,exception_type,reason,elapsed_seconds,traceback,protocol_timings
+adult,OpenML:adult,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/adult/execution.log',1.4541999917128123e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/adult/execution.log'
+",[]
+heart-statlog,OpenML:heart-statlog,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/heart-statlog/execution.log',9.749999662744813e-06,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/heart-statlog/execution.log'
+",[]
+breast-w,OpenML:breast-w,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/breast-w/execution.log',9.583000064594671e-06,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/breast-w/execution.log'
+",[]
+hepatitis,OpenML:hepatitis,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/hepatitis/execution.log',9.666999176261015e-06,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/hepatitis/execution.log'
+",[]
+cylinder-bands,OpenML:cylinder-bands,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/cylinder-bands/execution.log',1.462500040361192e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/cylinder-bands/execution.log'
+",[]
+soybean,OpenML:soybean,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/soybean/execution.log',8.208000508602709e-06,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/soybean/execution.log'
+",[]
+credit-approval,OpenML:credit-approval,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/credit-approval/execution.log',9.334000424132682e-06,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/credit-approval/execution.log'
+",[]
+dermatology,OpenML:dermatology,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/dermatology/execution.log',1.2208998668938875e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/dermatology/execution.log'
+",[]
+mushroom,OpenML:mushroom,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/mushroom/execution.log',9.16700082598254e-06,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/mushroom/execution.log'
+",[]
+credit-g,OpenML:credit-g,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/credit-g/execution.log',1.1583000741666183e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/credit-g/execution.log'
+",[]
+bank-marketing,OpenML:bank-marketing,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/bank-marketing/execution.log',9.707999197416939e-06,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/bank-marketing/execution.log'
+",[]
+wine-quality-red,OpenML:wine-quality-red,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/wine-quality-red/execution.log',1.608300044608768e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/wine-quality-red/execution.log'
+",[]
+diabetes,OpenML:diabetes,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/diabetes/execution.log',1.3708999176742509e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/diabetes/execution.log'
+",[]
+telco-customer-churn,OpenML:telco-customer-churn,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/telco-customer-churn/execution.log',1.4624998584622517e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/telco-customer-churn/execution.log'
+",[]
+pc1,OpenML:pc1,failed,FileNotFoundError,[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/pc1/execution.log',1.3916998796048574e-05,"Traceback (most recent call last):
+  File ""<stdin>"", line 66, in <module>
+  File ""/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py"", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/pc1/execution.log'
+",[]

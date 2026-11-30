@@ -12,8 +12,6 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from sklearn.experimental import enable_iterative_imputer as _enable_iterative_imputer  # noqa: F401
-from sklearn.impute import IterativeImputer
-from sklearn.linear_model import BayesianRidge
 
 from datasets.registry import CACHE_DIR, DATASETS, fetch_dataset
 from run_real_datasets import (
@@ -28,6 +26,7 @@ from run_real_datasets import (
     make_mask,
     EncodedFrame,
 )
+from app.services.imputation_config import make_nfcp_imputer
 
 
 RATE = 0.20
@@ -100,11 +99,9 @@ def _seed_for(name: str, trial: int, seed: int) -> int:
 def _iterative_single(
     masked: np.ndarray, seed: int, sample_posterior: bool
 ) -> tuple[np.ndarray, None]:
-    imputer = IterativeImputer(
-        estimator=BayesianRidge(),
+    imputer = make_nfcp_imputer(
+        seed,
         sample_posterior=sample_posterior,
-        max_iter=10,
-        random_state=seed,
         skip_complete=True,
         keep_empty_features=True,
     )
@@ -115,7 +112,12 @@ def _variant_estimate(
     variant: str, masked: np.ndarray, seed: int
 ) -> tuple[np.ndarray, np.ndarray | None]:
     if variant == "project_m5":
-        estimate, uncertainty = _project_mice_complete(masked, seed)
+        _, estimate, uncertainty = _project_mice_train_test(
+            masked, masked, seed, n_imputations=5
+        )
+        observed = np.isfinite(masked)
+        estimate[observed] = masked[observed]
+        uncertainty[observed] = np.nan
         return estimate, uncertainty
     if variant in {"project_m20", "project_m50"}:
         count = int(variant.removeprefix("project_m"))
@@ -170,11 +172,9 @@ def _project_multiple_no_bounds(
 ) -> tuple[np.ndarray, np.ndarray]:
     draws = []
     for draw in range(n_imputations):
-        imputer = IterativeImputer(
-            estimator=BayesianRidge(),
+        imputer = make_nfcp_imputer(
+            seed + draw,
             sample_posterior=True,
-            max_iter=10,
-            random_state=seed + draw,
             skip_complete=True,
             keep_empty_features=True,
         )
@@ -208,11 +208,9 @@ def _iterative_estimate(
         mins[constant] -= 1e-8
         maxs[constant] += 1e-8
         options = {"min_value": mins, "max_value": maxs}
-    imputer = IterativeImputer(
-        estimator=BayesianRidge(),
+    imputer = make_nfcp_imputer(
+        seed,
         sample_posterior=sample_posterior,
-        max_iter=10,
-        random_state=seed,
         skip_complete=True,
         keep_empty_features=True,
         **options,

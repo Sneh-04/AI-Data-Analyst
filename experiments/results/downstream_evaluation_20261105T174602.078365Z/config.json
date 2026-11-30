@@ -1,0 +1,17 @@
+{
+  "datasets": [
+    "breast-w",
+    "heart-statlog"
+  ],
+  "mechanisms": [
+    "MCAR"
+  ],
+  "pilot": true,
+  "rates": [
+    0.1
+  ],
+  "seeds": [
+    1
+  ],
+  "task_filter": "classification"
+}

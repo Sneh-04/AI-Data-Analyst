@@ -1,0 +1,9 @@
+{
+  "completed_at_utc": "2026-11-14T18:10:40.820979+00:00",
+  "completed_rows": 14976,
+  "failed_rows": 0,
+  "planned_conditions": 936,
+  "planned_variant_arms": 6552,
+  "result_rows": 14976,
+  "status": "completed_with_failures"
+}

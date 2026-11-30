@@ -1,0 +1,12 @@
+{
+  "checkpointed_conditions": 936,
+  "completed_at_utc": "2026-11-14T11:42:06.643188+00:00",
+  "completed_result_rows": 14976,
+  "dataset_failures": {},
+  "failed_result_rows": 0,
+  "planned_conditions": 936,
+  "planned_result_keys": 14976,
+  "process_peak_rss_bytes": 1005027328,
+  "runtime_seconds": 22191.401673292,
+  "status": "completed"
+}

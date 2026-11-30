@@ -22,6 +22,7 @@ public class UploadExceptionHandler {
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<Map<String, String>> handleMaxUploadSizeExceeded(MaxUploadSizeExceededException exception) {
         return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
-                .body(Map.of("message", "File exceeds the maximum upload size of " + maxUploadSize + "."));
+                .body(Map.of("message", "Upload exceeds the configured multipart size limit. Maximum file size: "
+                        + maxUploadSize + "."));
     }
 }

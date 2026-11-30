@@ -12,13 +12,29 @@ from pydantic import BaseModel, Field, field_validator
 from scipy.stats import t
 
 from app.services.imputation_uncertainty import pool_rubins_rules
+from app.services.imputation_config import NFCP_DEFAULT_IMPUTATIONS, NFCP_MAX_ITER
+from app.services.imputation_diagnostics import observed_vs_imputed_diagnostics
+from app.services.imputation_stability import (
+    DEFAULT_STABILITY_M_VALUES,
+    MAX_STABILITY_IMPUTATIONS,
+    calculate_m_stability_diagnostics,
+    unavailable_m_stability_diagnostics,
+)
+from app.services.imputation_validation import (
+    normalize_domain_constraints,
+    resolve_identifier_columns,
+    validate_dataframe_schema,
+    validate_record_schema,
+)
 from app.services.multiple_imputation import (
     ImputationMethod,
     analyze_completed_data,
     apply_mnar_delta,
     impute_m_datasets,
     median_fill_numeric,
+    summarize_convergence_diagnostics,
 )
+from app.models.schemas import NumericDomainConstraint
 
 router = APIRouter()
 MAX_ROWS = 20_000
@@ -30,8 +46,11 @@ class PooledInferenceRequest(BaseModel):
     estimand: Literal["mean", "ols_slope"]
     predictor_column: str | None = None
     method: ImputationMethod = "proper"
-    m: int = Field(default=20, ge=2, le=50, strict=True)
+    m: int = Field(default=NFCP_DEFAULT_IMPUTATIONS, ge=2, le=50, strict=True)
     seed: int = 42
+    domain_constraints: dict[str, NumericDomainConstraint] | None = None
+    identifier_columns: list[str] | None = None
+    include_stability_diagnostics: bool = False
     deltas: list[float] = Field(
         default_factory=lambda: [0.0], min_length=1, max_length=11
     )
@@ -89,6 +108,10 @@ def pooled_inference(payload: PooledInferenceRequest):
         )
     if not payload.records:
         raise HTTPException(status_code=422, detail="records must not be empty")
+    try:
+        validate_record_schema(payload.records)
+    except ValueError as exception:
+        raise HTTPException(status_code=422, detail=str(exception)) from exception
 
     frame = pd.DataFrame(payload.records)
     if payload.target_column not in frame.columns:
@@ -99,6 +122,58 @@ def pooled_inference(payload: PooledInferenceRequest):
     if payload.estimand == "ols_slope":
         assert payload.predictor_column is not None
         frame[payload.predictor_column] = _number_column(frame, payload.predictor_column)
+    try:
+        validate_dataframe_schema(frame)
+    except (TypeError, ValueError) as exception:
+        raise HTTPException(status_code=422, detail=str(exception)) from exception
+    try:
+        normalized_constraints = normalize_domain_constraints(
+            frame,
+            None
+            if payload.domain_constraints is None
+            else {
+                column: constraint.model_dump()
+                for column, constraint in payload.domain_constraints.items()
+            },
+        )
+    except ValueError as exception:
+        raise HTTPException(status_code=422, detail=str(exception)) from exception
+    try:
+        id_columns = resolve_identifier_columns(
+            list(frame.columns), payload.identifier_columns
+        )
+    except ValueError as exception:
+        raise HTTPException(status_code=422, detail=str(exception)) from exception
+    all_missing_columns = frame.columns[frame.isna().all()].tolist()
+    if all_missing_columns:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "all-missing columns cannot be imputed reliably: "
+                + ", ".join(all_missing_columns)
+            ),
+        )
+    unsupported_missing = [
+        column
+        for column in frame.columns
+        if column not in id_columns
+        and frame[column].isna().any()
+        and not pd.api.types.is_numeric_dtype(frame[column].dtype)
+    ]
+    if unsupported_missing:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "missing values in non-numeric columns are unsupported by numeric inference: "
+                + ", ".join(unsupported_missing)
+            ),
+        )
+    for column in id_columns:
+        if frame[column].isna().any():
+            raise HTTPException(
+                status_code=422,
+                detail=f"Identifier column {column!r} contains missing values; repair identifiers before inference",
+            )
 
     subsampled = len(frame) > MAX_ROWS
     if subsampled:
@@ -124,13 +199,26 @@ def pooled_inference(payload: PooledInferenceRequest):
             )
     else:
         predictor = None
+    if target in id_columns or (predictor is not None and predictor in id_columns):
+        raise HTTPException(
+            status_code=422,
+            detail="identifier columns cannot be used as inferential variables",
+        )
 
     missing_fraction = float(frame[target].isna().mean())
-    target_missing = frame[target].isna().any()
     analysis_columns = list(dict.fromkeys([target] + ([predictor] if predictor else [])))
+    analysis_missing = frame[analysis_columns].isna().to_numpy().any()
+    diagnostic_columns = [
+        column
+        for column in frame.select_dtypes(include=[np.number]).columns
+        if column not in id_columns
+    ]
+    numeric_features_missing = frame[diagnostic_columns].isna().to_numpy().any()
     complete_data: list[pd.DataFrame] = []
+    diagnostic_datasets: list[pd.DataFrame] = []
+    imputation_diagnostics: list[dict[str, object]] = []
     method_note: str
-    if target_missing:
+    if analysis_missing:
         try:
             complete_data = impute_m_datasets(
                 frame,
@@ -138,7 +226,11 @@ def pooled_inference(payload: PooledInferenceRequest):
                 m=payload.m,
                 seed=payload.seed,
                 method=payload.method,
+                domain_constraints=normalized_constraints,
+                identifier_columns=payload.identifier_columns,
+                diagnostics=imputation_diagnostics,
             )
+            diagnostic_datasets = complete_data
             if predictor and any(predictor not in item.columns for item in complete_data):
                 raise ValueError("predictor was removed as a constant column")
         except ValueError as exception:
@@ -155,9 +247,38 @@ def pooled_inference(payload: PooledInferenceRequest):
             complete_data = [median_fill_numeric(frame, analysis_columns)]
         except ValueError as exception:
             raise HTTPException(status_code=422, detail=str(exception)) from exception
+        if numeric_features_missing:
+            try:
+                diagnostic_datasets = impute_m_datasets(
+                    frame,
+                    target=target,
+                    m=payload.m,
+                    seed=payload.seed,
+                    method=payload.method,
+                    domain_constraints=normalized_constraints,
+                    identifier_columns=payload.identifier_columns,
+                    diagnostics=imputation_diagnostics,
+                )
+            except ValueError as exception:
+                raise HTTPException(status_code=422, detail=str(exception)) from exception
         method_note = (
-            "The target has no missing values; returned complete-data intervals "
+            "All analysis variables are complete; returned complete-data intervals "
             "without multiple-imputation pooling."
+        )
+        if numeric_features_missing:
+            method_note += (
+                " Incomplete non-analysis numeric features were imputed only for "
+                "descriptive diagnostics; they were not used for pooled inference."
+            )
+    convergence_diagnostics = summarize_convergence_diagnostics(
+        imputation_diagnostics,
+        requested_imputations=payload.m,
+        configured_max_iterations=NFCP_MAX_ITER,
+    )
+    if not analysis_missing:
+        convergence_diagnostics["reason"] = (
+            "No iterative imputation was required because the analysis variables "
+            "were complete."
         )
     method_note += " Delta values are in observed target standard-deviation units."
 
@@ -171,6 +292,40 @@ def pooled_inference(payload: PooledInferenceRequest):
     }
 
     warnings = ["Missingness mechanism (MCAR/MAR/MNAR) cannot be determined from the data alone"]
+    if imputation_diagnostics:
+        warnings.append(
+            "IterativeImputer iteration metadata does not establish statistical "
+            "convergence of the multiple-imputation chains."
+        )
+        if convergence_diagnostics["status"] == "iteration_limit_reached":
+            warnings.append(
+                "All imputation draws reached the configured iteration limit; "
+                "this is not evidence that the imputation chains converged."
+            )
+        elif convergence_diagnostics["status"] == "convergence_could_not_be_established":
+            warnings.append(
+                "One or more imputation draws emitted a convergence warning."
+            )
+    if normalized_constraints:
+        warnings.append(
+            "Explicit numeric domain constraints were enforced during imputation."
+        )
+    unsupported_columns = [
+        column
+        for column in frame.columns
+        if column not in id_columns
+        and column not in frame.select_dtypes(include=[np.number]).columns
+    ]
+    if id_columns:
+        warnings.append(
+            "Identifier columns were preserved but excluded from imputation predictors: "
+            + ", ".join(sorted(id_columns))
+        )
+    if unsupported_columns:
+        warnings.append(
+            "Non-numeric columns were preserved but excluded from numeric imputation: "
+            + ", ".join(unsupported_columns)
+        )
     if missing_fraction >= 0.30:
         warnings.append(
             "Interval coverage may be degraded at high missing rates in our simulations"
@@ -182,12 +337,13 @@ def pooled_inference(payload: PooledInferenceRequest):
 
     observed_sd = float(observed.std(ddof=1))
     results = []
+    descriptive_diagnostic_scenarios = []
     for delta in payload.deltas:
         adjusted_datasets = [
             apply_mnar_delta(item, frame, target, delta, observed_sd)
             for item in complete_data
         ]
-        if not target_missing:
+        if not analysis_missing:
             result = _complete_interval(
                 adjusted_datasets[0], target, payload.estimand, predictor
             )
@@ -214,8 +370,24 @@ def pooled_inference(payload: PooledInferenceRequest):
                 "lambda": pooled.missing_information_fraction,
             }
         results.append({"delta": delta, **result})
+        diagnostic_adjusted_datasets = (
+            adjusted_datasets
+            if diagnostic_datasets is complete_data
+            else [
+                apply_mnar_delta(item, frame, target, delta, observed_sd)
+                for item in diagnostic_datasets
+            ]
+        )
+        descriptive_diagnostic_scenarios.append({
+            "delta": delta,
+            **observed_vs_imputed_diagnostics(
+                frame,
+                diagnostic_adjusted_datasets,
+                columns=diagnostic_columns,
+            ),
+        })
 
-    return {
+    response = {
         "results": results,
         "naive_single_imputation": naive_interval,
         "missing_fraction": missing_fraction,
@@ -223,4 +395,84 @@ def pooled_inference(payload: PooledInferenceRequest):
         "subsampled": subsampled,
         "warnings": warnings,
         "method_note": method_note,
+        "convergence_diagnostics": convergence_diagnostics,
+        "observed_vs_imputed_descriptive_diagnostics": {
+            "diagnostic_scope": "real_data_descriptive_only",
+            "draw_aggregation": (
+                "Imputed values at originally missing positions are concatenated "
+                "descriptively across completed datasets. These repeated draws are "
+                "not independent observations for inferential statistics."
+            ),
+            "interpretation": (
+                "Similarity between observed and imputed distributions is descriptive "
+                "and does not prove imputation accuracy or correctness."
+            ),
+            "delta_scenarios": descriptive_diagnostic_scenarios,
+        },
     }
+    if payload.include_stability_diagnostics:
+        if not analysis_missing:
+            response["stability_diagnostics"] = {
+                "diagnostic_scope": "pooled_estimate_stability_across_m",
+                "delta_scenarios": [
+                    {
+                        "delta": delta,
+                        **unavailable_m_stability_diagnostics(
+                            "Analysis variables are complete; no multiple-imputation pooled estimate is available to compare across m.",
+                            DEFAULT_STABILITY_M_VALUES,
+                        ),
+                    }
+                    for delta in payload.deltas
+                ],
+            }
+        else:
+            try:
+                stability_datasets = impute_m_datasets(
+                    frame,
+                    target=target,
+                    m=MAX_STABILITY_IMPUTATIONS,
+                    seed=payload.seed,
+                    method=payload.method,
+                    domain_constraints=normalized_constraints,
+                    identifier_columns=payload.identifier_columns,
+                )
+                stability_scenarios = []
+                for delta in payload.deltas:
+                    adjusted_stability_datasets = [
+                        apply_mnar_delta(item, frame, target, delta, observed_sd)
+                        for item in stability_datasets
+                    ]
+                    stability_scenarios.append({
+                        "delta": delta,
+                        **calculate_m_stability_diagnostics(
+                            adjusted_stability_datasets,
+                            target,
+                            payload.estimand,
+                            predictor,
+                            DEFAULT_STABILITY_M_VALUES,
+                        ),
+                    })
+                response["stability_diagnostics"] = {
+                    "diagnostic_scope": "pooled_estimate_stability_across_m",
+                    "draw_strategy": (
+                        "One reproducible sequence of 50 posterior imputations is "
+                        "pooled using nested prefixes at each requested m."
+                    ),
+                    "delta_scenarios": stability_scenarios,
+                }
+            except ValueError as exception:
+                response["stability_diagnostics"] = {
+                    "diagnostic_scope": "pooled_estimate_stability_across_m",
+                    "delta_scenarios": [
+                        {
+                            "delta": delta,
+                            **unavailable_m_stability_diagnostics(
+                                f"Stability evaluation was unavailable: {exception}",
+                                DEFAULT_STABILITY_M_VALUES,
+                                status="unavailable",
+                            ),
+                        }
+                        for delta in payload.deltas
+                    ],
+                }
+    return response

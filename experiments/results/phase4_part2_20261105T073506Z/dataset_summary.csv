@@ -1,0 +1,2 @@
+name,source,status,reason,n_rows,n_features,n_supported_numeric_features,n_categorical_features,n_binary_features,supported_numeric_columns,skipped_scenarios,failed_experiments,unsupported_experiments,runtime_seconds
+heart-statlog,OpenML:heart-statlog,completed,,270,13,10,0,3,"[""age"", ""chest"", ""resting_blood_pressure"", ""serum_cholestoral"", ""resting_electrocardiographic_results"", ""maximum_heart_rate_achieved"", ""oldpeak"", ""slope"", ""number_of_major_vessels"", ""thal""]",[],0,0,1.4877805830001307

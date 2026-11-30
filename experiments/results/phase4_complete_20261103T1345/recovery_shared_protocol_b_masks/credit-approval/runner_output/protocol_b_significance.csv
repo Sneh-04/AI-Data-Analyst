@@ -1,0 +1,13 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,credit-approval,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,credit-approval,median,-0.000241545893719806,22,60,0.9405900636681164,1.0,True
+,,accuracy,credit-approval,knn5,-0.0008454106280193274,22,60,0.4552850388832007,1.0,True
+,,accuracy,credit-approval,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,credit-approval,mean,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,credit-approval,median,-0.04565353024605319,56,60,1.2529049402393217e-09,1.503485928287186e-08,True
+,,heldout_numeric_rmse,credit-approval,knn5,0.006744891697742633,29,60,0.43087716628697215,1.0,False
+,,heldout_numeric_rmse,credit-approval,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,credit-approval,mean,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,credit-approval,median,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,credit-approval,knn5,0.0,0,60,1.0,1.0,False
+,,heldout_categorical_error_rate,credit-approval,iterative_single,0.0,0,60,1.0,1.0,False

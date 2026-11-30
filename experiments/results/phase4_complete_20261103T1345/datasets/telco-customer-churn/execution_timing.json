@@ -1,0 +1,20 @@
+{
+  "dataset": "telco-customer-churn",
+  "total_wall_seconds": 163.94755987499957,
+  "protocols": [
+    {
+      "dataset": "telco-customer-churn",
+      "protocol": "A",
+      "elapsed_seconds": 66.34659012500015,
+      "result_rows": 540,
+      "skip_reason": null
+    },
+    {
+      "dataset": "telco-customer-churn",
+      "protocol": "B",
+      "elapsed_seconds": 97.48820579200037,
+      "result_rows": 300,
+      "skip_reason": null
+    }
+  ]
+}

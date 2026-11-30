@@ -1,0 +1,20 @@
+{
+  "dataset": "cylinder-bands",
+  "total_wall_seconds": 37.46774508400085,
+  "protocols": [
+    {
+      "dataset": "cylinder-bands",
+      "protocol": "A",
+      "elapsed_seconds": 0.852510374999838,
+      "result_rows": 540,
+      "skip_reason": null
+    },
+    {
+      "dataset": "cylinder-bands",
+      "protocol": "B",
+      "elapsed_seconds": 36.558690957999715,
+      "result_rows": 300,
+      "skip_reason": null
+    }
+  ]
+}

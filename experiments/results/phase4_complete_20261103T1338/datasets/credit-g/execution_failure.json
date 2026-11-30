@@ -1,0 +1,10 @@
+{
+  "dataset": "credit-g",
+  "source": "OpenML:credit-g",
+  "status": "failed",
+  "exception_type": "FileNotFoundError",
+  "reason": "[Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/credit-g/execution.log'",
+  "elapsed_seconds": 1.1583000741666183e-05,
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 66, in <module>\n  File \"/Users/pawankumar/.pyenv/versions/3.11.9/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/phase4_complete_20261103T1338/datasets/credit-g/execution.log'\n",
+  "protocol_timings": []
+}

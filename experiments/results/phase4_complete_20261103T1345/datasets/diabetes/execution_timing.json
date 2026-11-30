@@ -1,0 +1,20 @@
+{
+  "dataset": "diabetes",
+  "total_wall_seconds": 42.639848165999865,
+  "protocols": [
+    {
+      "dataset": "diabetes",
+      "protocol": "A",
+      "elapsed_seconds": 4.97248079199926,
+      "result_rows": 540,
+      "skip_reason": null
+    },
+    {
+      "dataset": "diabetes",
+      "protocol": "B",
+      "elapsed_seconds": 37.61319012500098,
+      "result_rows": 300,
+      "skip_reason": null
+    }
+  ]
+}

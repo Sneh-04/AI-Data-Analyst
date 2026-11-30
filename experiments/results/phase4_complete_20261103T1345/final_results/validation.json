@@ -1,0 +1,43 @@
+{
+  "cache_manifest_mutation_bypassed": true,
+  "csv_files_parseable": {
+    "dataset_summary.csv": 15,
+    "exclusions.csv": 10,
+    "experiment_failures.csv": 0,
+    "protocol_a_ground_truth.csv": 7344,
+    "protocol_a_method_summary_by_dataset_mechanism_rate.csv": 612,
+    "protocol_a_method_summary_by_mechanism_rate.csv": 45,
+    "protocol_a_paired_comparisons.csv": 8928,
+    "protocol_a_paired_summary_by_dataset.csv": 744,
+    "protocol_a_paired_summary_by_mechanism_rate.csv": 108,
+    "protocol_a_significance.csv": 224,
+    "protocol_b_method_summary_by_dataset.csv": 48,
+    "protocol_b_natural_missingness.csv": 2880,
+    "protocol_b_paired_comparisons.csv": 7200,
+    "protocol_b_paired_summary_by_dataset.csv": 120,
+    "protocol_b_paired_summary_macro_datasets.csv": 20,
+    "protocol_b_significance.csv": 88,
+    "runtime_summary.csv": 15,
+    "superseded_failures.csv": 974
+  },
+  "exclusion_records": 10,
+  "experiment_failures": 0,
+  "json_files_parseable": {
+    "reproducibility_check.json": true,
+    "run_config.json": true
+  },
+  "nfcp_supported_numeric_only": true,
+  "protocol_a_completed_datasets": 14,
+  "protocol_a_duplicate_keys": 0,
+  "protocol_a_failed_rows": 0,
+  "protocol_a_masks_shared_across_methods": true,
+  "protocol_a_rows": 7344,
+  "protocol_a_skipped_datasets": 1,
+  "protocol_b_completed_datasets": 10,
+  "protocol_b_duplicate_keys": 0,
+  "protocol_b_holdout_masks_shared_across_methods": true,
+  "protocol_b_rows": 2880,
+  "protocol_b_skipped_datasets": 5,
+  "registered_datasets": 15,
+  "reproducibility_check_passed": true
+}

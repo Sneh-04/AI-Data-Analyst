@@ -1,0 +1,47 @@
+DTYPE hepatitis.AGE: metadata=numeric raw=int64 final=int64 nunique=49
+DTYPE hepatitis.SEX: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.STEROID: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.ANTIVIRALS: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.FATIGUE: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.MALAISE: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.ANOREXIA: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.LIVER_BIG: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.LIVER_FIRM: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.SPLEEN_PALPABLE: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.SPIDERS: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.ASCITES: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.VARICES: metadata=nominal raw=category final=category nunique=2
+DTYPE hepatitis.BILIRUBIN: metadata=numeric raw=float64 final=float64 nunique=34
+DTYPE hepatitis.ALK_PHOSPHATE: metadata=numeric raw=float64 final=float64 nunique=83
+DTYPE hepatitis.SGOT: metadata=numeric raw=float64 final=float64 nunique=84
+DTYPE hepatitis.ALBUMIN: metadata=numeric raw=float64 final=float64 nunique=29
+DTYPE hepatitis.PROTIME: metadata=numeric raw=float64 final=float64 nunique=44
+DTYPE hepatitis.HISTOLOGY: metadata=nominal raw=category final=category nunique=2
+LOADED hepatitis: rows=155 features=19 natural_missing=0.0567 OpenML=55v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/recovery_shared_protocol_b_masks/hepatitis/runner_output
+Successfully loaded 1 of 1 requested datasets.
+     name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+hepatitis     155          6             13                  0.056706      loaded
+
+Protocol B (natural missingness) rows: 300
+                             accuracy       auc  heldout_numeric_rmse  heldout_categorical_accuracy
+dataset   method                                                                                   
+hepatitis iterative_single   0.836022  0.877462              1.002660                      0.718156
+          knn5               0.871505  0.882536              1.027001                      0.718156
+          mean               0.836022  0.877462              1.002660                      0.718156
+          median             0.840323  0.871724              1.032837                      0.718156
+          mice_multiple_NEW  0.836022  0.877462              1.002660                      0.718156
+
+Protocol B MICE did not win on 10 paired dataset/metric comparisons.
+  dataset                         metric               vs  mean_loss_diff       p_holm
+hepatitis                       accuracy             mean        0.000000 1.000000e+00
+hepatitis                       accuracy           median        0.004301 1.000000e+00
+hepatitis                       accuracy             knn5        0.035484 5.831620e-07
+hepatitis                       accuracy iterative_single        0.000000 1.000000e+00
+hepatitis           heldout_numeric_rmse             mean        0.000000 1.000000e+00
+hepatitis           heldout_numeric_rmse iterative_single        0.000000 1.000000e+00
+hepatitis heldout_categorical_error_rate             mean        0.000000 1.000000e+00
+hepatitis heldout_categorical_error_rate           median        0.000000 1.000000e+00
+hepatitis heldout_categorical_error_rate             knn5        0.000000 1.000000e+00
+hepatitis heldout_categorical_error_rate iterative_single        0.000000 1.000000e+00

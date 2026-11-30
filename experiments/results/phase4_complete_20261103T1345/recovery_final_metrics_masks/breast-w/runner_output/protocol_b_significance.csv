@@ -1,0 +1,9 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,breast-w,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,breast-w,median,-0.00024066461116821388,17,60,0.8361422312080145,1.0,True
+,,accuracy,breast-w,knn5,0.002266187050359708,10,60,0.040034498721513184,0.2402069923290791,False
+,,accuracy,breast-w,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,breast-w,mean,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,breast-w,median,-0.1379088806005842,60,60,1.629555794311934e-11,1.3036446354495473e-10,True
+,,heldout_numeric_rmse,breast-w,knn5,0.343237841813555,0,60,1.629555794311934e-11,1.3036446354495473e-10,False
+,,heldout_numeric_rmse,breast-w,iterative_single,0.0,0,60,1.0,1.0,False

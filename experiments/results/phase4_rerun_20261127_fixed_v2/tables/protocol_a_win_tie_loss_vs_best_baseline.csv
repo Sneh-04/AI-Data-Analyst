@@ -1,0 +1,6 @@
+method,win,tie,loss
+iterative_single,0,83,16
+knn5,0,19,80
+mean,0,29,70
+median,0,6,93
+mice_multiple_NEW,28,12,59

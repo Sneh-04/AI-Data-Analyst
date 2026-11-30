@@ -1,0 +1,56 @@
+PROTOCOL B SKIP credit-g: Protocol B skipped: no naturally missing predictor entries.
+DTYPE credit-g.checking_status: metadata=nominal raw=category final=category nunique=4
+DTYPE credit-g.duration: metadata=numeric raw=int64 final=int64 nunique=33
+DTYPE credit-g.credit_history: metadata=nominal raw=category final=category nunique=5
+DTYPE credit-g.purpose: metadata=nominal raw=category final=category nunique=10
+DTYPE credit-g.credit_amount: metadata=numeric raw=int64 final=int64 nunique=921
+DTYPE credit-g.savings_status: metadata=nominal raw=category final=category nunique=5
+DTYPE credit-g.employment: metadata=nominal raw=category final=category nunique=5
+DTYPE credit-g.installment_commitment: metadata=numeric raw=int64 final=int64 nunique=4
+DTYPE credit-g.personal_status: metadata=nominal raw=category final=category nunique=4
+DTYPE credit-g.other_parties: metadata=nominal raw=category final=category nunique=3
+DTYPE credit-g.residence_since: metadata=numeric raw=int64 final=int64 nunique=4
+DTYPE credit-g.property_magnitude: metadata=nominal raw=category final=category nunique=4
+DTYPE credit-g.age: metadata=numeric raw=int64 final=int64 nunique=53
+DTYPE credit-g.other_payment_plans: metadata=nominal raw=category final=category nunique=3
+DTYPE credit-g.housing: metadata=nominal raw=category final=category nunique=3
+DTYPE credit-g.existing_credits: metadata=numeric raw=int64 final=int64 nunique=4
+DTYPE credit-g.job: metadata=nominal raw=category final=category nunique=4
+DTYPE credit-g.num_dependents: metadata=numeric raw=int64 final=int64 nunique=2
+DTYPE credit-g.own_telephone: metadata=nominal raw=category final=category nunique=2
+DTYPE credit-g.foreign_worker: metadata=nominal raw=category final=category nunique=2
+LOADED credit-g: rows=1000 features=20 natural_missing=0.0000 OpenML=31v1
+
+Output directory: /Users/pawankumar/Downloads/ai-data-analyst-platform/experiments/results/phase4_complete_20261103T1345/recovery_final_metrics_masks/credit-g/runner_output
+Successfully loaded 1 of 1 requested datasets.
+    name  n_rows  n_numeric  n_categorical  natural_missing_fraction load_status
+credit-g    1000          7             13                       0.0      loaded
+
+Protocol A rows: 540
+method
+iterative_single     2.081915
+knn5                 2.104187
+mean                 2.081915
+median               2.120135
+mice_multiple_NEW    2.081915
+Protocol A MICE did not win on 19 paired dataset/mechanism/metric comparisons.
+ dataset mechanism                 metric               vs  mean_loss_diff       p_holm
+credit-g       MAR           numeric_rmse             mean        0.000000 1.000000e+00
+credit-g       MAR           numeric_rmse iterative_single        0.000000 1.000000e+00
+credit-g      MCAR           numeric_rmse             mean        0.000000 1.000000e+00
+credit-g      MCAR           numeric_rmse iterative_single        0.000000 1.000000e+00
+credit-g      MNAR           numeric_rmse             mean        0.000000 1.000000e+00
+credit-g      MNAR           numeric_rmse             knn5        0.060878 1.105946e-08
+credit-g      MNAR           numeric_rmse iterative_single        0.000000 1.000000e+00
+credit-g       MAR categorical_error_rate             mean        0.000000 1.000000e+00
+credit-g       MAR categorical_error_rate           median        0.000000 1.000000e+00
+credit-g       MAR categorical_error_rate             knn5        0.000000 1.000000e+00
+credit-g       MAR categorical_error_rate iterative_single        0.000000 1.000000e+00
+credit-g      MCAR categorical_error_rate             mean        0.000000 1.000000e+00
+credit-g      MCAR categorical_error_rate           median        0.000000 1.000000e+00
+credit-g      MCAR categorical_error_rate             knn5        0.000000 1.000000e+00
+credit-g      MCAR categorical_error_rate iterative_single        0.000000 1.000000e+00
+credit-g      MNAR categorical_error_rate             mean        0.000000 1.000000e+00
+credit-g      MNAR categorical_error_rate           median        0.000000 1.000000e+00
+credit-g      MNAR categorical_error_rate             knn5        0.000000 1.000000e+00
+credit-g      MNAR categorical_error_rate iterative_single        0.000000 1.000000e+00

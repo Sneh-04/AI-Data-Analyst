@@ -1,0 +1,13 @@
+{
+  "dataset": "bank-marketing",
+  "total_wall_seconds": 148.9433214159999,
+  "protocols": [
+    {
+      "dataset": "bank-marketing",
+      "protocol": "A",
+      "elapsed_seconds": 148.69353704199966,
+      "result_rows": 540,
+      "skip_reason": null
+    }
+  ]
+}

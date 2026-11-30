@@ -1,0 +1,13 @@
+protocol,label,metric,dataset,vs,mean_loss_diff,project_mice_wins,pairs,p_value,p_holm,project_mice_won
+,,accuracy,adult,mean,0.0,0,60,1.0,1.0,False
+,,accuracy,adult,median,0.0,0,60,1.0,1.0,False
+,,accuracy,adult,knn5,0.0,0,60,1.0,1.0,False
+,,accuracy,adult,iterative_single,0.0,0,60,1.0,1.0,False
+,,heldout_numeric_rmse,adult,mean,-0.03945377850872175,34,60,0.12754573096892707,1.0,True
+,,heldout_numeric_rmse,adult,median,-0.027110505161631618,34,60,0.08765640310682099,0.8765640310682099,True
+,,heldout_numeric_rmse,adult,knn5,-0.058096846645956095,43,60,0.003639424177037437,0.04367309012444924,True
+,,heldout_numeric_rmse,adult,iterative_single,-0.03609027140658207,39,60,0.01812402266513059,0.19936424931643648,True
+,,heldout_categorical_error_rate,adult,mean,-0.0015838881102818263,31,60,0.5859195404873724,1.0,True
+,,heldout_categorical_error_rate,adult,median,-0.0042423362817451665,32,60,0.1331572904579162,1.0,True
+,,heldout_categorical_error_rate,adult,knn5,-0.0011278119526207313,35,60,0.6480884278725909,1.0,True
+,,heldout_categorical_error_rate,adult,iterative_single,0.00033507894344767344,29,60,0.9471752654324596,1.0,False

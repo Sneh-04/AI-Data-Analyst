@@ -1,0 +1,15 @@
+dataset,mechanism,missing_rate,seed,config_id,model,metadata_reproducible,status_reproducible,metrics_reproducible,reproducible,max_abs_metric_difference
+breast-w,MCAR,0.1,13,bayesianridge_deterministic,logistic_regression,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,bayesianridge_deterministic,random_forest,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,draw_count_1,logistic_regression,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,draw_count_1,random_forest,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,estimator_extratrees,logistic_regression,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,estimator_extratrees,random_forest,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,mean_noniterative_reference,logistic_regression,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,mean_noniterative_reference,random_forest,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,order_ascending,logistic_regression,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,order_ascending,random_forest,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,posterior_sampling_off,logistic_regression,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,posterior_sampling_off,random_forest,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,single_cycle,logistic_regression,True,True,True,True,0.0
+breast-w,MCAR,0.1,13,single_cycle,random_forest,True,True,True,True,0.0

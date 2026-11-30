@@ -1,0 +1,56 @@
+{
+  "datasets": [
+    {
+      "dataset": "cylinder-bands",
+      "status": "completed",
+      "elapsed_seconds": 42.016087165999124,
+      "protocol_a_status": "completed",
+      "protocol_a_failure_count": 0,
+      "protocol_a_nfcp_status": "evaluated_numeric_subset",
+      "protocol_b_status": "completed",
+      "protocol_a_rows": 540,
+      "protocol_b_rows": 300,
+      "protocol_timings": [
+        {
+          "protocol": "A",
+          "seconds": 3.875238792001255,
+          "rows": 540,
+          "skip_reason": null
+        },
+        {
+          "protocol": "B",
+          "seconds": 37.99487387499903,
+          "rows": 300
+        }
+      ]
+    },
+    {
+      "dataset": "dermatology",
+      "status": "completed",
+      "elapsed_seconds": 23.6940372500012,
+      "protocol_a_status": "completed",
+      "protocol_a_failure_count": 0,
+      "protocol_a_nfcp_status": "no_supported_numeric_features",
+      "protocol_b_status": "completed",
+      "protocol_a_rows": 432,
+      "protocol_b_rows": 300,
+      "protocol_timings": [
+        {
+          "protocol": "A",
+          "seconds": 4.71768987500036,
+          "rows": 432,
+          "skip_reason": null
+        },
+        {
+          "protocol": "B",
+          "seconds": 18.920292790999156,
+          "rows": 300
+        }
+      ]
+    }
+  ],
+  "seed": 42,
+  "repeats": 12,
+  "n_imputations": 20,
+  "cache_manifest_unchanged": true
+}

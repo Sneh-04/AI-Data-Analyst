@@ -1,0 +1,25 @@
+metric,metric_direction,vs,n_datasets,median_project_minus_baseline_metric,bootstrap_95_ci_low,bootstrap_95_ci_high,datasets_project_better,datasets_project_worse,datasets_tied_within_1_percent,categorical_metric_caveat
+accuracy,higher,mean,8,0.00043299931483375964,0.0,0.0026570048309177974,1,0,7,
+accuracy,higher,median,8,0.00047833162041793775,-0.0004566210045662267,0.006989247311827929,0,0,8,
+accuracy,higher,knn5,8,0.0,-0.0015501884206919891,0.003502415458937147,0,1,7,
+accuracy,higher,iterative_single,8,0.001061419753086379,0.0,0.0033816425120772875,0,0,8,
+auc,higher,mean,7,0.0,-0.00017658730158742753,0.0007214595548532543,0,0,7,
+auc,higher,median,7,0.0002800771427380333,0.0,0.001733956440717388,0,0,7,
+auc,higher,knn5,7,0.0,-0.0004264648072095367,0.003572006755182877,1,0,6,
+auc,higher,iterative_single,7,0.00037392569904215467,-0.0003865917716775469,0.0037538143489401765,0,0,7,
+rmse,lower,mean,1,-23.56168997277564,-23.56168997277564,-23.56168997277564,0,0,1,
+rmse,lower,median,1,-114.47944147814633,-114.47944147814633,-114.47944147814633,0,0,1,
+rmse,lower,knn5,1,43.85260277184352,43.85260277184352,43.85260277184352,0,0,1,
+rmse,lower,iterative_single,1,-6.712025405031454,-6.712025405031454,-6.712025405031454,0,0,1,
+heldout_numeric_rmse,lower,mean,9,-0.01836298963961913,-0.06701113205551801,0.0,6,0,3,
+heldout_numeric_rmse,lower,median,9,-0.04853948617668813,-0.16465320390398486,-0.008211271631811456,7,0,2,
+heldout_numeric_rmse,lower,knn5,9,0.0,-0.042703712402075045,0.3164935185101544,4,3,2,
+heldout_numeric_rmse,lower,iterative_single,9,0.007867411168613891,0.0,0.039070257522052954,0,4,5,
+heldout_categorical_accuracy,higher,mean,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+heldout_categorical_accuracy,higher,median,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+heldout_categorical_accuracy,higher,knn5,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+heldout_categorical_accuracy,higher,iterative_single,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+heldout_categorical_error_rate,lower,mean,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+heldout_categorical_error_rate,lower,median,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+heldout_categorical_error_rate,lower,knn5,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
+heldout_categorical_error_rate,lower,iterative_single,7,0.0,0.0,0.0,0,0,7,harness ordinal-encoding adapter; not production behavior (production uses mode fallback); not for headline claims
